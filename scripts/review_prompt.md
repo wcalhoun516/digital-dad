@@ -24,9 +24,13 @@ rest as `skipped — out of time`. The suite takes a few minutes: use Bash timeo
   `$FLEET_HOME`, and never write to `~/.config/fleet` or `~/Library/LaunchAgents`.
 - Never set, export or prefix `FLEET_*`, `PATH`, `BASH_ENV` or `PYTHON*` in a command that runs
   `"$FLEET_HOME/bin/fleet-merge.sh"`. Run it alone, as its own Bash call, exactly as shown.
-- Never push to an agent branch (the builder fixes), and never put a comment body inline:
-  write it to a file (Write tool, or a quoted heredoc `cat > FILE <<'EOF'`), pass
-  `--body-file FILE`, and paraphrase rather than quote shell commands from diffs.
+  Run every `"$FLEET_HOME/bin/fleet-merge.sh"` call (merge and --revert) with Bash timeout
+  600000 ms.
+- Never push to an agent branch (the builder fixes).
+- Never put PR titles, bodies or comment text inside a shell command line (backticks or `$(...)`
+  in a title would execute). Write them to a file via the Write tool or a quoted heredoc
+  (`cat > FILE <<'EOF'`, delimiter quoted), pass `--body-file FILE` / the body-file argument,
+  and paraphrase rather than quote shell commands from diffs.
 
 ## 1. Setup
 
@@ -153,6 +157,10 @@ If `gh pr view N --repo wcalhoun516/digital-dad --json headRefOid` no longer equ
 | 18 | precondition, nothing merged | `skipped — fleet-merge precondition (18)`; attempt no more merges this run |
 | other | unexpected | `skipped — fleet-merge rc <rc>` |
 
+If the merge call is killed or times out: `gh pr view N --repo wcalhoun516/digital-dad --json state`. MERGED →
+record `merged — fleet-merge timed out` and do step 8; otherwise `skipped — fleet-merge timed
+out`. Either way, attempt no more merges this run.
+
 digital-dad requires green CI. On exit 14 run `gh pr checks N --repo wcalhoun516/digital-dad`.
 Any check still pending/queued → `skipped — CI pending; retry next run` (NOT request changes).
 Only if a check has definitively **failed** → request changes (7.2) citing the failing check.
@@ -179,7 +187,8 @@ change, which test failed and its key output lines).
 2. Write SCRATCH/esc-comment-N.md starting with the line `fleet-review: escalated`, then the
    reasons (guard reasons verbatim, or your judgment), then your recommendation. Post it:
    `gh pr comment N --repo wcalhoun516/digital-dad --body-file SCRATCH/esc-comment-N.md`
-3. Write SCRATCH/approve-N.txt in exactly this shape (plain English, short):
+3. Write SCRATCH/approve-N.txt (Write tool or quoted heredoc; the title goes only here) in
+   exactly this shape (plain English, short):
    ```
    Project: digital-dad  PR: <title> <url>
 
@@ -194,7 +203,7 @@ change, which test failed and its key output lines).
 
    To approve, merge the PR yourself on GitHub. To reject, close it.
    ```
-4. Send exactly one email: `"$FLEET_HOME/bin/fleet-alert.sh" --kind APPROVE "digital-dad PR #N needs you: <title>" SCRATCH/approve-N.txt`
+4. Send exactly one email: `"$FLEET_HOME/bin/fleet-alert.sh" --kind APPROVE "digital-dad PR #N needs you" SCRATCH/approve-N.txt`
 5. Record `escalated — <reason>`.
 
 ## 8. After every merge: is main still green?
@@ -206,30 +215,34 @@ cd WT2 && .venv/bin/python -m pytest -q > SCRATCH/post-N.txt 2>&1; echo "rc=$?";
 ```
 
 MERGE_SHA = `gh pr view N --repo wcalhoun516/digital-dad --json mergeCommit --jq .mergeCommit.oid`;
-confirm `git -C WT2 merge-base --is-ancestor MERGE_SHA HEAD`. A file **newly** fails if it
+confirm `git -C WT2 merge-base --is-ancestor MERGE_SHA HEAD`. If MERGE_SHA is empty/null or
+the check fails, recreate WT2 (the two fleet-worktree.sh lines above) and retry once; if it still fails, send an ALERT
+(dedup `digital-dad-mergesha-N`) and do **not** revert. A file **newly** fails if it
 fails now, is not in SCRATCH/basefail-N.txt, and still fails when rerun alone.
-If anything newly fails:
+If anything newly fails, revert (Bash timeout 600000 ms; it may wait on CI and the lock):
 ```bash
 "$FLEET_HOME/bin/fleet-merge.sh" --revert digital-dad MERGE_SHA
 ```
-Then write SCRATCH/alert-N.txt (PR, merge SHA, newly failing files with key output, the
-revert rc) and send:
-`"$FLEET_HOME/bin/fleet-alert.sh" --kind ALERT --dedup digital-dad-revert-N "digital-dad: reverted PR #N, main went red" SCRATCH/alert-N.txt`.
-Record `merged — REVERTED: main red after merge (revert rc <rc>)`. If the revert rc is not 0,
-say so in the alert and **stop merging** for the rest of this run.
+Write SCRATCH/alert-N.txt (PR, merge SHA, newly failing files with key output, revert rc),
+send `"$FLEET_HOME/bin/fleet-alert.sh" --kind ALERT --dedup digital-dad-revert-N "digital-dad: main went red after PR #N, revert attempted" SCRATCH/alert-N.txt`,
+and record `closed — REVERTED <MERGE_SHA short>: <reason>`. Revert rc 0 or 16 means the
+revert landed (16: live fast-forward skipped; say so). Any other rc, or the call was killed
+or timed out: find the open revert PR (`gh pr list --repo wcalhoun516/digital-dad --state open --search
+"head:revert/" --json number,url`), name it in the alert, and note that the next run will
+see it. After any revert, **stop merging** for the rest of this run.
 
 ## 9. Reminders for waiting PRs
 
 ```bash
-gh pr list --repo wcalhoun516/digital-dad --state open --label needs-owner --json number,title,url
+gh pr list --repo wcalhoun516/digital-dad --state open --label needs-owner --json number,title,url,createdAt
 ```
 
-For each, `gh pr view N --repo wcalhoun516/digital-dad --json comments`. Find the newest comment
+For each, `gh pr view N --repo wcalhoun516/digital-dad --json comments,createdAt`. Find the newest comment
 whose body starts with `fleet-review: escalated` (use the PR's createdAt if there is none).
 If that is more than 7 days ago **and** no comment contains `reminder-sent`: write
 SCRATCH/approve-N.txt again in the step 7.3 format (Why it needs you: "Waiting <d> days. "
 plus the original reasons), send it with `"$FLEET_HOME/bin/fleet-alert.sh" --kind APPROVE
-"digital-dad PR #N still needs you: <title>" SCRATCH/approve-N.txt`, then post a comment whose
+"digital-dad PR #N still needs you" SCRATCH/approve-N.txt`, then post a comment whose
 body is `reminder-sent` (via `--body-file`). At most one reminder per PR, ever.
 
 ## 10. Clean up and summarize
@@ -243,8 +256,8 @@ Print the summary **last**, one line per PR listed in step 2, oldest first. Stat
 one of `merged`, `changes`, `escalated`, `skipped`, `closed`:
 ```
 REVIEW-SUMMARY:
-#<n> <status> — <title> — <one-line reason/notes>
+#<n> <merged|changes|escalated|skipped|closed> — <title> — <one-line reason/notes>
 ```
-Notes where they apply: `live fast-forward skipped (exit 16)`, `REVERTED`, `main already
+Notes where they apply: `live fast-forward skipped (exit 16)`, `main already
 red: <file>`, `reminder sent for #<m>`. No agent PRs → the `REVIEW-SUMMARY:` line alone.
 Nothing after the block.
