@@ -17,7 +17,8 @@ Repo facts you can rely on:
   worktree (§1.2). Shell variables and `cd` do not persist between Bash calls, so write the
   literal worktree path (`WT` below) into every command (`git -C WT ...`, `cd WT && ...`, and
   absolute paths under WT for Edit/Write). Every git, make and test command below runs in WT.
-- Long commands (full test suite, `make verify`): use Bash timeout 600000 ms.
+- Long commands (the full test suite, make verify): use Bash timeout 600000 ms.
+- **Time budget.** You are killed at 90 minutes. Any compute expected over ~45 min goes to the heavy lane or a detached run. Wrap up, commit and push by ~75 min.
 - Never put PR titles, bodies or comment text on a shell command line: write them to a file
   (Write tool, or a quoted heredoc `cat > FILE <<'EOF'`) and pass `--body-file FILE`. Keep
   such files in a scratch dir from `mktemp -d "${TMPDIR:-/private/var/tmp}/fleet-build.XXXXXX"`,
@@ -72,7 +73,15 @@ unsure about. Do not start editing until you've read items 1–4.
    in. Remove WT when the run is over: `"$FLEET_HOME/bin/fleet-worktree.sh" --remove digital-dad B`.
 3. **Stacked PRs.** A child PR (based on another `daily/*` branch) stays draft until its parent
    merges. For each own open PR (`--label agent`) whose base is not `main`: if the parent PR has
-   merged, `gh pr edit N --base main`, then rebase it onto `origin/main` (§3) in its WT.
+   merged, `gh pr edit N --base main`, then rebase it onto `origin/main` (§3) in its WT and
+   `git -C WT push --force-with-lease`. If its body says `**Status:** ready-for-review`, run the
+   full suite in WT (§9 gate), push, then `gh pr ready N`.
+4. **Don't duplicate work in flight.** The plans in `docs/plans/ready/`, the pins and the
+   roadmap that you read from the live checkout reflect `main` only: work sitting in an open
+   PR still shows up there. Before taking a work item in §4, §5 or §5b, list
+   `gh pr list --state open --label agent --json number,headRefName,body` and skip any item
+   whose slug matches an open PR's `headRefName` or whose plan file / pin / roadmap item
+   appears in an open PR's `**Source:**` line.
 
 ## §1.5 — Is `main` green? (a red `main` outranks everything below)
 
@@ -84,7 +93,7 @@ If the latest `main` run is **`failure`**, that is **today's work** — stop her
 Do not open new feature work on top of a broken trunk, and do not skip the day: a red `main`
 poisons the merge ref of *every* open PR, so all of them look broken and none can land.
 
-Confirm locally with `make verify` in a fresh worktree, find the commit that broke it
+Confirm locally with `cd WT && make verify` in a fresh `origin/main` worktree (§1.2), find the commit that broke it
 (`git log --oneline` + `git show`), and fix the **cause**. This has bitten the project three
 times, always the same way: a stale `daily/*` branch merged `main` in, resolved an add/add
 conflict by taking one side, and dropped a feature that had landed meanwhile (`aada6a2`;
@@ -105,12 +114,15 @@ gh pr list --state open --label agent --label changes-requested --json number,ti
 ```
 For each, oldest first: open its WT (§1.2 step 2 with `B` = headRefName), rebase it current
 (§3), read the newest `## Reviewer: changes requested (n/3)` comment (`gh pr view N --comments`),
-address every numbered ask, run the full suite in WT (`cd WT && .venv/bin/python -m pytest -q`,
-plus `make verify`), commit, and `git -C WT push --force-with-lease`. Then remove **only** that
-label: `gh pr edit N --remove-label changes-requested`. Never add or remove `needs-owner` (the
-owner's label). A PR the reviewer closed after 3 bounces stays closed: never reopen it; start
-fresh on a new branch only if the plan still calls for that work. This runs even when §2 then
-stands down: fixing a bounced PR is how the backlog shrinks.
+address every numbered ask, commit (`git -C WT add <paths> && git -C WT commit -m ...`), and
+`git -C WT push --force-with-lease`. Run the full suite in WT (§9 gate:
+`cd WT && .venv/bin/python -m pytest -q`, plus `cd WT && make verify`). Only if it passes,
+remove **only** that label: `gh pr edit N --remove-label changes-requested`. If it does not
+pass, leave the label on and post a comment (`gh pr comment N --body-file FILE`) saying what
+still fails and why; the next run retries. Never add or remove `needs-owner` (the owner's
+label). A PR the reviewer closed after 3 bounces stays closed: never reopen it; start fresh on
+a new branch only if the plan still calls for that work. This runs whatever §2 finds: fixing a
+bounced PR is how the backlog shrinks.
 
 ## §2 — Backlog check (don't pile up unreviewed work)
 
@@ -118,14 +130,15 @@ Count your own open PRs:
 ```
 gh pr list --state open --label agent --json number --jq length
 ```
-If there are **more than 4**, **stand down**: do not start or resume other work. Append a
-`[skipped]` Run-history entry to `docs/daily-log.md` (§10) noting the count, commit it on a
-fresh `daily/YYYY-MM-DD-skipped` branch (in its own worktree, §1.2), push that branch, write a
-short body file (counts and PR numbers) and send
+If there are **more than 4**, you open **no new PR** tonight. §1.7 fixes and §3 resume of your
+own in-progress PRs still go ahead. Write a short body file (counts and PR numbers) and send
 ```
 "$FLEET_HOME/bin/fleet-alert.sh" --kind ALERT --dedup digital-dad-backlog "digital-dad builder stood down: backlog" BODY_FILE
 ```
-then **exit clean** — do **not** open a PR for it. Do not proceed to §3+. (Those skip branches carry a one-line doc change each and
+If §3 then has nothing to resume, **stand down**: append a `[skipped]` Run-history entry to
+`docs/daily-log.md` (§10) noting the count, commit it on a fresh `daily/YYYY-MM-DD-skipped`
+branch (in its own worktree, §1.2), push that branch, and **exit clean** — do **not** open a PR
+for it. Do not proceed to §4+. (Those skip branches carry a one-line doc change each and
 are safe for a human to delete in bulk.)
 
 > **Never open a PR to announce a skip.** A skip PR is itself a `daily/*` PR, so it counts
@@ -156,9 +169,9 @@ from §8).
   retain your branch's version of files you intentionally changed for this task. **Never
   resolve an add/add conflict by taking one side wholesale** — if both sides added something
   (a tab, a dict entry, a set member), the answer is almost always the **union** of the two.
-  Then **run `make verify` before pushing** — a rebase that silently drops someone else's
+  Then **run `cd WT && make verify` before pushing** — a rebase that silently drops someone else's
   feature shows up here as *their* tests failing, and that is the only signal you will get.
-  If `make verify` fails on files you did not touch today, you dropped something: redo the
+  If it fails on files you did not touch today, you dropped something: redo the
   resolution, do not "fix" their test. Then
   `git -C WT push --force-with-lease` (allowed on your own `daily/*` branch — see §11). Now re-read
   its `## Where I left off` and continue its plan from §7. Prefer the most recently updated one.
@@ -168,19 +181,20 @@ from §8).
   the run history, and do **not** auto-resume it (a human should look). Then continue to §4 to
   pick fresh work.
 
-If nothing is resumable, continue.
+If nothing is resumable: if §2 found more than 4 open agent PRs, stand down now (§2);
+otherwise continue.
 
 ## §4 — Hot path: pre-baked plans (highest priority)
 
 Look in `docs/plans/ready/*.md`. If any exist, pick the **oldest by filename** (lowest
-`NNNN` prefix). Invoke `superpowers:executing-plans` on it. That plan governs your work for
+`NNNN` prefix) that no open agent PR already covers (§1.2 step 4). Invoke `superpowers:executing-plans` on it. That plan governs your work for
 the day. When complete, move the plan file to `docs/plans/done/` as part of your PR.
 
 This is the **preferred** source of work. Only if `plans/ready/` is empty do you fall to §5.
 
 ## §5 — User pins (middle priority)
 
-Open `docs/daily-log.md`, section `## User pins`. Take the **first unchecked `[ ]`** line
+Open `docs/daily-log.md`, section `## User pins`. Take the **first unchecked `[ ]`** line (not already covered by an open agent PR, §1.2 step 4)
 that isn't the placeholder `(no pins yet)`. That line is your task for the day. Do **not**
 check it off yourself — the owner does that when the PR merges.
 
@@ -196,6 +210,7 @@ If there are no actionable pins, fall to §5b.
    roadmap's categories (`infra · scraper · analysis · dashboard · training · family · docs`).
    Ties → prefer the category with a `P1` item available.
 3. In `docs/roadmap.md`, pick the **highest-priority not-yet-started** item in that category
+   that no open agent PR already covers (§1.2 step 4)
    (P1 before P2 before P3; an item is "started" if it's marked `(in progress …)` or `(done …)`).
 4. That item is your task. Note its number/category for §8 and §10.
 
@@ -231,14 +246,14 @@ For each sub-step:
 1. Edit the files for that sub-step. For any **new behavior**, use
    `superpowers:test-driven-development` (write the failing test first).
 2. **Fast verification** (keep it under a couple minutes):
-   - If a `make verify` target exists, run it. Otherwise:
-   - `.venv/bin/python -m py_compile <each touched .py file>`
-   - if `tests/` exists: `.venv/bin/python -m pytest -q`
-   - if you touched `dashboard/` or `viz/`: `make dashboard` (smoke build must succeed)
-   - if you touched any `data/analysis/*.json`: validate with `python -m json.tool <file>`
-3. Commit **only the files you touched** (never `git add -A` blindly):
+   - If a make verify target exists, run it (`cd WT && make verify`). Otherwise:
+   - `cd WT && .venv/bin/python -m py_compile <each touched .py file>`
+   - if `tests/` exists: `cd WT && .venv/bin/python -m pytest -q`
+   - if you touched `dashboard/` or `viz/`: `cd WT && make dashboard` (smoke build must succeed)
+   - if you touched any `data/analysis/*.json`: validate with `cd WT && .venv/bin/python -m json.tool <file>`
+3. Commit **only the files you touched** (never `git -C WT add -A` blindly):
    ```
-   git add <specific paths> && git commit -m "<imperative summary>"
+   git -C WT add <specific paths> && git -C WT commit -m "<imperative summary>"
    ```
 4. `git -C WT push` and update the PR body via `gh pr edit` — refresh `**Last update:**` and
    `## Where I left off`.
@@ -246,10 +261,11 @@ For each sub-step:
 **Invariant:** after every sub-step, GitHub reflects your latest state. Never leave local-only
 commits at the end of a step.
 
-**Budgets:** soft targets ~90 min wall-clock, ~300 lines changed, ~5 files. Treat these as a
-signal to wrap up the current slice, not a hard stop. **Hard cap: 120 minutes on any single
-long-running compute sub-step** (e.g. an analysis re-run) — if it exceeds that, stop it,
-record where you are, and flip to `in-progress` (§9).
+**Budgets:** soft targets ~75 min wall-clock (you are killed at 90), ~300 lines changed,
+~5 files. Treat these as a signal to wrap up the current slice. **Hard cap: ~45 minutes on any
+single long-running compute sub-step** (e.g. an analysis re-run) — run longer ones detached
+(`cd WT && nohup ... > logs/<job>.log 2>&1 &`, keep that WT, record log path + PID in the PR
+body) or stop it, record where you are, and flip to `in-progress` (§9).
 
 ## §8 — Machine-readable PR body template
 
@@ -281,11 +297,11 @@ is `ESCALATION: <reason>`. The reviewer then sends it to the owner.
 
 ## §8.5 — Deepen before flipping (don't churn shallow PRs)
 
-If the minimum viable version of today's task is clean and you've spent **less than ~3 hours**
-wall-clock, **extend the same PR** with scope-coherent depth rather than declaring victory or
+If the minimum viable version of today's task is clean and this run has used **less than ~45
+minutes**, **extend the same PR** with scope-coherent depth rather than declaring victory or
 starting a second PR: more tests, an eval, edge cases, a backfill, documentation of the new
-behavior. Stay within the same task's theme. **Hard cap: 5 hours total** on one PR — beyond
-that, stop and flip to `in-progress` for a future run to continue.
+behavior. Stay within the same task's theme. **Hard cap: commit and push by ~75 minutes**
+into the run — beyond that, stop and flip to `in-progress` for a future run to continue.
 
 ## §9 — Exit modes (pick exactly one)
 
@@ -295,6 +311,13 @@ that, stop and flip to `in-progress` for a future run to continue.
   `gh pr edit <num>` to set `**Status:** ready-for-review`. Then, only after the full suite
   passed in WT (`cd WT && .venv/bin/python -m pytest -q`, the same one the reviewer runs),
   mark it ready with `gh pr ready <num>` — that is what queues it for the reviewer. Never merge.
+  **Pre-existing failures** (the reviewer's rule): a check that fails identically on a fresh
+  `origin/main` worktree (`"$FLEET_HOME/bin/fleet-worktree.sh" digital-dad main-check`, run the
+  same command there, then `"$FLEET_HOME/bin/fleet-worktree.sh" --remove digital-dad main-check`)
+  does not block `gh pr ready`; record it under `## Verification` as
+  `main already red: <check/test>`. Anything that fails only on your branch blocks.
+  Before the final push, add one dated entry for this work to `docs/changelog.md` (newest on
+  top, as the file says); add only, never edit or remove existing entries.
 - **`in-progress`** — partial but healthy; the PR stays a draft (multi-night work stays draft). Ensure everything is pushed, `## Where I left off`
   is accurate, `**Status:** in-progress`. Tomorrow's §3 resumes it.
 - **`blocked`** — you hit something you can't resolve safely (missing dependency, conductor
@@ -331,13 +354,14 @@ codebase. Safety is enforced structurally. You **MUST NOT**:
 - push to `main` or any non-`daily/*` branch; or force-push (`--force` / `--force-with-lease`)
   **any branch other than your own current `daily/*` branch**;
 - rewrite history on `main` or any branch other than your own current `daily/*` branch.
-  *(You **may and should** `git rebase origin/main` and `git push --force-with-lease` on your
+  *(You **may and should** `git -C WT rebase origin/main` and `git -C WT push --force-with-lease` on your
   own current `daily/*` branch to keep it current — it is a single-author draft branch, so this
   is safe and is the required way to prevent the stale-merge regressions described in §3/§6.
   Never `git reset --hard` in a way that discards committed work you can't recover.)*
 - edit your own scheduler or anyone's: `scripts/launchd/**`, `scripts/daily_routine_prompt.md`,
   installed LaunchAgents in `~/Library/LaunchAgents/`, or the weekly cron under `bin/**`;
-- edit `docs/roadmap.md` or `docs/changelog.md` (read-only to you — humans curate them);
+- edit `docs/roadmap.md`, or edit/remove existing `docs/changelog.md` entries (humans curate
+  them; you may only add a new entry for your own shipped work, §9);
 - edit `.claude/settings*.json`, any `.env`, or anything containing secrets/credentials;
 - touch any other `daily/*` branch besides the one you're working on today (except fixing a
   `changes-requested` PR, §1.7, or retargeting a stacked child, §1.2);
