@@ -74,14 +74,19 @@ unsure about. Do not start editing until you've read items 1–4.
 3. **Stacked and stranded PRs.** A child PR (based on another `daily/*` branch) stays draft
    until its parent merges. List own open PRs:
    `gh pr list --state open --label agent --json number,isDraft,baseRefName,headRefName,body`.
-   Handle (a) each PR whose base is not `main` and whose parent PR has merged:
-   `gh pr edit N --base main`; and (b) each **draft** PR with base `main` whose body says
-   `**Status:** ready-for-review` (a retarget or ready-flip a previous run did not finish). For
-   each: rebase it onto `origin/main` (§3) in its WT and `git -C WT push --force-with-lease`. If
-   its body says `**Status:** ready-for-review`, run the full suite in WT (§9 gate); if it passes,
-   `gh pr ready N`. If the rebase conflicts or the suite fails, set `**Status:** in-progress`
-   (and `**Last update:**`, `## Where I left off`) via `gh pr edit N --body-file FILE`, so §3
-   resumes it.
+   For a PR whose base is not `main`, find its parent PR with
+   `gh pr list --state all --head <baseRefName> --json number,state,mergedAt`. Handle (a) each
+   PR whose parent PR has merged: `gh pr edit N --base main`; (b) each PR whose parent PR was
+   **closed unmerged**: `gh pr edit N --base main` too; and (c) each **draft** PR with base
+   `main` whose body says `**Status:** ready-for-review` (a retarget or ready-flip a previous run
+   did not finish). For each: rebase it onto `origin/main` (§3) in its WT and
+   `git -C WT push --force-with-lease`. For (b): if the child's work depended on the closed
+   parent, set `**Status:** blocked — parent closed` (name the parent in `## Where I left off`);
+   otherwise set `**Status:** in-progress` so §3 continues it. If its body says
+   `**Status:** ready-for-review`, run the full suite in WT (§9 gate); if it passes,
+   `gh pr ready N`. If the rebase conflicts, first `git -C WT rebase --abort`; on a conflict or a
+   failing suite, set `**Status:** in-progress` (and `**Last update:**`, `## Where I left off`)
+   via `gh pr edit N --body-file FILE`, so §3 resumes it.
 4. **Don't duplicate work in flight.** The plans in `docs/plans/ready/`, the pins and the
    roadmap that you read from the live checkout reflect `main` only: work sitting in an open
    PR still shows up there. Before taking a work item in §4, §5 or §5b, list
@@ -96,6 +101,15 @@ gh run list --branch main --limit 1 --json conclusion,displayTitle
 ```
 
 If the latest `main` run is **`failure`**, that is **today's work** — stop here and fix it.
+
+**One fix-red-main PR at a time.** First look for one already open:
+`gh pr list --state open --label agent --json number,headRefName,isDraft,labels,body` and pick
+any whose `headRefName` contains `fix-red-main`. If one exists, open nothing new:
+- labeled `changes-requested` → fix it in §1.7;
+- `**Status:** in-progress` → resume it in §3;
+- ready and awaiting review (or blocked) → leave it; continue with the normal flow (§1.7, §2,
+  §3) for existing PRs only, and open no new PR tonight: the §3.5 gate stands down.
+Only if none exists do the steps below.
 Do not open new feature work on top of a broken trunk, and do not skip the day: a red `main`
 poisons the merge ref of *every* open PR, so all of them look broken and none can land.
 
@@ -118,7 +132,10 @@ visible here. Nobody was looking. Now you are.
 ```
 gh pr list --state open --label agent --label changes-requested --json number,title,headRefName
 ```
-For each, oldest first: open its WT (§1.2 step 2 with `B` = headRefName), rebase it current
+First skip any of them whose body says `**Status:** blocked`, or that has an
+`ESCALATION: fix failed on 2 nights` comment newer than the newest reviewer comment (it is
+waiting on the owner; don't retry or comment again). For each remaining one, oldest first:
+open its WT (§1.2 step 2 with `B` = headRefName), rebase it current
 (§3), read the newest `## Reviewer: changes requested (n/3)` comment (`gh pr view N --comments`),
 address every numbered ask, commit (`git -C WT add <paths> && git -C WT commit -m ...`), and
 `git -C WT push --force-with-lease`. Run the full suite in WT (§9 gate:
@@ -189,15 +206,18 @@ from §8).
   Do **not** start new work today.
 - If an in-progress PR's `**Last update:**` is **≥ 3 days** old: flip it to
   `**Status:** blocked — stale` via `gh pr edit` (update `**Last update:**` too), note it in
-  the run history, and do **not** auto-resume it (a human should look). Then go to the
-  backlog gate (§3.5) before picking fresh work.
+  the run history, and do **not** auto-resume it (a human should look). If its head branch is
+  the base of other open `daily/*` PRs (a stack parent), flip each such child to
+  `**Status:** blocked — parent stale` the same way, so neither sits silently in the backlog.
+  Then go to the backlog gate (§3.5) before picking fresh work.
 
 If nothing is resumable: go to the backlog gate (§3.5).
 
 ## §3.5 — Backlog gate (before any new work)
 
 Every route into §4, §5, §5b or §6 passes through here. If §2 found **more than 4** open agent
-PRs, stand down now (§2: skip-branch log entry, no PR, exit clean). Otherwise continue to §4.
+PRs, or if `main` is red and a fix-red-main PR is already open (§1.5), stand down now (§2:
+skip-branch log entry, no PR, exit clean). Otherwise continue to §4.
 The one exception is a red-`main` fix (§1.5): it is not new feature work, and while `main` is
 red no open PR can land, so the backlog cannot drain until it is fixed.
 
