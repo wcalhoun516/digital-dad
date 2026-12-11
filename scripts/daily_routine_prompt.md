@@ -71,11 +71,17 @@ unsure about. Do not start editing until you've read items 1–4.
    Otherwise WT is a detached checkout of `origin/main` (or `origin/P`): start the branch with
    `git -C WT switch -c B` and push with `git -C WT push -u origin HEAD`. `.venv` is symlinked
    in. Remove WT when the run is over: `"$FLEET_HOME/bin/fleet-worktree.sh" --remove digital-dad B`.
-3. **Stacked PRs.** A child PR (based on another `daily/*` branch) stays draft until its parent
-   merges. For each own open PR (`--label agent`) whose base is not `main`: if the parent PR has
-   merged, `gh pr edit N --base main`, then rebase it onto `origin/main` (§3) in its WT and
-   `git -C WT push --force-with-lease`. If its body says `**Status:** ready-for-review`, run the
-   full suite in WT (§9 gate), push, then `gh pr ready N`.
+3. **Stacked and stranded PRs.** A child PR (based on another `daily/*` branch) stays draft
+   until its parent merges. List own open PRs:
+   `gh pr list --state open --label agent --json number,isDraft,baseRefName,headRefName,body`.
+   Handle (a) each PR whose base is not `main` and whose parent PR has merged:
+   `gh pr edit N --base main`; and (b) each **draft** PR with base `main` whose body says
+   `**Status:** ready-for-review` (a retarget or ready-flip a previous run did not finish). For
+   each: rebase it onto `origin/main` (§3) in its WT and `git -C WT push --force-with-lease`. If
+   its body says `**Status:** ready-for-review`, run the full suite in WT (§9 gate); if it passes,
+   `gh pr ready N`. If the rebase conflicts or the suite fails, set `**Status:** in-progress`
+   (and `**Last update:**`, `## Where I left off`) via `gh pr edit N --body-file FILE`, so §3
+   resumes it.
 4. **Don't duplicate work in flight.** The plans in `docs/plans/ready/`, the pins and the
    roadmap that you read from the live checkout reflect `main` only: work sitting in an open
    PR still shows up there. Before taking a work item in §4, §5 or §5b, list
@@ -118,8 +124,12 @@ address every numbered ask, commit (`git -C WT add <paths> && git -C WT commit -
 `git -C WT push --force-with-lease`. Run the full suite in WT (§9 gate:
 `cd WT && .venv/bin/python -m pytest -q`, plus `cd WT && make verify`). Only if it passes,
 remove **only** that label: `gh pr edit N --remove-label changes-requested`. If it does not
-pass, leave the label on and post a comment (`gh pr comment N --body-file FILE`) saying what
-still fails and why; the next run retries. Never add or remove `needs-owner` (the owner's
+pass, leave the label on and post a comment (`gh pr comment N --body-file FILE`) whose first
+line is `fleet-build: fix attempt failed`, then what still fails and why; the next run retries.
+If that marker comment already exists from an earlier night (newer than the newest reviewer
+comment), this is the second failed night: set `**Status:** blocked` in the PR body, post a
+comment whose first line is `ESCALATION: fix failed on 2 nights` (via `--body-file`) with the
+details, leave the label on, and stop retrying it. Never add or remove `needs-owner` (the owner's
 label). A PR the reviewer closed after 3 bounces stays closed: never reopen it; start fresh on
 a new branch only if the plan still calls for that work. This runs whatever §2 finds: fixing a
 bounced PR is how the backlog shrinks.
@@ -135,10 +145,11 @@ own in-progress PRs still go ahead. Write a short body file (counts and PR numbe
 ```
 "$FLEET_HOME/bin/fleet-alert.sh" --kind ALERT --dedup digital-dad-backlog "digital-dad builder stood down: backlog" BODY_FILE
 ```
-If §3 then has nothing to resume, **stand down**: append a `[skipped]` Run-history entry to
+Every route to new work (§4, §5, §5b, §6) passes the backlog gate (§3.5), which **stands
+down**: append a `[skipped]` Run-history entry to
 `docs/daily-log.md` (§10) noting the count, commit it on a fresh `daily/YYYY-MM-DD-skipped`
 branch (in its own worktree, §1.2), push that branch, and **exit clean** — do **not** open a PR
-for it. Do not proceed to §4+. (Those skip branches carry a one-line doc change each and
+for it. (Those skip branches carry a one-line doc change each and
 are safe for a human to delete in bulk.)
 
 > **Never open a PR to announce a skip.** A skip PR is itself a `daily/*` PR, so it counts
@@ -178,11 +189,17 @@ from §8).
   Do **not** start new work today.
 - If an in-progress PR's `**Last update:**` is **≥ 3 days** old: flip it to
   `**Status:** blocked — stale` via `gh pr edit` (update `**Last update:**` too), note it in
-  the run history, and do **not** auto-resume it (a human should look). Then continue to §4 to
-  pick fresh work.
+  the run history, and do **not** auto-resume it (a human should look). Then go to the
+  backlog gate (§3.5) before picking fresh work.
 
-If nothing is resumable: if §2 found more than 4 open agent PRs, stand down now (§2);
-otherwise continue.
+If nothing is resumable: go to the backlog gate (§3.5).
+
+## §3.5 — Backlog gate (before any new work)
+
+Every route into §4, §5, §5b or §6 passes through here. If §2 found **more than 4** open agent
+PRs, stand down now (§2: skip-branch log entry, no PR, exit clean). Otherwise continue to §4.
+The one exception is a red-`main` fix (§1.5): it is not new feature work, and while `main` is
+red no open PR can land, so the backlog cannot drain until it is fixed.
 
 ## §4 — Hot path: pre-baked plans (highest priority)
 
@@ -190,7 +207,8 @@ Look in `docs/plans/ready/*.md`. If any exist, pick the **oldest by filename** (
 `NNNN` prefix) that no open agent PR already covers (§1.2 step 4). Invoke `superpowers:executing-plans` on it. That plan governs your work for
 the day. When complete, move the plan file to `docs/plans/done/` as part of your PR.
 
-This is the **preferred** source of work. Only if `plans/ready/` is empty do you fall to §5.
+This is the **preferred** source of work. If none remains (empty, or all covered by open agent
+PRs): continue to §5.
 
 ## §5 — User pins (middle priority)
 
@@ -198,7 +216,7 @@ Open `docs/daily-log.md`, section `## User pins`. Take the **first unchecked `[ 
 that isn't the placeholder `(no pins yet)`. That line is your task for the day. Do **not**
 check it off yourself — the owner does that when the PR merges.
 
-If there are no actionable pins, fall to §5b.
+If none remains (no actionable pins, or all covered by open agent PRs): continue to §5b.
 
 ## §5b — Cold path: roadmap (lowest priority)
 
@@ -213,6 +231,10 @@ If there are no actionable pins, fall to §5b.
    that no open agent PR already covers (§1.2 step 4)
    (P1 before P2 before P3; an item is "started" if it's marked `(in progress …)` or `(done …)`).
 4. That item is your task. Note its number/category for §8 and §10.
+
+If no category has an actionable item (or all are covered by open agent PRs), exit clean with
+no work: append a `[skipped]` Run-history entry ("nothing actionable") the same way as a §2
+stand-down (skip branch, no PR) and exit.
 
 If the chosen item is large (L), scope today's PR to a coherent first slice, not the whole thing.
 
@@ -312,8 +334,9 @@ into the run — beyond that, stop and flip to `in-progress` for a future run to
   passed in WT (`cd WT && .venv/bin/python -m pytest -q`, the same one the reviewer runs),
   mark it ready with `gh pr ready <num>` — that is what queues it for the reviewer. Never merge.
   **Pre-existing failures** (the reviewer's rule): a check that fails identically on a fresh
-  `origin/main` worktree (`"$FLEET_HOME/bin/fleet-worktree.sh" digital-dad main-check`, run the
-  same command there, then `"$FLEET_HOME/bin/fleet-worktree.sh" --remove digital-dad main-check`)
+  `origin/main` worktree (first `"$FLEET_HOME/bin/fleet-worktree.sh" --remove digital-dad main-check`
+  so a stale one is never reused, then `"$FLEET_HOME/bin/fleet-worktree.sh" digital-dad main-check`,
+  run the same command there, then `--remove` it again)
   does not block `gh pr ready`; record it under `## Verification` as
   `main already red: <check/test>`. Anything that fails only on your branch blocks.
   Before the final push, add one dated entry for this work to `docs/changelog.md` (newest on

@@ -53,9 +53,10 @@ All three "headline" features are complete and shipping:
 - **Weekly** (`bin/`): `com.calhoun.digitaldad-weekly`, Sun 03:00 — refreshes the corpus
   and dashboard. **Do not modify this from automated runs.**
 - **Daily product-dev agent** (`scripts/`): `com.calhoun.digitaldad-daily`, 01:00 — runs
-  Claude headlessly to produce one small reviewable **draft** PR per day. Its playbook is
+  Claude headlessly to produce one small reviewable PR per day (a draft while unfinished,
+  marked ready once done and tested). Its playbook is
   [`scripts/daily_routine_prompt.md`](scripts/daily_routine_prompt.md). It never merges
-  and never pushes to `main`.
+  (a separate reviewer run merges ready PRs) and never pushes to `main`.
 
 See [`docs/architecture.md`](docs/architecture.md) for the full map and
 [`docs/decisions.md`](docs/decisions.md) for *why* things are the way they are.

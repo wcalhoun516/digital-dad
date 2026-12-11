@@ -76,9 +76,10 @@ scheduler or the weekly cron. Its envelope is structural (see `daily_routine_pro
 **Why:** the owner wants it to function as a genuine automated product-dev system across the
 whole codebase — nothing is off-limits to *edit*. Safety comes from git/process guardrails
 (no merge, no push to main, no force-push/reset, no self-modifying scheduler, no touching
-other `daily/*` branches, leave the human-curated roadmap/changelog alone), not from
-file bans.
-**Implication:** review the draft PR each day — that's the safety net, by design.
+other `daily/*` branches, leave the human-curated roadmap alone; in the changelog the agent
+may only add a new entry, humans curate existing entries), not from file bans.
+**Implication:** a separate reviewer run reviews and merges ready PRs (a draft means
+unfinished) — that review is the safety net, by design.
 
 ### D13 — Mobile-responsive is CSS-foundation-first; D3 chart resize deferred
 **Why:** the family opens the dashboard on phones (roadmap #20). The cheap, low-risk,
