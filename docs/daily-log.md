@@ -1519,6 +1519,103 @@ Format:
   the 2026-09-19 deletion recurring. A §5b tally of "the last 7" will read short until those
   land, and should say so rather than tally a file it knows is incomplete.
 
+### 2026-09-25 — family — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/115
+- Source: roadmap:family (#48 — deliver the year-in-review digest)
+- Summary: **Roadmap #48 says "generalize the glob." Doing literally that would have undone a
+  guard this log installed on purpose.** The 2026-09-13 entry records it: `latest_email_payload`
+  globs `on_this_day_*.html` *specifically* so a year-in-review file sharing `data/cron/emails/`
+  cannot be drafted as the weekly note. Widening to `*.html` would have made the newest file of
+  either kind win — the exact bug the narrow glob prevents. So the glob was not widened; delivery
+  learned about **kinds** instead. A frozen `EmailKind` registry (`label`, `pattern`, `log_name`,
+  `detail_fields`) gives each keepsake its own pattern, and adding a kind is a registry entry,
+  never a looser pattern. **The glob was only one of three hard-codings.** Fixing it alone would
+  have produced a dry run reading "On This Day / From the archive / Headline: N/A" for an annual
+  digest: the log path and the dry-run's field labels were hard-coded too. All three now derive
+  from the kind, so the annual digest reports Year/Articles/Words under its own heading. The old
+  flat `headline`/`matched_article` payload keys were **removed rather than kept alongside**
+  `details` — two mechanisms for one job is how they drift. **The digest had no log at all**, so
+  even a correct reader had no subject to find; `year_in_review.run()` now appends a record, and
+  `on_this_day.py`'s hard-coded log path was re-pointed at `log_path_for("on-this-day")` so
+  writer and reader cannot disagree about where the weekly log lives. **A footgun caught by its
+  own test, mid-implementation.** `run()` first took `log_path` as its own argument defaulting to
+  the live cron log — and a *pre-existing* test that passed only `email_dir=tmp_path` promptly
+  appended a pytest temp path to the real `data/cron/year_in_review.jsonl`, which `make
+  send-year-in-review` reads. It would have reported a subject for a file that does not exist.
+  The parameter was **deleted**, not defaulted more carefully: the log path is now derived from
+  `email_dir.parent`, so redirecting the render necessarily redirects the log. Same
+  "paired, not separately configured" shape as `rejected_dir_for()` in #114. The regression test
+  was written first and watched fail. **Mutation-tested — 14 mutants, 14 caught, zero survivors**
+  (glob widening, unknown-kind silently defaulting, kind-ignoring log path, reversed sort,
+  truncate-instead-of-append, log-written-on-a-dry-run, dropped subject). This mattered more than
+  usual because every new symbol can only fail as an `ImportError` first, which proves nothing
+  about the assertions. **The trap that nearly made this a false green — read this one.** After
+  the harness ran, `make verify` passed **1623/1623** while the *live* `make send-year-in-review`
+  printed a full path where the source plainly said `emails[0].name`. Mutant M9 was
+  `emails[0].name` → `str(emails[0])`: **same byte length**, so at this volume's mtime
+  granularity Python kept the mutated `.pyc` after a byte-correct restore. The known
+  `__pycache__` hazard, but with a new and worse symptom — **stale bytecode does not always show
+  up as a red test.** A green suite was not evidence the bytecode was current; only running the
+  real command was. Cleared and re-verified. Two other loose ends were chased rather than waved
+  off: seven tmp-path records in the live log turned out to be mutant M12 (the one that breaks
+  the pairing) doing exactly what it was written to do, not a leak in the shipped code — the full
+  suite leaves the live log untouched, confirmed by deleting it and re-running. And a +23 test
+  delta against a +22 hand-count reconciled to `test_makefile_targets.py`, which auto-derives a
+  parametrized case per documented target, so documenting `make send-year-in-review` generated
+  its own test. **Verification:** `make verify` **exit 0** — ruff clean, **1623 passed**, dashboard
+  builds; ID-level diff against a clean `origin/main` worktree shows **+23 added, zero removed**
+  (1600 → 1623). Both kinds confirmed live: the digest reports "2024 — A Year in the Archive",
+  12 articles, 24,775 words, and `make send-on-this-day` is byte-for-byte unchanged in behaviour.
+  **A documented refusal:** the anthology is deliberately *not* a kind, because mailing it needs
+  a PDF attachment the Gmail-MCP `html_body` payload cannot carry — recorded in the README so the
+  next run does not mistake the omission for an oversight. Nothing here sends mail; D9 holds.
+
+### 2026-09-26 — dashboard — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/116
+- Source: roadmap:#38 (the PARTIAL dashboard remainder)
+- Summary: **The archive now says what it is made of, and the honest answer is uncomfortable:
+  181 items, 340,720 words, 100% `article`, 100% `george`.** Roadmap #62 keeps the LoRA track
+  open on the hypothesis that every run so far was token-starved, and #38's remainder asked for
+  a corpus-composition panel — but nothing in the repo answered the prior question of what the
+  corpus actually contains. New `analysis/corpus_composition.py` + a panel at the top of the
+  Raw Corpus tab, which is where it belongs: beside the corpus it describes, not as an 18th nav
+  tab. **Three obvious implementations would each have produced a dial that lies, and all three
+  were caught by reading real data rather than by reasoning.** (1) Tallying `load_articles()`
+  would report "0 books" forever: `ingest.review.accept_item` appends a manifest entry with no
+  `file` key, `load_articles` skips exactly those, and nothing in `ingest/` ever writes
+  `data/raw/<id>.json` — so **every accepted ingest item is currently invisible to the entire
+  analysis pipeline**. The module therefore reads the *manifest*, and reports unreadable
+  material as its own line rather than dropping it, so the gap is visible instead of silent.
+  (2) Counting documents would describe a different archive than the one a model reads — one
+  ebook is ~80k words, roughly today's whole corpus — so shares are **word** shares, and the
+  panel says so on screen. (3) Tallying raw manifest entries would over-report by 23 items and
+  37,728 words (11%), because the manifest carries http/https twins of the same file; it reuses
+  the loader's own `dedupe_manifest_entries` so the repo collapses twins in one place, not two.
+  **A fingerprint-skip trap, avoided deliberately and pinned with two tests:** the corpus
+  fingerprint hashes what `load_articles` returns, so the arrival of a book leaves it unchanged
+  — gating this module on `_should_run` would have pinned the panel at "100% article" through
+  the very event it exists to report. It reads only the manifest, so running it every time is
+  free. **Mutation-tested — 11 mutants, 11 caught, no survivors**, which was the point: every
+  new symbol's first failure is an `ImportError`, and that proves nothing about the assertions.
+  The mutants worth naming are the two that exist because a green suite lied here before: adding
+  a field to `compose`'s return without updating `_EMPTY_DEFAULTS` (a fresh clone would render
+  `undefined` while every string assertion stayed green), and rendering row cells with
+  `.innerHTML`. **The panel is exercised in live headless Chromium**, not only as a grep over
+  `template.html`, because a string match cannot tell whether the thing renders: the XSS test
+  feeds a modality name of `<img src=x onerror=...>` — provenance an operator controls — and
+  asserts `window.__pwned` stays undefined, and the unreadable-material test asserts the note is
+  *visible*, since it is built hidden and rendering 80,900 un-analyzable words into a `hidden`
+  element would be this panel's worst failure. That live pass also cost an hour to a
+  non-bug: tab renders are deferred 50ms after the click so `display:block` lands before D3
+  measures widths, so the first fresh-clone assertion raced the render. Waiting on the render
+  rather than on a duration; noted in the test so the next person doesn't read it as flakiness.
+  **Verification:** `make verify` — ruff clean, **1682 passed**, zero warnings, dashboard builds;
+  `__pycache__` cleared before every red→green proof and before each mutant. Test delta measured
+  against a clean `origin/main` worktree rather than estimated: **1650 → 1682 collected** (30 new
+  tests in two files, plus 2 auto-parametrized cases the repo's own coverage gates added on their
+  own). Both dashboard paths exercised end to end: the real injection (181 / 340,720) and the
+  fresh-clone stub fallback, by moving the artifact aside and restoring it.
+
 ### 2026-09-27 — dashboard — ready-for-review
 - PR: https://github.com/wcalhoun516/digital-dad/pull/119
 - Source: plan:ready/0011 (step 5's route and panel — the last open piece; plan moved to `plans/done/`)
@@ -1542,3 +1639,316 @@ Format:
   diff against a clean `origin/main` worktree shows zero tests removed. **14 mutants, 14 caught.**
   On the owner's real data the dial reads `unknown` everywhere, as the plan predicted: one run
   per experiment, and D20 wrote its reports with `--output`, not to `voice_eval.json`.
+
+### 2026-09-28 — training — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/120
+- Source: roadmap:#41 (first slice)
+- Summary: **The training set is now his written voice by rule, not by accident — and a crash
+  that was one accepted ingest item away is gone.** `training/prepare.py` indexed
+  `entry["file"]` on every manifest entry, but `ingest.review.accept_item` writes none, so the
+  first book the owner accepted would have killed `make training` (and `make all`) with
+  `KeyError: 'file'` — reproduced red before fixing. #116 found that ingested items are
+  invisible to *analysis*; training did not skip them, it crashed. New `training_exclusion()`
+  decides from `provenance` what may train: `authorship: george`, a written modality, a raw
+  file. Talks (`spoken`) and co-authored pieces (`not-his`) are left out of **every**
+  artifact, not just the splits; a modality in neither set fails closed (`unclassified`), and a
+  test pins that every value in `ingest.provenance.MODALITIES` is classified exactly once, so
+  adding one forces a decision. Policy is checked before readability, so the `unreadable`
+  count is exactly the material that *should* train but cannot yet — the number that says
+  when #38's raw-file gap starts costing tokens. Passage records carry `modality` beside
+  `shape`; it rides through `voice_trials` and `voice_eval` onto every judged record, and both
+  `aggregate()` and `aggregate_style()` add a `by_modality` slice beside the pooled headline.
+  **On the real corpus it is a no-op, deliberately:** prepare run into a temp dir gives 540 +
+  127 passages identical to the owner's split apart from the new key, and the other four
+  artifacts byte-identical; an offline style pass over 12 real held-out trials gives one
+  `article` slice equal to the pooled summary, and the markdown suppresses a one-slice
+  breakdown. The value arrives with the first talk or letter. **Not done (next slice):**
+  ingested items still have no raw file (#38's gap), so written ingest material is counted
+  `unreadable` rather than trained on; per-modality *conditioning* (a modality-aware system
+  prompt) is left until there is a second modality to condition on.
+  **Verification:** `make verify` exit 0 (ruff clean, all tests pass, dashboard builds);
+  `__pycache__` cleared before every red→green proof. **16 mutants, 16 caught.**
+  **Log housekeeping:** restored #116's 09-26 entry, dropped when #115 merged after it
+  (verbatim from `a2cbd65`). `main` is also missing 09-21 → 09-24; open PR #119 restores
+  those, so they are not duplicated here — merging #119 after this will conflict in this file,
+  and the resolution is keep both, ordered by date.
+
+### 2026-09-29 — infra — ready-for-review
+- PR: #121
+- Source: roadmap:#47
+- Summary: The six derived builders (`intellectual_arc`, `reading_room`, `calhoun_isms`,
+  `entity_graph`, `entity_stance`, `contradictions`) now run inside `make analyze`, so the weekly
+  cron refreshes them without any change to `bin/`. **Selection:** `main` green; 2 open daily PRs
+  (#119, #120, both ready-for-review, so nothing to resume); `plans/ready/` holds only 0011, which
+  #119 closes; no pins. For the cold-path tally I read the last 7 entries **with #119's restored
+  09-21 → 09-24 and 09-27 entries included**, because `main`'s log still lacks them (the tally on
+  `main` alone would have been wrong): analysis 2, dashboard 2, docs/family/training 1 each,
+  **infra 0, scraper 0**. Scraper has nothing unstarted, so the pick was infra. #47 and #63 are
+  both P2·S; I took #47. **Design:** the builders are gated on an `inputs_fingerprint`, an MD5
+  over the corpus fingerprint plus the bytes of the upstream JSON each reads, not on the corpus
+  alone. That is the actual cause of the staleness: `themes.json`/`entities.json` were regenerated
+  on 09-19 with the corpus unchanged (boilerplate pruning), so a corpus-only gate would have kept
+  every derived tab frozen anyway. Failures are crash-isolated: a crash is logged, the rest still
+  run, the failed builder is not recorded (so it retries next run), and the process exits 1 so
+  the weekly step reads `failed`. **Real data (sandbox copy in `/tmp`, so the owner's tracked
+  outputs and `runs.jsonl` are untouched):** run 1 builds all six (~47s, 41s of it
+  `contradictions`). Run 2 skips all six. A real `themes.json` edit re-runs only its three
+  dependents. `--force` re-runs everything. The refresh is not cosmetic: the Reading Room goes
+  175 → 180 articles, and the entity graph goes 192 → 171 edges after the 09-19 pruning.
+  **Mutation-tested: 10 mutants, 10 caught.** One mutant first looked like a survivor. The
+  harness had replaced the *first* `sys.exit(1)` in the file, the `--local/--remote` guard, not
+  the new one. Applied by hand to the right line, it was caught. `__pycache__` was cleared before
+  every run. **Log note:** this entry is appended after 09-28's. #119 carries the restored
+  09-21 → 09-24 and 09-27 entries, so whichever merges second will conflict here. Keep both
+  sides, ordered by date.
+
+### 2026-09-30 — ingest — ready-for-review
+- PR: #122
+- Source: roadmap:#34
+- Summary: **`.pdf` ingest handler + no-text-layer detection — the first user of the `ingest`
+  extra (`pypdf>=5.0`, pure Python; in `all` and CI).** **Category pick:** `main`'s log is
+  missing 09-21→09-24 (restored by #119) and **09-26 (#116), dropped again when #115 merged
+  after it (restored by #120).** So the last 7 were rebuilt from merge commits + open
+  PRs #119–#121: docs, analysis, family, dashboard ×2, training, infra. `scraper` was least
+  worked but has no open items (#8–#10 done), so `ingest` (last run 09-05) was next, and #34 is
+  the roadmap's own next step after #41. **Design:** pypdf's *layout* extraction, because the
+  plain mode drops the vertical gaps that are a PDF's only paragraph breaks. A mutation run
+  confirmed the paragraph test fails without it. Wrapped lines are rejoined, and bare folios on a
+  page's first/last line are dropped. Whitespace is normalized directly rather than via
+  `clean_text`, whose Forbes-boilerplate regexes (`I am a.*?contributor`) would eat prose. Scanned
+  pages are named in a warning deferring them to OCR (#36); confidence is the share of pages read,
+  and a fully scanned file stages at 0.0. Password-protected → refused. Permissions-only (empty
+  user password) → opened. The creation date is kept as *approximate* (it dates the file, not the
+  writing), and every PDF's modality is flagged as a guess. **Missing pypdf** → new
+  `MissingDependency`: the file is counted as skipped, `make ingest` prints the install hint, and
+  **nothing is staged**, so no empty placeholder outlives the install. **Depth — a pre-existing
+  bug this PR would have made common:** every refused/scanned file extracts to the same empty
+  text, so the second one was reported "already queued" and never reviewed. `stage_file` now
+  keys text-less extractions on the file bytes. **Verified beyond fixtures** on a real Chromium
+  PDF (justified text, page-number footer): paragraphs intact, folio gone. `make ingest` twice →
+  staged 2, then 2 already queued.
+
+### 2026-10-01 — analysis — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/123
+- Source: roadmap:#43
+- Summary: **The positions index — what he held to be true, grouped by subject, with his
+  won/lost record.** `analysis/positions.py` → `data/analysis/positions.json` (`make positions`),
+  built to the approved 2026-09-07 spec: 611 adjudicated claims across 402 topic strings fold
+  into **107 subjects** (inflation 70 claims: 9V/25M/27W; Fed policy 40; energy 33...), verdicts
+  through `adjudicate.effective_verdict` so a human ruling wins. **Category pick:** `main`'s log
+  is again missing 09-21→09-24 and 09-26 (restored by the open #119/#120), so the last 7 were
+  rebuilt from branches + merges: analysis 09-24, family, dashboard ×2, training, infra, ingest.
+  `docs` and `scraper` have no open items; `analysis` was least recent. Plan 0011 still sits in
+  `ready/` on `main` but #119 completes and moves it, so it was not re-executed. **Measured, not
+  guessed:** three embedding variants were scored against hand-labelled same/different topic
+  pairs on the real corpus. Topic-only merged Tesla with Alibaba valuation, and claims-only
+  merged "stock market" into "Fed policy"; only the topic+claims blend got all pairs right.
+  **The held-out check overturned the first threshold.** 0.60 was the conservative edge of the
+  plateau on the first 22 pairs; ten more, labelled *before* seeing results, split "Ant Group
+  IPO" from "Ant Group regulation" at 0.60, and only 0.45–0.50 score all 32. Default moved to
+  0.50 rather than dropping the label; subjects are now topic *areas* (oil + natural gas;
+  inflation + deflation), flagged for the owner. The pairs live in `eval/positions_pairs.json`,
+  `make positions ARGS=--sweep` re-runs the measurement, and a guard fails if the shipped
+  artifact breaks a pair. **Mutation-tested: 25/25 caught**; the first pass left two survivors
+  (the blend and cosine normalization were unpinned), and a third was an equivalent mutant
+  exposing a dead guard, deleted. Average linkage is incremental (0.7s vs 163s for the naive
+  loop). Not in the dashboard or the weekly refresh yet — #121 owns that wiring.
+
+### 2026-10-02 — training — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/124
+- Source: roadmap:#54
+- Summary: DAPT dataset (first slice of #54): `make dapt-prep` stages his raw prose as `{"text"}` records on exactly the instruction split's articles (membership from `metadata.csv`, split by `prepare`'s own functions) behind a five-check gate. Real corpus: 483 train / 112 valid records, 335,602 Gemma tokens, 0 truncated, 0 new held-out 8-grams (318 already shared by both arms — his own reuse). No training run. Tally note: `main`'s log still lacks 09-21→09-24 and 09-26 (held by #119/#120), so §5b was tallied from PR metadata.
+
+### 2026-10-03 — family — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/125
+- Source: roadmap:#45 (first slice)
+- Summary: The weekly column's compose/render core, `analysis/weekly_column.py`: `build_evidence_pack` (claims plus passages, one `[n]` per article), `compose` (grounded T2 prompt, with gate feedback for retries), and `render_html` (record rendered from the tally, refuses unresolved markers). No CLI or runner until the #46 gate exists. Live on the real inflation position: 7/7 quotes were verbatim **once whitespace is ignored**, because the corpus has glued words (`caseagainstan`). #46's matcher must therefore drop whitespace, not just collapse it. Mutation testing: 26/26 caught. Plan 0011 is skipped as done in #119. §5b was tallied from PR metadata (`main`'s log still lacks 09-21→09-24 and 09-26).
+
+### 2026-10-04 — infra — ready-for-review
+- PR: #126
+- Source: roadmap:#63
+- Summary: Roadmap **#63 (P2·S·infra)** — **unattended runs can no longer block on the HF hub
+  when the weights are already on disk.** New `analysis/hub_offline.py` (pure): offline exactly
+  when every model is *provably* cached (`refs/main` → a snapshot holding `config.json`, or a
+  local dir — a half-finished download stays online so it resumes), an explicit
+  `HF_HUB_OFFLINE`/`TRANSFORMERS_OFFLINE` always wins, and the hub timeouts are pinned otherwise.
+  Wired into `voice_candidates._live_mlx` (applied *before* `mlx_lm` is imported, because
+  `huggingface_hub` reads the flag once at import, and patches an already-imported hub) and
+  `retrain_watch` (the `mlx_lm.lora` subprocess gets the env, keyed on the config's `model:`).
+  **Live proof** against the real cache: mlx_lm's own `_download` on the cached gemma-4-e4b
+  opened **1** hub socket without the fix and **0** with it, resolving the same snapshot.
+  Mutation pass: **11/11** mutants of the policy killed. **Category tally note:** `main`'s log
+  stops at 09-25 because 09-27…10-03 sit in unmerged PRs (#119–#125), so the tally was taken
+  from those PR bodies. Scraper (last worked 08-23) and docs have no unstarted items, and the
+  dashboard items are all done, so infra (09-29) was next. **A mishap, disclosed:** the first
+  red draft of the pipeline test monkeypatched `_default_step`, missed the seam (bound as a
+  default argument), and **really ran** `prepare` + `preflight` + `mlx_lm.lora` against a fake
+  model. lora died at load (no adapters written), but `prepare` regenerated the gitignored
+  `data/training/*`. The split is a stable slug hash, so it is byte-equivalent to a normal
+  `make training`. The test now fakes `subprocess.call` itself. The 35-minute stall itself was
+  not reproduced: why the hub's 10s default read timeout did not fire on a `CLOSE_WAIT` socket
+  is still unexplained, which is why going offline (no socket at all) is the fix, not a timeout.
+
+### 2026-10-05 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold.** `main` is
+  green (latest run on #115's merge: success), so there was no §1.5 trunk fix to make. One of
+  the eight, **#119** (plan 0011 step 5), is no longer a draft, so it looks like the owner
+  marked it ready. It still counts because §2's command counts every open `daily/*` PR. If
+  #119 merges, the count drops to 7 and tomorrow's run picks up work again. **Note for whoever
+  merges:** `main`'s run history stops at 09-25. The entries for 09-27 through 10-04 live only
+  on the unmerged branches (#119–#126), so this entry sits directly after 09-25 here. When those
+  PRs land, resolve any conflict in this file by **keeping both sides**, ordered by date.
+
+### 2026-10-06 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. This is the second
+  skip in a row.** `main` is green (latest run on #115's merge: success) and unchanged since
+  yesterday, so there was no §1.5 trunk fix. All eight are green in CI, `MERGEABLE`, and carry
+  `**Status:** ready-for-review`. None is `in-progress`, so §3 had nothing to resume or flag as
+  stale. Seven are still drafts (#120–#126) and need `gh pr ready <n>` before GitHub will merge
+  them. #119 is already un-drafted. Merging any one of them drops the count to 7 and restarts
+  the daily work. **Note for whoever merges:** like yesterday's (`daily/2026-10-05-skipped`),
+  this entry sits directly after 09-25 because the 09-27 to 10-05 entries live only on unmerged
+  branches. Resolve any conflict in this file by **keeping both sides**, ordered by date.
+
+### 2026-10-07 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. This is the third
+  skip in a row.** Nothing has changed since 10-05. `main` is still green (latest run on #115's
+  merge `dc3dc34`: success) and has had no new commits, so §1.5 had no trunk fix to make.
+  All eight PRs are green in CI, `MERGEABLE`, and carry `**Status:** ready-for-review`. None is
+  `in-progress`, so §3 had nothing to resume. #120–#126 are still drafts and need
+  `gh pr ready <n>` before they can merge. #119 is already un-drafted. Merging any one restarts
+  daily work, and plan `0011` is still waiting in `plans/ready/`. **Note for whoever merges:**
+  this entry sits directly after 09-25 for the same reason as the 10-05 and 10-06 skip entries.
+  The 09-27 to 10-04 entries live only on unmerged branches. Resolve any conflict here by
+  **keeping both sides**, ordered by date.
+
+### 2026-10-08 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. This is the fourth
+  skip in a row.** Nothing has changed since 10-05. `main` is still green (latest run on #115's
+  merge `dc3dc34`: success) with no new commits, so §1.5 had no trunk fix to make. All eight PRs
+  were re-checked tonight: green in CI, `MERGEABLE`, `**Status:** ready-for-review`, none
+  `in-progress`. #120–#126 are still drafts and need `gh pr ready <n>` before they can merge.
+  #119 is already un-drafted. Merging any one of them restarts daily work. **Housekeeping for the
+  owner:** four `[skipped]` branches (`daily/2026-10-05`…`10-08-skipped`) now hold one log entry
+  each, along with three older ones from 08-25 to 08-27. When the open PRs land, fold the four
+  entries into `main` in date order after 10-04, keeping both sides, and delete the branches.
+
+### 2026-10-09 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Fifth skip in a
+  row (10-05 → 10-09).** Nothing has changed since 10-05. `main` is green (latest run on `dc3dc34`,
+  #115's merge: success) and has no new commits. All eight PRs were re-checked tonight: CI
+  `SUCCESS`, `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`, so §3 had nothing to
+  resume or mark stale. #120–#126 are still drafts and need `gh pr ready <n>` before they can
+  merge. #119 is already un-drafted. Merging any one of them restarts daily work. **Housekeeping:**
+  five skip branches (`daily/2026-10-05`…`10-09-skipped`) each hold one log entry that `main`
+  doesn't have. Fold them in after 10-04 in date order, keeping both sides, then delete the
+  branches. The 08-25…08-27 skip branches are older leftovers.
+
+### 2026-10-10 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Sixth skip in a
+  row (10-05 → 10-10).** Nothing has changed since 10-05. `main` is green (latest run on `dc3dc34`,
+  #115's merge: success) and has no new commits. All eight PRs were re-checked tonight: CI
+  `SUCCESS`, `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`, so §3 had nothing to
+  resume or mark stale. #120–#126 are still drafts and need `gh pr ready <n>` before they can
+  merge. #119 is already un-drafted. Merging any one of them restarts daily work. **Housekeeping:**
+  six skip branches (`daily/2026-10-05`…`10-10-skipped`) each hold one log entry that `main`
+  doesn't have. Fold them in after 10-04 in date order, keeping both sides, then delete the
+  branches.
+
+### 2026-10-11 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Seventh skip in
+  a row (10-05 → 10-11).** Nothing has changed since 10-05. `main` is green (latest run on
+  `dc3dc34`: success) and has no new commits. All eight PRs were re-checked tonight: CI `SUCCESS`,
+  `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`. #120–#126 are still drafts and
+  need `gh pr ready <n>` before they can merge. #119 is already un-drafted. Merging any one
+  restarts daily work. **Housekeeping:** seven skip branches (`daily/2026-10-05`…`10-11-skipped`)
+  each hold one log entry that `main` doesn't have. Fold them in after 10-04 in date order,
+  keeping both sides, then delete the branches.
+
+### 2026-10-12 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Eighth skip in
+  a row (10-05 → 10-12).** Nothing has changed since 10-05. `main` is green (latest run on
+  `dc3dc34`: success) and has no new commits. All eight PRs were re-checked tonight: CI `SUCCESS`,
+  `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`. #120–#126 are still drafts and
+  need `gh pr ready <n>` before they can merge. #119 is already un-drafted. Merging any one
+  restarts daily work. **Housekeeping:** eight skip branches (`daily/2026-10-05`…`10-12-skipped`)
+  each hold one log entry that `main` doesn't have. Fold them in after 10-04 in date order,
+  keeping both sides, then delete the branches.
+
+### 2026-10-13 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Ninth skip in
+  a row (10-05 → 10-13).** Nothing has changed since 10-05. `main` is green (latest run on
+  `dc3dc34`: success) and has no new commits. All eight PRs were re-checked tonight: CI `SUCCESS`,
+  `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`. #120–#126 are still drafts and
+  need `gh pr ready <n>` before they can merge. #119 is already un-drafted. Merging any one
+  restarts daily work. **Housekeeping:** nine skip branches (`daily/2026-10-05`…`10-13-skipped`)
+  each hold one log entry that `main` doesn't have. Fold them in after 10-04 in date order,
+  keeping both sides, then delete the branches.
+
+### 2026-10-14 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Tenth skip in
+  a row (10-05 → 10-14).** Nothing has changed since 10-05. `main` is green (latest run on
+  `dc3dc34`: success) and has no new commits. All eight PRs were re-checked tonight: CI `SUCCESS`,
+  `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`. #120–#126 are still drafts and
+  need `gh pr ready <n>` before they can merge. #119 is already un-drafted. Merging any one
+  restarts daily work. **Housekeeping:** ten skip branches (`daily/2026-10-05`…`10-14-skipped`)
+  each hold one log entry that `main` doesn't have. Fold them in after 10-04 in date order,
+  keeping both sides, then delete the branches.
+
+### 2026-10-15 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Eleventh skip in
+  a row (10-05 → 10-15).** No change since 10-05. `main` is green (latest run on `dc3dc34`:
+  success) and has no new commits. All eight PRs were re-checked tonight: CI `SUCCESS`,
+  `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`, so there is nothing to resume.
+  #120–#126 are still drafts and need `gh pr ready <n>` before they can merge. #119 is already
+  un-drafted. Merging any one restarts daily work. **Housekeeping:** eleven skip branches
+  (`daily/2026-10-05`…`10-15-skipped`) each hold one log entry that `main` doesn't have. Fold
+  them in after 10-04 in date order, keeping both sides, then delete the branches.
+
+### 2026-10-16 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Twelfth skip in
+  a row (10-05 → 10-16).** No change since 10-05. `main` is green (latest run on `dc3dc34`:
+  success) and has no new commits. All eight PRs were re-checked tonight: CI `SUCCESS`,
+  `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`, so there is nothing to resume.
+  #120–#126 are still drafts, so each needs `gh pr ready <n>` before it can merge. #119 is
+  already un-drafted. Merging any one restarts daily work, starting with
+  `plans/ready/0011-operator-console.md` (still in the hot path). **Housekeeping:** twelve skip
+  branches (`daily/2026-10-05`…`10-16-skipped`) each hold one log entry that `main` doesn't have.
+  Fold them in after 10-04 in date order, keeping both sides, then delete the branches.
+
+### 2026-10-17 — docs — skipped
+- PR: skipped
+- Source: none (§2 backlog stand-down)
+- Summary: **Stood down: 8 open `daily/*` PRs (#119–#126), at the §2 threshold. Thirteenth skip
+  in a row (10-05 → 10-17).** Nothing has changed since 10-05. `main` is green (latest run on
+  `dc3dc34`: success) and has no new commits. All eight PRs were re-checked tonight: CI `SUCCESS`,
+  `MERGEABLE`, `**Status:** ready-for-review`, none `in-progress`, so there is nothing to resume.
+  #120–#126 are still drafts and each needs `gh pr ready <n>` before it can merge. #119 is
+  already un-drafted. Merging any one restarts daily work, starting with
+  `plans/ready/0011-operator-console.md`. **Housekeeping:** thirteen skip branches
+  (`daily/2026-10-05`…`10-17-skipped`) each hold one log entry that `main` doesn't have. Fold them
+  in after 10-04 in date order, keeping both sides, then delete the branches.
