@@ -5,7 +5,7 @@ PYTHON := .venv/bin/python
 # package drops out of the gate. E501 is off for the source packages only (see pyproject).
 LINT_PATHS := analysis scraper viz training tools bin ingest console tests
 
-.PHONY: retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
+.PHONY: retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
 
 scrape:
 	$(PYTHON) -m scraper $(ARGS)
@@ -40,6 +40,10 @@ ingest:
 ingest-review:
 	$(PYTHON) -m ingest.review $(ARGS)
 
+# The primary modules, then the derived builders (intellectual-arc, reading-room, calhoun-isms,
+# entity-graph, entity-stance, contradictions) with their defaults — each skipped unless the
+# corpus or the upstream JSON it reads changed. The weekly cron runs this; their own targets
+# below are for custom ARGS.
 analyze:
 	$(PYTHON) -m analysis $(ARGS)
 
@@ -59,6 +63,13 @@ finetune-prep:
 # enforced for real in `finetune-prep`, which is what writes the trainer's data.
 finetune-preflight:
 	$(PYTHON) -m training.finetune_preflight $(ARGS)
+
+# Stage the DAPT (continued-pretraining) set in data/finetune_run/dapt/ — his raw prose as
+# {"text"} records on the instruction set's own article split (roadmap #54). Offline + free.
+# Run `make training` first. Refuses (exit 1) if its preflight fails — ARGS=--force to stage
+# anyway, ARGS="--max-seq-len 2048" to budget for a wider window.
+dapt-prep:
+	$(PYTHON) -m training.dapt $(ARGS)
 
 # Is a LoRA retrain warranted? Compares the live corpus fingerprint + token count
 # against the last recorded training run. Report-only: exit 1 means "due", so a cron
@@ -175,6 +186,14 @@ entity-stance:
 # --min-mentions 6, --min-delta 1.5, --min-observations 6, or --no-exclude.
 contradictions:
 	$(PYTHON) -m analysis.contradictions $(ARGS)
+
+# Positions index (roadmap #43): the adjudicated claims in data/analysis/predictions.json
+# grouped into subjects, each with its claims, date span and won/lost record (verdicts via
+# adjudicate.effective_verdict). Embeds topics with the pinned sbert-mpnet-v2 through the local
+# conductor — embeddings only, no LLM call, no paid tier. Writes data/analysis/positions.json;
+# ARGS e.g. --dry-run, --threshold 0.55, --top 30.
+positions:
+	$(PYTHON) -m analysis.positions $(ARGS)
 
 # Calhoun-isms (roadmap #16): the most quotable/aphoristic sentences per theme, derived from
 # data/analysis/themes.json + the corpus (run `make analyze` first). Pure/offline — no conductor,

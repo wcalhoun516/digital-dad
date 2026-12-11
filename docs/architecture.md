@@ -66,6 +66,19 @@ than crashing.
   someone else's book must never enter as his voice. A DRM-protected file (an
   `META-INF/encryption.xml`, or unparseable XML) is **detected and refused** at zero
   confidence — there is no circumvention; the owner supplies a DRM-free copy.
+- `handlers/pdf.py` — `.pdf` via **pypdf**, the first handler behind the `ingest` extra.
+  `pypdf` is imported inside the handler, so without it `.pdf` stays registered and the file
+  raises `MissingDependency`: `scan_inbox` counts it as skipped and `make ingest` prints the
+  `pip install -e '.[ingest]'` hint — nothing is staged, so no empty placeholder outlives the
+  install. One document per file; paragraphs come from pypdf's **layout** extraction (the
+  plain mode drops the vertical gaps that separate them), wrapped lines are rejoined, and a
+  bare folio on a page's first or last line is dropped. A page with no text layer is a scan:
+  its number goes in a warning deferring it to OCR (#36) and confidence is the share of pages
+  read — a fully scanned file stages at 0.0. Document info → title, author (not Calhoun, or
+  absent → `authorship: other`) and the creation date, marked **approximate** because it
+  dates the file, not the writing. The modality is flagged as a guess on every PDF. A
+  permissions-only PDF (empty user password) opens normally; one that needs a password is
+  refused, never guessed at.
 
 `upload.py` is the single gate for material arriving over the network rather than being
 copied into `data/inbox/` by hand. `sanitize_filename` **rejects** any name that is not a
@@ -111,7 +124,8 @@ field Ask Dad must filter on, since only `george` is quotable as his thinking.
 ## 2. Analysis (`analysis/`)
 
 CLI: `python -m analysis [modules] [--dry-run] [--force] [--remote] [--verbose]`. Modules run in
-order: `linguistic · themes · entities · psychoprofile · semantic_search · predictions`.
+order: `linguistic · themes · entities · psychoprofile · semantic_search · predictions ·
+corpus_composition`, then the six **derived builders** (below).
 
 **Logging** (`analysis/utils.py`): modules emit progress through a shared `log`
 (`setup_logging()`, logger `digital-dad.analysis`, mirroring `scraper/utils.py`) rather than
@@ -121,6 +135,23 @@ order: `linguistic · themes · entities · psychoprofile · semantic_search · 
 Each completed module appends a line to `data/analysis/runs.jsonl` with the fingerprint it
 ran against; on the next run a module is **skipped if the fingerprint is unchanged** (unless
 `--force`). This is what makes the weekly cron cheap.
+
+**Derived builders** (`DERIVED_MODULES` in `__main__.py`, roadmap #47): `intellectual_arc`,
+`reading_room`, `calhoun_isms` (read `themes.json`) and `entity_graph`, `entity_stance`,
+`contradictions` (read `entities.json`). Pure/offline views over the primary outputs, run after
+all of them with their CLI defaults, so `make analyze` — and therefore the weekly cron — keeps
+their tabs as fresh as their neighbours'. Until then they ran only by hand and sat 3–7 weeks
+stale. Two rules differ from the primary modules:
+
+- **Gated on their inputs, not the corpus alone.** Each logs an `inputs_fingerprint` — an MD5
+  over the corpus fingerprint plus the bytes of its upstream JSON — and skips only when that
+  matches. `themes.json`/`entities.json` get regenerated with the corpus unchanged (a `--force`
+  re-cluster, boilerplate pruning), and a corpus-only gate would miss exactly that.
+- **Crash-isolated.** One builder raising (including a missing upstream file) is logged, the
+  others still run, nothing is recorded for it (so the next run retries), and the process exits
+  1 — the weekly cron's per-step exit code then reads `failed`, not `ok`. `--dry-run` skips them.
+
+Their `make <name>` targets remain for non-default `ARGS` (e.g. `make entity-graph ARGS="--top 60"`).
 
 | Module | Output | What it does |
 |--------|--------|--------------|
@@ -188,7 +219,7 @@ RSS headlines, embeds them, finds the best-matching archive article by cosine si
 generates a 2–3 sentence intro in Dr. Calhoun's voice (conductor T2), renders an HTML email
 to `data/cron/emails/`, logs to `data/cron/on_this_day.jsonl`.
 
-`entity_graph.py` — also outside the default chain; run via `make entity-graph`. A pure/offline
+`entity_graph.py` — a derived builder (in `make analyze`; `make entity-graph` for custom ARGS). A pure/offline
 **derived** artifact: reads `entities.json`'s `per_article` lists and emits `entity_graph.json`,
 an undirected co-occurrence graph (nodes = people/orgs, edge weight = shared-article count).
 Byline/photo-credit boilerplate is excluded by default (`--no-exclude` to keep it). Surface-form
@@ -204,7 +235,7 @@ injected via `build_dashboard`'s `/*__ENTITY_GRAPH_DATA__*/` placeholder (empty-
 CI / fresh clones, prompting `make entity-graph`); it re-fits on viewport change like the other
 pixel-sized chart tabs. (Roadmap #14.)
 
-`entity_stance.py` — also outside the default chain; run via `make entity-stance`. A pure/offline
+`entity_stance.py` — a derived builder (in `make analyze`; `make entity-stance` for custom ARGS). A pure/offline
 **derived** artifact: joins `entities.json`'s `per_article` lists to the corpus bodies and emits
 `entity_stance.json`, a per-entity **yearly stance trajectory** (mean tone of the sentences that
 name an entity, per year) plus warming/cooling trend boards. The dashboard **Stance** tab
@@ -244,7 +275,7 @@ candidate must beat the baseline on **both** direction and significance; when th
 small for any outcome to clear alpha, the verdict says so rather than blaming the model. A
 dashboard viz is still deferred. (Roadmap #27.)
 
-`calhoun_isms.py` — also outside the default chain; run via `make calhoun-isms`. A pure/offline
+`calhoun_isms.py` — a derived builder (in `make analyze`; `make calhoun-isms` for custom ARGS). A pure/offline
 **derived** artifact: reads `themes.json`'s per-article theme assignments plus the corpus bodies,
 scores every sentence for "quotability" with transparent heuristics (length band + aphoristic
 markers like *always/never/no one*, minus attribution/newsy-digit penalties), and emits
@@ -255,7 +286,7 @@ injected via `build_dashboard`'s `/*__CALHOUN_ISMS_DATA__*/` placeholder with an
 in CI / fresh clones (prompting `make calhoun-isms`); each quote deep-links into the Raw Corpus tab
 via the shared `deepLinkToCorpus()` helper. No conductor/network. (Roadmap #16.)
 
-`intellectual_arc.py` — also outside the default chain; run via `make intellectual-arc`. A
+`intellectual_arc.py` — a derived builder (in `make analyze`; `make intellectual-arc` for custom ARGS). A
 pure/offline **derived** artifact: bins `themes.json`'s clustered articles by calendar year and
 emits `intellectual_arc.json` — each year's theme composition (per-cluster share + a dominant
 theme), the consecutive year-over-year `shifts` (rising / fading / emergent / vanished + any
@@ -270,7 +301,7 @@ Timeline; click a legend theme to trace its band across every year), and year-ov
 cards — injected via `build_dashboard`'s `/*__INTELLECTUAL_ARC_DATA__*/` placeholder (empty-arc
 stub in CI / fresh clones, prompting `make intellectual-arc`). (Roadmap #13.)
 
-`contradictions.py` — also outside the default chain; run via `make contradictions`. A
+`contradictions.py` — a derived builder (in `make analyze`; `make contradictions` for custom ARGS). A
 pure/offline **derived** artifact: reads `entities.json`'s frequent people/orgs plus the corpus
 bodies, scores Dad's stance toward each subject sentence-by-sentence via a small transparent
 polarity lexicon, and emits `contradictions.json` — subjects whose mean stance **reversed sign**
@@ -287,6 +318,25 @@ mention-matching is case-*sensitive* here (a proper-noun guard: "Jack" the perso
 evidence is gathered under **every** raw spelling in a group and then de-duplicated on
 `(slug, sentence)` — which also keeps the corpus's 23 duplicate slugs (see `scraper/README.md`) from
 counting the same sentence twice. (Roadmap #15 × #14.)
+
+`positions.py` — also outside the default chain; run via `make positions`. A **derived** artifact
+over `predictions.json`: what he held to be true, grouped by subject. The ~600 adjudicated claims
+sit under ~400 free-text topic strings ("Fed policy", "Fed policy errors", "monetary policy"…), so
+it folds them into subjects and emits `positions.json` — one record per subject (`id`, `subject`,
+`aliases`, dated and sourced `claims`, `span`, and a won/lost `record`), deepest first. Verdicts
+resolve through `adjudicate.effective_verdict`, so a `make adjudicate` ruling outranks the LLM
+guess exactly as on the Track Record tab. Grouping: `entity_aliases.canonicalize` first, then
+**average-linkage** clustering (never single — it chains) of the *canonical topic* — never the
+individual claim, so a topic is never split — embedded as topic **plus** the mean of its claims.
+The blend and the 0.50 threshold were measured against the hand-labelled same/different topic
+pairs in `eval/positions_pairs.json`. Each signal alone made a characteristic mistake, and 0.50 is
+the conservative edge of the range that scores every pair. `make positions ARGS=--sweep`
+re-runs that measurement, and a guard test fails if the shipped artifact breaks a labelled pair
+(see the module docstring). The embedder is an injected seam, so tests run against fixed vectors;
+live, it is the pinned `sbert-mpnet-v2` via the conductor — embeddings only, no LLM, no paid tier.
+The artifact holds claim summaries already committed in `predictions.json`, so it is committed
+too. Not yet in the dashboard; it is the subject unit the weekly column selects from (roadmap
+#44–#46) and is meant for Ask Dad and year-in-review too. (Roadmap #43.)
 
 `anthology.py` — a family keepsake, outside the default chain; run via `make anthology` (HTML +
 JSON) or `make anthology-pdf` (adds the PDF). Pure/offline: reads `themes.json` + `predictions.json`
@@ -326,8 +376,8 @@ bucketed by his hedging language, plus "most right / most wrong" conviction boar
 Joins `themes.json` (per-article theme label) and the manifest (ordering, word counts) to the
 full bodies in `data/raw/*.json`, emitting `reading_room.json`: every column with its
 paragraphs, reading time, theme tag, prev/next links and a "read on Forbes" deep link. Because
-it embeds **full article text** it is **git-ignored** — regenerate on demand. Note there is **no
-`make` target**; run `python -m analysis.reading_room`. Deterministic and offline.
+it embeds **full article text** it is **git-ignored** — regenerate on demand. A derived builder: `make
+analyze` rebuilds it; `make reading-room` for custom ARGS. Deterministic and offline.
 
 `year_in_review.py` — the annual counterpart to On This Day (roadmap #23); run via
 `make year-in-review` (`ARGS="--year 2024"`; defaults to the last complete year). Reads
@@ -352,6 +402,18 @@ name rather than falling back to the weekly note. `year_in_review.run()` derives
 from the email directory it was given rather than taking it as a separate argument, so a
 caller that redirects the render cannot still append to the live cron log.
 
+`weekly_column.py` — the **weekly column**'s compose/render core (roadmap #45, first slice;
+design: the 2026-09-07 spec, Arc B). `build_evidence_pack(position, *, retrieve)` folds a
+position's claims and retrieved passages into sources numbered `[1..n]`, **one per article**,
+in date order. `compose(pack, *, generate)` writes the column in his voice with `[n]` markers
+(the gate's errors can be passed back as `feedback` for a retry), and `render_html` produces the
+Georgia-serif email. The closing **record is rendered from the position's tally, never
+generated**, and `render_html` refuses an unresolved marker on its own. **No CLI or runner
+yet, on purpose:** an unverified column must never be rendered or drafted, and the citation
+gate (#46) does not exist. Selection (#44) and the positions index (#43) are separate.
+Retrieval and generation are injected seams, as in `rag_eval.py`, and the author is a
+parameter.
+
 ### Evaluation harnesses & the Geo-LLM ladder
 
 These establish whether Ask Dad is *trustworthy* and whether a fine-tune would beat it
@@ -373,8 +435,9 @@ offline **style metrics** against his distinctive words (`--style-only` needs no
 
 `scoreboard.py` — **did this run beat the last one?**; `python -m analysis.scoreboard`. The
 arithmetic behind plan 0011's console scoreboard, kept here beside the harnesses whose reports
-it reads (`voice_eval.json`, `rag_eval.json`, a `finetune_preflight` report's
-`checks.length_budget.pct_over`) and the run series `voice_candidates.append_history` already
+it reads (`voice_eval.json`, `rag_eval.json`, and the `finetune_preflight` report's
+`checks.length_budget.pct_over`, which `preflight_report()` runs because the preflight writes no
+file) and the run series `voice_candidates.append_history` already
 appends to `voice_eval_history.jsonl`. It computes nothing itself and writes nothing: every
 reader is total, so a report the operator has never generated is an absence rather than a
 traceback. Two judgements are the substance. **Direction is a property of the metric** —
@@ -473,6 +536,18 @@ email and books are exactly what must never reach OpenRouter. Resolve slugs with
 `analysis.utils.provenance_for_slugs()`, or `corpus_provenance()` when the prompt could quote
 any article.
 
+**Hub access** (`analysis/hub_offline.py`, roadmap #63) — the local `mlx` model loads in
+`voice_candidates` and `retrain_watch` bypass the conductor and resolve weights through the
+HuggingFace hub, which checks for a newer revision **even when the weights are cached** unless
+`HF_HUB_OFFLINE` is set. An unattended run once stalled 35 minutes on a hung hub socket that
+way. `hub_env(models)` goes offline only when every model is *provably* cached (`refs/main` →
+a snapshot holding `config.json`, or a local directory) — a half-finished download stays online
+so it can resume — leaves an explicit `HF_HUB_OFFLINE`/`TRANSFORMERS_OFFLINE` alone, and pins
+the hub timeouts otherwise. `huggingface_hub` reads the flag **once, at import**, so in-process
+callers run `apply_in_process` before importing `mlx_lm` (it also patches an already-imported
+hub); `retrain_watch` passes the env to its `mlx_lm.lora` subprocess, keyed on the config's
+`model:` line.
+
 > Full reference (exact signatures, return shapes, error/retry behavior, health check):
 > [`conductor-contract.md`](conductor-contract.md).
 
@@ -507,7 +582,7 @@ duplicate Raw Corpus row per twin.
 A **second, separate** surface from the family dashboard: it feeds the corpus, turns the
 flywheel crank, and keeps score (roadmap #42, plan 0011). It is server-bound by nature — it
 writes files and starts jobs — so it is explicitly *not* covered by D4, which keeps
-`index.html` client-side and self-contained. See **D17**.
+`index.html` client-side and self-contained. See **D21**.
 
 `bin/serve_dashboard.py` gained `/console` (the page) and `/console/api/*` (JSON), both behind
 the same Basic-Auth `_gate()` as everything else. Three structural rules, all tested in
@@ -536,6 +611,7 @@ drift apart:
 | `POST /console/api/upload?filename=` | `stage_upload` | 400 `UploadRejected`, 413 over the cap |
 | `GET /console/api/queue` | `queue_view(load_all(…))` | — |
 | `POST /console/api/review` | `apply_decision` | 404 `UnknownItem`, 400 any other `ReviewError` |
+| `GET /console/api/scores?experiment=` | `scoreboard(…)`, fed `history_rows` and `preflight_report` | — (every reader is total) |
 
 What the HTTP layer adds on top of those cores is only what HTTP makes possible:
 
@@ -574,8 +650,15 @@ also that only fields the operator *changed* travel with a decision: `edit_item`
 date it accepts as `approximate`, so resending an untouched date would quietly demote one the
 extractor was sure about.
 
-**Uploading only fills `data/inbox/`.** Extracting those files into the review queue is still
-`make ingest` at a terminal; the console gets that button with plan 0011's step 4 job runner.
+**Uploading only fills `data/inbox/`.** Extracting those files into the review queue is the
+job runner's `ingest` button — the same `make ingest` a terminal runs.
+
+**The scoreboard panel renders verdicts, it never computes them.** `/console/api/scores` hands
+the page `scoreboard()`'s payload as-is, and the page prints each metric's `verdict` verbatim.
+It must not colour a number by the sign of its delta: for a *toward* metric a rise can be a
+regression, and `tests/test_console_page.py` pins exactly that case. Its four inputs have the
+same `None`-means-default seams as the ingest paths (`CONSOLE_VOICE_REPORT_PATH`,
+`CONSOLE_RAG_REPORT_PATH`, `CONSOLE_HISTORY_PATH`, `CONSOLE_TRAINING_DIR`).
 
 ### Email (`analysis/on_this_day.py` + `bin/create_gmail_draft.py`)
 
@@ -588,6 +671,11 @@ to turn into a draft (no SMTP, no auto-send today).
 Builds fine-tune inputs from the corpus: `finetune.jsonl` (raw text), `instruct.jsonl`
 (quality-filtered chat format), `corpus.txt`, `metadata.csv`. Quality filter: word_count ≥
 400 and TTR ≥ 0.3. `notebooks/finetune_qlora.ipynb` is the (WIP) QLoRA fine-tune.
+
+`training/dapt.py` (`make dapt-prep`, roadmap #54) derives the continued-pretraining set from
+that output: his prose as plain `{"text"}` records, on exactly the instruction split's articles
+(read from `metadata.csv`, split by `prepare`'s own functions), staged into
+`data/finetune_run/dapt/` behind a five-check preflight. See `training/README.md` § DAPT.
 
 ## 6. Data layout
 
