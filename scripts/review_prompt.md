@@ -87,6 +87,8 @@ Read the whole diff, and the surrounding code where needed. Check:
 - **Docs:** behavior changes update the matching `docs/` file (via `docs/INDEX.md`); shipped
   work gets a `docs/changelog.md` entry; ledgers (`changelog.md`, `daily-log.md`) are only
   appended to, never rewritten; `bin/**` (weekly job) is never modified by an agent.
+  Roadmap pruning (removing shipped items from `docs/roadmap.md`) is done by the
+  monthly roadmap job: never request roadmap edits from the builder.
 - **Body first line `ESCALATION: <reason>`** → the builder flagged it: escalate (7.3), no tests.
 
 ## 5. Test the merged result
