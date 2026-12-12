@@ -243,8 +243,8 @@ send `"$FLEET_HOME/bin/fleet-alert.sh" --kind ALERT --dedup digital-dad-revert-N
 and record `closed — REVERTED <MERGE_SHA short>: <reason>`. Revert rc 0 or 16 means the
 revert landed (16: live fast-forward skipped; say so). Any other rc, or the call was killed
 or timed out: find the open revert PR (`gh pr list --repo wcalhoun516/digital-dad --state open --search
-"head:revert/" --json number,url`), name it in the alert, and note that the next run will
-see it. After any revert, **stop merging** for the rest of this run.
+"head:revert/" --json number,url`), name it in the alert, and note that it carries the
+`revert` label (never reviewed here): the owner merges or closes it. After any revert, **stop merging** for the rest of this run.
 
 ## 9. Reminders for waiting PRs
 
