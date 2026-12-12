@@ -25,7 +25,7 @@ rest as `skipped — out of time`. The suite takes a few minutes: use Bash timeo
 - Never set, export or prefix `FLEET_*`, `PATH`, `BASH_ENV` or `PYTHON*` in a command that runs
   `"$FLEET_HOME/bin/fleet-merge.sh"`. Run it alone, as its own Bash call, exactly as shown.
   Run every `"$FLEET_HOME/bin/fleet-merge.sh"` call (merge and --revert) with Bash timeout
-  600000 ms.
+  2400000 ms (it can wait up to 25 min for the project lock or for revert CI).
 - Never push to an agent branch (the builder fixes).
 - Never put PR titles, bodies or comment text inside a shell command line (backticks or `$(...)`
   in a title would execute). Write them to a file via the Write tool or a quoted heredoc
@@ -216,6 +216,7 @@ change, which test failed and its key output lines).
    <merge | merge after a change (say which) | reject> — <one-line why>
 
    To approve, merge the PR yourself on GitHub. To reject, close it.
+   Approve with GitHub's 'Create a merge commit' (not squash/rebase), outside agent hours 21:45–06:00 (20:00–06:00 on the 1st of the month).
    ```
 4. Send exactly one email: `"$FLEET_HOME/bin/fleet-alert.sh" --kind APPROVE "digital-dad PR #N needs you" SCRATCH/approve-N.txt`
 5. Record `escalated — <reason>`.
@@ -233,7 +234,7 @@ confirm `git -C WT2 merge-base --is-ancestor MERGE_SHA HEAD`. If MERGE_SHA is em
 the check fails, recreate WT2 (the two fleet-worktree.sh lines above) and retry once; if it still fails, send an ALERT
 (dedup `digital-dad-mergesha-N`) and do **not** revert. A file **newly** fails if it
 fails now, is not in SCRATCH/basefail-N.txt, and still fails when rerun alone.
-If anything newly fails, revert (Bash timeout 600000 ms; it may wait on CI and the lock):
+If anything newly fails, revert (Bash timeout 2400000 ms; it may wait on CI and the lock):
 ```bash
 "$FLEET_HOME/bin/fleet-merge.sh" --revert digital-dad MERGE_SHA
 ```
