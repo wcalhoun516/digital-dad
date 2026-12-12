@@ -31,8 +31,8 @@ Never run `gh pr merge`.
 - **Time budget.** You are killed at 90 minutes. Read for at most ~40 minutes, write by
   ~65 minutes, and commit, push and open the PR by ~75 min. A smaller roadmap that lands
   beats a perfect one that is killed.
-- Touch only `docs/roadmap.md`, `docs/plans/ready/`, `docs/plans/done/` and one entry in
-  `docs/changelog.md`. Never edit code, tests, `bin/**` (the weekly job), `scripts/`
+- Touch only `docs/roadmap.md`, `docs/plans/ready/` and `docs/plans/done/`. Never edit
+  code, tests, `docs/changelog.md`, `bin/**` (the weekly job), `scripts/`
   (prompts, launchd), `CLAUDE.md`, `AGENTS.md`, `.claude/`, `data/`, any other doc, or
   anything under `$FLEET_HOME`.
 - The guard scans every added line of your PR, docs included, for destructive-operation
@@ -110,9 +110,18 @@ branch only). Otherwise WT is a detached checkout of `origin/main`: start the br
    `{"generated_at": ISO, "checks": [{"name", "status": "ok"|"alert", "detail", "checked_at"}]}`.
    Your checks are `digital-dad-weekly` (the weekly job has not started in over 8 days),
    `agent-digital-dad-<role>` and `volume`. **A check in `alert` outranks every feature
-   idea**: a dead weekly job means the archive is not alive (goal 2), so it is priority 1
-   unless the detail shows it is out of an agent's reach (then say so in the roadmap and the
-   mail).
+   idea**: a dead weekly job means the archive is not alive (goal 2), so it is priority 1.
+   **Diagnose before you plan.** For each check in `alert`, read the logs its `detail` and
+   `fleet_liveness.py` point to (read-only, under the live checkout): `tail -n 120` of
+   `data/cron/weekly.log` (`digital-dad-weekly`: when did `weekly_run start:` last appear,
+   and how did the last run end?) and of the two newest `logs/agent_<role>_*.log`
+   (`agent-digital-dad-<role>`: the error before `claude exited rc=<n>`). Then put a
+   concrete root-cause hypothesis in the plan's `**Why now:**` — e.g. "the weekly job has
+   not started since 2026-11-02: weekly.log ends in a conductor preflight failure" — and
+   make the plan's first step confirm or refute it with a test. A plan is never just
+   "investigate X" unless the logs really say nothing (then say which logs you read). Route
+   a check to the owner (roadmap owner section + mail) only when the fix truly needs the
+   owner: money, credentials, or schedules/launchd (`bin/**`, the weekly LaunchAgent).
 9. The guard rules, to know which areas are escalation-class:
    `cat "$FLEET_HOME/etc/guard/digital-dad.json"` (`protected_paths`, `destructive`,
    `protected_delete_globs`).
@@ -204,13 +213,6 @@ then add the line `**Retired:** YYYY-MM-DD — <reason>` directly under the plan
 `WT/docs/plans/done/<file>.md` (`Retired: re-queued as <new file>` when a new plan replaces
 it). Retired items go in the mail's "Dropped" list.
 
-### 5.4 Changelog
-
-Add one entry at the top of `WT/docs/changelog.md` (newest on top; add only, never edit or
-remove other entries): `## YYYY-MM-DD` with a bullet `Roadmap refreshed for YYYY-MM: <plans
-queued>, <items retired>.` On an update run, edit your own entry on your branch instead of
-adding a second one.
-
 ## 6. Check, commit, open the PR (by ~75 min)
 
 1. Checks, in WT:
@@ -229,13 +231,13 @@ adding a second one.
 2. Commit and push:
 
    ```bash
-   git -C WT add docs/roadmap.md docs/plans docs/changelog.md
+   git -C WT add docs/roadmap.md docs/plans
    git -C WT commit -m "roadmap: YYYY-MM"
    git -C WT push -u origin HEAD
    ```
 
 3. PR. Write SCRATCH/pr-body.md: one paragraph saying this is the monthly roadmap PR (docs
-   only: `docs/roadmap.md`, the plan queue, one changelog entry; no code, prompts, schedules
+   only: `docs/roadmap.md` and the plan queue; no changelog entry, no code, prompts, schedules
    or guard-protected paths), then `## Top priorities` (the top 3, each with its plan file
    and the evidence), `## Queued` (every new plan file with Nights and Escalation),
    `## Dropped` (retired roadmap items and queue items, one-line reason each),
@@ -258,8 +260,13 @@ adding a second one.
 
    ```bash
    gh pr comment N --repo wcalhoun516/digital-dad --body-file SCRATCH/superseded-N.md
-   gh pr close N --repo wcalhoun516/digital-dad
+   "$FLEET_HOME/bin/fleet-worktree.sh" --remove digital-dad roadmap-<that month>
+   gh pr close N --repo wcalhoun516/digital-dad --delete-branch
    ```
+
+   The worktree goes first, so its branch is free to delete; `--delete-branch` removes the
+   old `roadmap-<that month>` branch on origin and locally. If only the branch deletion
+   fails, the PR is still closed: note it in the PR body and move on.
 
 ## 7. Mail
 
