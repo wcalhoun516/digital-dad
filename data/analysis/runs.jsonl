@@ -22,3 +22,27 @@
 {"timestamp": "2026-09-06T08:21:28.528104+00:00", "module": "psychoprofile", "router": "conductor_local", "model": "gemma4:12b-it-qat", "num_articles": 181, "input_tokens": 78444, "output_tokens": 22802, "cost_usd": 0.5774, "duration_s": 2436.0, "corpus_fingerprint": "4d15b0e5ce30ed173539eea5b312c41a"}
 {"timestamp": "2026-09-06T08:21:43.112626+00:00", "module": "semantic_search", "corpus_fingerprint": "4d15b0e5ce30ed173539eea5b312c41a"}
 {"timestamp": "2026-09-06T10:45:21.738128+00:00", "module": "predictions", "corpus_fingerprint": "4d15b0e5ce30ed173539eea5b312c41a"}
+{"timestamp": "2026-10-11T07:43:57.991721+00:00", "module": "linguistic", "corpus_fingerprint": "48dd75b6a100945aa1c725cfad51207d"}
+{"timestamp": "2026-10-11T07:44:06.974813+00:00", "module": "themes", "corpus_fingerprint": "48dd75b6a100945aa1c725cfad51207d"}
+{"timestamp": "2026-10-11T07:44:49.226234+00:00", "module": "entities", "corpus_fingerprint": "48dd75b6a100945aa1c725cfad51207d"}
+{"timestamp": "2026-10-11T08:27:10.190188+00:00", "module": "psychoprofile", "router": "conductor_local", "model": "gemma4:12b-it-qat", "num_articles": 182, "input_tokens": 77938, "output_tokens": 23951, "cost_usd": 0.5931, "duration_s": 2540.2, "corpus_fingerprint": "48dd75b6a100945aa1c725cfad51207d"}
+{"timestamp": "2026-10-11T08:27:55.097131+00:00", "module": "semantic_search", "corpus_fingerprint": "48dd75b6a100945aa1c725cfad51207d"}
+{"timestamp": "2026-10-11T10:52:46.902861+00:00", "module": "predictions", "corpus_fingerprint": "48dd75b6a100945aa1c725cfad51207d"}
+{"timestamp": "2026-11-15T10:08:48.165468+00:00", "module": "linguistic", "corpus_fingerprint": "71ac4859359f9f9b22114a8feba31327"}
+{"timestamp": "2026-11-15T10:08:56.382395+00:00", "module": "themes", "corpus_fingerprint": "71ac4859359f9f9b22114a8feba31327"}
+{"timestamp": "2026-11-15T10:09:39.631570+00:00", "module": "entities", "corpus_fingerprint": "71ac4859359f9f9b22114a8feba31327"}
+{"timestamp": "2026-11-15T16:02:09.617882+00:00", "module": "psychoprofile", "router": "conductor_local", "model": "gemma4:12b-it-qat, gemma4:e4b", "num_articles": 184, "input_tokens": 77938, "output_tokens": 25572, "cost_usd": 0.6174, "duration_s": 21149.2, "corpus_fingerprint": "71ac4859359f9f9b22114a8feba31327"}
+{"timestamp": "2026-11-15T16:02:50.336494+00:00", "module": "semantic_search", "corpus_fingerprint": "71ac4859359f9f9b22114a8feba31327"}
+{"timestamp": "2026-11-16T17:07:33.162781+00:00", "module": "predictions", "corpus_fingerprint": "71ac4859359f9f9b22114a8feba31327"}
+{"timestamp": "2026-11-22T10:11:45.719394+00:00", "module": "linguistic", "corpus_fingerprint": "23bad7301d82f730a09a7c8d05252d35"}
+{"timestamp": "2026-11-22T10:11:54.019544+00:00", "module": "themes", "corpus_fingerprint": "23bad7301d82f730a09a7c8d05252d35"}
+{"timestamp": "2026-11-22T10:12:37.479618+00:00", "module": "entities", "corpus_fingerprint": "23bad7301d82f730a09a7c8d05252d35"}
+{"timestamp": "2026-11-22T16:36:42.627994+00:00", "module": "psychoprofile", "router": "conductor_local", "model": "gemma4:12b-it-qat, gemma4:e4b", "num_articles": 185, "input_tokens": 77938, "output_tokens": 23749, "cost_usd": 0.59, "duration_s": 23044.3, "corpus_fingerprint": "23bad7301d82f730a09a7c8d05252d35"}
+{"timestamp": "2026-11-22T16:37:40.386879+00:00", "module": "semantic_search", "corpus_fingerprint": "23bad7301d82f730a09a7c8d05252d35"}
+{"timestamp": "2026-11-23T13:30:05.089922+00:00", "module": "predictions", "corpus_fingerprint": "23bad7301d82f730a09a7c8d05252d35"}
+{"timestamp": "2026-12-06T10:03:53.922203+00:00", "module": "linguistic", "corpus_fingerprint": "9f9d591fb1f28069519bb273bd8d2ffe"}
+{"timestamp": "2026-12-06T10:03:58.069812+00:00", "module": "themes", "corpus_fingerprint": "9f9d591fb1f28069519bb273bd8d2ffe"}
+{"timestamp": "2026-12-06T10:05:04.599586+00:00", "module": "entities", "corpus_fingerprint": "9f9d591fb1f28069519bb273bd8d2ffe"}
+{"timestamp": "2026-12-06T16:11:19.096703+00:00", "module": "psychoprofile", "router": "conductor_local", "model": "gemma4:12b-it-qat, gemma4:e4b", "num_articles": 186, "input_tokens": 80464, "output_tokens": 24214, "cost_usd": 0.6046, "duration_s": 21973.2, "corpus_fingerprint": "9f9d591fb1f28069519bb273bd8d2ffe"}
+{"timestamp": "2026-12-06T16:17:54.154348+00:00", "module": "semantic_search", "corpus_fingerprint": "9f9d591fb1f28069519bb273bd8d2ffe"}
+{"timestamp": "2026-12-07T19:18:20.423540+00:00", "module": "predictions", "corpus_fingerprint": "9f9d591fb1f28069519bb273bd8d2ffe"}

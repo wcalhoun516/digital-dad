@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-09-13T07:37:14.880407+00:00",
-  "total_articles": 204,
+  "last_updated": "2026-12-06T10:03:48.471682+00:00",
+  "total_articles": 209,
   "articles": [
     {
       "slug": "europes-hamiltonian-moment-what-is-it-really",
@@ -1873,6 +1873,56 @@
       "word_count": 1789,
       "file": "raw/the-feds-influence-over-interest-rates-is-weakening-as-it-should.json",
       "content_hash": "916baa24a83e1c459a4212965539f403"
+    },
+    {
+      "slug": "the-fed-is-making-another-mistake",
+      "title": "The Fed Is Making Another Mistake",
+      "date": "2026-09-19",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/09/19/the-fed-is-making-another-mistake/",
+      "tags": [],
+      "word_count": 2142,
+      "file": "raw/the-fed-is-making-another-mistake.json",
+      "content_hash": "bffaa7d92c6e19b5833e29c58d2407ad"
+    },
+    {
+      "slug": "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+      "title": "September’s Bond Market Massacre Was Caused By Monetary Policy Malpractice",
+      "date": "2026-10-22",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/10/22/septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice/",
+      "tags": [],
+      "word_count": 2186,
+      "file": "raw/septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice.json",
+      "content_hash": "2c1c54c9bfb3a5442c42ffd6890fc487"
+    },
+    {
+      "slug": "we-just-entered-the-financial-sweet-spot-in-the-election-cycle",
+      "title": "We Just Entered The Financial ‘Sweet Spot’ In The Election Cycle",
+      "date": "2026-11-04",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/11/04/we-just-entered-the-financial-sweet-spot-in-the-election-cycle/",
+      "tags": [],
+      "word_count": 1179,
+      "file": "raw/we-just-entered-the-financial-sweet-spot-in-the-election-cycle.json",
+      "content_hash": "2f52222d8d4245bb18cf73f423641482"
+    },
+    {
+      "slug": "intel-is-still-too-strategic-to-fail",
+      "title": "Intel Is Still ‘Too-Strategic-To-Fail’",
+      "date": "2026-10-31",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/10/31/intel-is-still-too-strategic-to-fail/",
+      "tags": [],
+      "word_count": 1273,
+      "file": "raw/intel-is-still-too-strategic-to-fail.json",
+      "content_hash": "ab27f90a7f40bc8c3a43ff82ef9fe018"
+    },
+    {
+      "slug": "risk-adjusted-returns-your-financial-advisors-favorite-illusion",
+      "title": "‘Risk-Adjusted Returns’ – Your Financial Advisor’s Favorite Illusion?",
+      "date": "2026-11-21",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/11/21/risk-adjusted-returns--your-financial-advisors-favorite-illusion/",
+      "tags": [],
+      "word_count": 1752,
+      "file": "raw/risk-adjusted-returns-your-financial-advisors-favorite-illusion.json",
+      "content_hash": "8d751854a3e7ff51f6c241f9390455a5"
     }
   ]
 }
