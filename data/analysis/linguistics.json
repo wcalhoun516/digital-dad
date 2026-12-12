@@ -1,13 +1,13 @@
 {
   "aggregate": {
-    "total_articles": 181,
-    "total_words": 341081,
-    "avg_word_count": 1884.43,
-    "avg_sentence_length": 21.96,
+    "total_articles": 186,
+    "total_words": 344671,
+    "avg_word_count": 1853.07,
+    "avg_sentence_length": 21.65,
     "avg_type_token_ratio": 0.4,
-    "avg_flesch_reading_ease": 41.5,
-    "avg_flesch_grade_level": 12.8,
-    "avg_gunning_fog": 16.31,
+    "avg_flesch_reading_ease": 42.0,
+    "avg_flesch_grade_level": 12.7,
+    "avg_gunning_fog": 16.17,
     "sentiment_by_year": {}
   },
   "per_article": [
@@ -31,13 +31,13 @@
     {
       "slug": "how-covid-19-will-change-finance-fear-federalism-and-fixed-income",
       "date": "2020-04-13",
-      "word_count": 1725,
-      "sentence_count": 96,
-      "avg_sentence_length": 18.2,
-      "sentence_length_std": 14.4,
-      "vocabulary_size": 719,
-      "type_token_ratio": 0.4168,
-      "hapax_ratio": 0.6718,
+      "word_count": 1677,
+      "sentence_count": 94,
+      "avg_sentence_length": 18.1,
+      "sentence_length_std": 14.2,
+      "vocabulary_size": 701,
+      "type_token_ratio": 0.418,
+      "hapax_ratio": 0.6719,
       "flesch_kincaid": {
         "reading_ease": 46.0,
         "grade_level": 11.3
@@ -48,16 +48,16 @@
     {
       "slug": "how-covid-19-will-change-finance-ford-the-fed-and-the-bond-market",
       "date": "2020-04-21",
-      "word_count": 2113,
-      "sentence_count": 106,
-      "avg_sentence_length": 20.3,
-      "sentence_length_std": 13.7,
-      "vocabulary_size": 797,
-      "type_token_ratio": 0.3772,
-      "hapax_ratio": 0.6675,
+      "word_count": 2104,
+      "sentence_count": 105,
+      "avg_sentence_length": 20.5,
+      "sentence_length_std": 13.9,
+      "vocabulary_size": 792,
+      "type_token_ratio": 0.3764,
+      "hapax_ratio": 0.6692,
       "flesch_kincaid": {
         "reading_ease": 52.8,
-        "grade_level": 10.8
+        "grade_level": 10.9
       },
       "gunning_fog": 14.4,
       "sentiment": {}
@@ -66,34 +66,34 @@
       "slug": "how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit",
       "date": "2020-04-27",
       "word_count": 2099,
-      "sentence_count": 96,
-      "avg_sentence_length": 22.1,
-      "sentence_length_std": 15.2,
+      "sentence_count": 97,
+      "avg_sentence_length": 21.9,
+      "sentence_length_std": 16.6,
       "vocabulary_size": 809,
       "type_token_ratio": 0.3854,
       "hapax_ratio": 0.6564,
       "flesch_kincaid": {
-        "reading_ease": 46.2,
-        "grade_level": 12.3
+        "reading_ease": 46.4,
+        "grade_level": 12.2
       },
-      "gunning_fog": 15.7,
+      "gunning_fog": 15.6,
       "sentiment": {}
     },
     {
       "slug": "whatever-it-takes-or-whatever-germany-allows",
       "date": "2020-05-05",
-      "word_count": 1934,
-      "sentence_count": 90,
-      "avg_sentence_length": 21.7,
-      "sentence_length_std": 21.0,
-      "vocabulary_size": 773,
-      "type_token_ratio": 0.3997,
-      "hapax_ratio": 0.6727,
+      "word_count": 1925,
+      "sentence_count": 89,
+      "avg_sentence_length": 21.8,
+      "sentence_length_std": 20.8,
+      "vocabulary_size": 768,
+      "type_token_ratio": 0.399,
+      "hapax_ratio": 0.6745,
       "flesch_kincaid": {
         "reading_ease": 47.5,
         "grade_level": 12.0
       },
-      "gunning_fog": 15.3,
+      "gunning_fog": 15.4,
       "sentiment": {}
     },
     {
@@ -116,118 +116,118 @@
     {
       "slug": "gradually-then-suddenly-clarity-comes-to-the-eu",
       "date": "2020-05-24",
-      "word_count": 1321,
-      "sentence_count": 50,
-      "avg_sentence_length": 26.8,
-      "sentence_length_std": 27.9,
-      "vocabulary_size": 612,
-      "type_token_ratio": 0.4633,
-      "hapax_ratio": 0.6732,
+      "word_count": 1314,
+      "sentence_count": 48,
+      "avg_sentence_length": 27.8,
+      "sentence_length_std": 29.8,
+      "vocabulary_size": 606,
+      "type_token_ratio": 0.4612,
+      "hapax_ratio": 0.67,
       "flesch_kincaid": {
-        "reading_ease": 35.7,
-        "grade_level": 14.8
+        "reading_ease": 35.0,
+        "grade_level": 15.2
       },
-      "gunning_fog": 18.8,
+      "gunning_fog": 19.2,
       "sentiment": {}
     },
     {
       "slug": "europes-hamiltonian-moment-what-is-it-really",
       "date": "2020-05-26",
-      "word_count": 1821,
-      "sentence_count": 80,
-      "avg_sentence_length": 23.1,
-      "sentence_length_std": 17.4,
-      "vocabulary_size": 756,
-      "type_token_ratio": 0.4152,
-      "hapax_ratio": 0.6799,
+      "word_count": 1776,
+      "sentence_count": 79,
+      "avg_sentence_length": 22.8,
+      "sentence_length_std": 16.7,
+      "vocabulary_size": 741,
+      "type_token_ratio": 0.4172,
+      "hapax_ratio": 0.6829,
       "flesch_kincaid": {
-        "reading_ease": 43.0,
-        "grade_level": 12.9
+        "reading_ease": 43.4,
+        "grade_level": 12.8
       },
-      "gunning_fog": 16.9,
+      "gunning_fog": 16.8,
       "sentiment": {}
     },
     {
       "slug": "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
       "date": "2020-05-29",
-      "word_count": 1518,
-      "sentence_count": 65,
-      "avg_sentence_length": 23.6,
-      "sentence_length_std": 18.2,
-      "vocabulary_size": 673,
-      "type_token_ratio": 0.4433,
-      "hapax_ratio": 0.7117,
+      "word_count": 1510,
+      "sentence_count": 64,
+      "avg_sentence_length": 23.9,
+      "sentence_length_std": 18.1,
+      "vocabulary_size": 666,
+      "type_token_ratio": 0.4411,
+      "hapax_ratio": 0.7087,
       "flesch_kincaid": {
         "reading_ease": 40.8,
         "grade_level": 13.4
       },
-      "gunning_fog": 16.9,
+      "gunning_fog": 17.0,
       "sentiment": {}
     },
     {
       "slug": "the-other-epidemic-a-cluster-of-historic-blunders-exhibit-1-the-saudirussia-oil-",
       "date": "2020-06-03",
-      "word_count": 1908,
+      "word_count": 1895,
       "sentence_count": 110,
-      "avg_sentence_length": 17.9,
-      "sentence_length_std": 12.4,
-      "vocabulary_size": 839,
-      "type_token_ratio": 0.4397,
-      "hapax_ratio": 0.702,
+      "avg_sentence_length": 17.7,
+      "sentence_length_std": 10.8,
+      "vocabulary_size": 832,
+      "type_token_ratio": 0.4391,
+      "hapax_ratio": 0.7043,
       "flesch_kincaid": {
-        "reading_ease": 44.9,
+        "reading_ease": 45.1,
         "grade_level": 11.3
       },
-      "gunning_fog": 14.9,
+      "gunning_fog": 14.8,
       "sentiment": {}
     },
     {
       "slug": "huawei-is-happy-with-crappy-why-are-their-customers",
       "date": "2020-06-04",
-      "word_count": 1197,
-      "sentence_count": 53,
-      "avg_sentence_length": 22.8,
-      "sentence_length_std": 17.2,
-      "vocabulary_size": 557,
-      "type_token_ratio": 0.4653,
-      "hapax_ratio": 0.6966,
+      "word_count": 1182,
+      "sentence_count": 54,
+      "avg_sentence_length": 22.1,
+      "sentence_length_std": 13.4,
+      "vocabulary_size": 549,
+      "type_token_ratio": 0.4645,
+      "hapax_ratio": 0.7013,
       "flesch_kincaid": {
-        "reading_ease": 28.8,
-        "grade_level": 14.8
+        "reading_ease": 29.4,
+        "grade_level": 14.6
       },
-      "gunning_fog": 18.5,
+      "gunning_fog": 18.2,
       "sentiment": {}
     },
     {
       "slug": "how-does-huawei-acquire-customers-it-buys-them-with-cheap-credit",
       "date": "2020-06-06",
-      "word_count": 1442,
-      "sentence_count": 71,
-      "avg_sentence_length": 20.6,
-      "sentence_length_std": 16.2,
-      "vocabulary_size": 627,
-      "type_token_ratio": 0.4348,
-      "hapax_ratio": 0.7033,
+      "word_count": 1433,
+      "sentence_count": 72,
+      "avg_sentence_length": 20.2,
+      "sentence_length_std": 15.9,
+      "vocabulary_size": 624,
+      "type_token_ratio": 0.4355,
+      "hapax_ratio": 0.7099,
       "flesch_kincaid": {
-        "reading_ease": 39.2,
-        "grade_level": 12.8
+        "reading_ease": 39.6,
+        "grade_level": 12.7
       },
-      "gunning_fog": 16.5,
+      "gunning_fog": 16.4,
       "sentiment": {}
     },
     {
       "slug": "george-floyd-robert-e-lee-blm-global-and-the-economics-of-diversity",
       "date": "2020-06-25",
-      "word_count": 2818,
-      "sentence_count": 152,
-      "avg_sentence_length": 19.0,
-      "sentence_length_std": 14.6,
-      "vocabulary_size": 1127,
-      "type_token_ratio": 0.3999,
-      "hapax_ratio": 0.6823,
+      "word_count": 2750,
+      "sentence_count": 151,
+      "avg_sentence_length": 18.7,
+      "sentence_length_std": 12.7,
+      "vocabulary_size": 1111,
+      "type_token_ratio": 0.404,
+      "hapax_ratio": 0.6877,
       "flesch_kincaid": {
-        "reading_ease": 36.8,
-        "grade_level": 12.7
+        "reading_ease": 36.9,
+        "grade_level": 12.6
       },
       "gunning_fog": 16.0,
       "sentiment": {}
@@ -235,101 +235,101 @@
     {
       "slug": "the-hierarchy-of-financial-superpowers-whos-really-on-top",
       "date": "2020-06-29",
-      "word_count": 2456,
-      "sentence_count": 104,
-      "avg_sentence_length": 24.1,
-      "sentence_length_std": 14.7,
-      "vocabulary_size": 925,
-      "type_token_ratio": 0.3766,
-      "hapax_ratio": 0.6659,
+      "word_count": 2433,
+      "sentence_count": 103,
+      "avg_sentence_length": 24.2,
+      "sentence_length_std": 14.4,
+      "vocabulary_size": 917,
+      "type_token_ratio": 0.3769,
+      "hapax_ratio": 0.6663,
       "flesch_kincaid": {
-        "reading_ease": 38.5,
+        "reading_ease": 38.3,
         "grade_level": 13.8
       },
-      "gunning_fog": 17.3,
+      "gunning_fog": 17.4,
       "sentiment": {}
     },
     {
       "slug": "the-fed-doesnt-just-print-money-it-also-prints-alpha",
       "date": "2020-07-06",
-      "word_count": 2446,
+      "word_count": 2402,
       "sentence_count": 103,
-      "avg_sentence_length": 24.2,
-      "sentence_length_std": 21.0,
-      "vocabulary_size": 969,
-      "type_token_ratio": 0.3962,
-      "hapax_ratio": 0.6863,
+      "avg_sentence_length": 23.8,
+      "sentence_length_std": 19.6,
+      "vocabulary_size": 954,
+      "type_token_ratio": 0.3972,
+      "hapax_ratio": 0.6876,
       "flesch_kincaid": {
-        "reading_ease": 39.6,
-        "grade_level": 13.6
-      },
-      "gunning_fog": 17.2,
-      "sentiment": {}
-    },
-    {
-      "slug": "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
-      "date": "2020-07-12",
-      "word_count": 2320,
-      "sentence_count": 118,
-      "avg_sentence_length": 20.0,
-      "sentence_length_std": 12.7,
-      "vocabulary_size": 849,
-      "type_token_ratio": 0.3659,
-      "hapax_ratio": 0.6596,
-      "flesch_kincaid": {
-        "reading_ease": 43.7,
-        "grade_level": 12.0
-      },
-      "gunning_fog": 15.5,
-      "sentiment": {}
-    },
-    {
-      "slug": "the-hong-kong-crackdown-is-a-financial-disaster-for-china-is-it-time-to-fire-the",
-      "date": "2020-07-19",
-      "word_count": 2143,
-      "sentence_count": 103,
-      "avg_sentence_length": 21.1,
-      "sentence_length_std": 14.1,
-      "vocabulary_size": 870,
-      "type_token_ratio": 0.406,
-      "hapax_ratio": 0.7046,
-      "flesch_kincaid": {
-        "reading_ease": 40.7,
-        "grade_level": 12.7
-      },
-      "gunning_fog": 16.1,
-      "sentiment": {}
-    },
-    {
-      "slug": "how-huawei-could-save-itself-a-five-point-plan",
-      "date": "2020-07-23",
-      "word_count": 2292,
-      "sentence_count": 101,
-      "avg_sentence_length": 22.9,
-      "sentence_length_std": 18.7,
-      "vocabulary_size": 904,
-      "type_token_ratio": 0.3944,
-      "hapax_ratio": 0.6991,
-      "flesch_kincaid": {
-        "reading_ease": 39.5,
-        "grade_level": 13.4
+        "reading_ease": 40.1,
+        "grade_level": 13.5
       },
       "gunning_fog": 17.0,
       "sentiment": {}
     },
     {
+      "slug": "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
+      "date": "2020-07-12",
+      "word_count": 2298,
+      "sentence_count": 114,
+      "avg_sentence_length": 20.5,
+      "sentence_length_std": 13.0,
+      "vocabulary_size": 839,
+      "type_token_ratio": 0.3651,
+      "hapax_ratio": 0.6567,
+      "flesch_kincaid": {
+        "reading_ease": 43.5,
+        "grade_level": 12.2
+      },
+      "gunning_fog": 15.7,
+      "sentiment": {}
+    },
+    {
+      "slug": "the-hong-kong-crackdown-is-a-financial-disaster-for-china-is-it-time-to-fire-the",
+      "date": "2020-07-19",
+      "word_count": 2115,
+      "sentence_count": 104,
+      "avg_sentence_length": 20.6,
+      "sentence_length_std": 13.9,
+      "vocabulary_size": 862,
+      "type_token_ratio": 0.4076,
+      "hapax_ratio": 0.7042,
+      "flesch_kincaid": {
+        "reading_ease": 41.2,
+        "grade_level": 12.6
+      },
+      "gunning_fog": 16.0,
+      "sentiment": {}
+    },
+    {
+      "slug": "how-huawei-could-save-itself-a-five-point-plan",
+      "date": "2020-07-23",
+      "word_count": 2253,
+      "sentence_count": 102,
+      "avg_sentence_length": 22.3,
+      "sentence_length_std": 18.4,
+      "vocabulary_size": 887,
+      "type_token_ratio": 0.3937,
+      "hapax_ratio": 0.7046,
+      "flesch_kincaid": {
+        "reading_ease": 40.0,
+        "grade_level": 13.2
+      },
+      "gunning_fog": 16.8,
+      "sentiment": {}
+    },
+    {
       "slug": "is-the-uk-ban-on-huawei-the-endgame-for-free-trade",
       "date": "2020-07-24",
-      "word_count": 1371,
-      "sentence_count": 61,
+      "word_count": 1307,
+      "sentence_count": 58,
       "avg_sentence_length": 22.7,
-      "sentence_length_std": 16.9,
-      "vocabulary_size": 629,
-      "type_token_ratio": 0.4588,
-      "hapax_ratio": 0.7075,
+      "sentence_length_std": 15.7,
+      "vocabulary_size": 597,
+      "type_token_ratio": 0.4568,
+      "hapax_ratio": 0.7069,
       "flesch_kincaid": {
-        "reading_ease": 41.8,
-        "grade_level": 13.0
+        "reading_ease": 42.5,
+        "grade_level": 12.9
       },
       "gunning_fog": 16.8,
       "sentiment": {}
@@ -340,7 +340,7 @@
       "word_count": 1431,
       "sentence_count": 70,
       "avg_sentence_length": 20.7,
-      "sentence_length_std": 14.0,
+      "sentence_length_std": 14.1,
       "vocabulary_size": 590,
       "type_token_ratio": 0.4123,
       "hapax_ratio": 0.6525,
@@ -354,67 +354,67 @@
     {
       "slug": "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
       "date": "2020-08-09",
-      "word_count": 1917,
-      "sentence_count": 90,
-      "avg_sentence_length": 21.6,
-      "sentence_length_std": 18.1,
-      "vocabulary_size": 767,
-      "type_token_ratio": 0.4001,
-      "hapax_ratio": 0.7014,
+      "word_count": 1902,
+      "sentence_count": 91,
+      "avg_sentence_length": 21.2,
+      "sentence_length_std": 17.6,
+      "vocabulary_size": 758,
+      "type_token_ratio": 0.3985,
+      "hapax_ratio": 0.7032,
       "flesch_kincaid": {
-        "reading_ease": 42.2,
-        "grade_level": 12.7
+        "reading_ease": 42.4,
+        "grade_level": 12.5
       },
-      "gunning_fog": 16.2,
+      "gunning_fog": 16.0,
       "sentiment": {}
     },
     {
       "slug": "what-happens-if-chinese-firms-are-kicked-out-of-the-us-stock-market",
       "date": "2020-08-11",
-      "word_count": 2712,
-      "sentence_count": 106,
-      "avg_sentence_length": 25.9,
-      "sentence_length_std": 16.5,
-      "vocabulary_size": 948,
-      "type_token_ratio": 0.3496,
-      "hapax_ratio": 0.6835,
+      "word_count": 2704,
+      "sentence_count": 102,
+      "avg_sentence_length": 26.8,
+      "sentence_length_std": 18.2,
+      "vocabulary_size": 941,
+      "type_token_ratio": 0.348,
+      "hapax_ratio": 0.6812,
       "flesch_kincaid": {
-        "reading_ease": 39.1,
-        "grade_level": 14.2
+        "reading_ease": 38.1,
+        "grade_level": 14.5
       },
-      "gunning_fog": 18.0,
+      "gunning_fog": 18.4,
       "sentiment": {}
     },
     {
       "slug": "why-do-chinese-companies-list-their-shares-in-new-york",
       "date": "2020-08-14",
-      "word_count": 1820,
-      "sentence_count": 65,
-      "avg_sentence_length": 28.8,
-      "sentence_length_std": 20.3,
-      "vocabulary_size": 630,
-      "type_token_ratio": 0.3462,
-      "hapax_ratio": 0.6444,
+      "word_count": 1768,
+      "sentence_count": 64,
+      "avg_sentence_length": 28.4,
+      "sentence_length_std": 18.6,
+      "vocabulary_size": 611,
+      "type_token_ratio": 0.3456,
+      "hapax_ratio": 0.6514,
       "flesch_kincaid": {
-        "reading_ease": 38.6,
-        "grade_level": 14.8
+        "reading_ease": 38.9,
+        "grade_level": 14.7
       },
-      "gunning_fog": 18.0,
+      "gunning_fog": 17.9,
       "sentiment": {}
     },
     {
       "slug": "a-strange-new-bubble-in-chinese-a-shares-a-is-for-arbitrage",
       "date": "2020-08-30",
-      "word_count": 2555,
+      "word_count": 2525,
       "sentence_count": 104,
-      "avg_sentence_length": 24.9,
-      "sentence_length_std": 17.7,
-      "vocabulary_size": 838,
-      "type_token_ratio": 0.328,
-      "hapax_ratio": 0.6348,
+      "avg_sentence_length": 24.6,
+      "sentence_length_std": 17.6,
+      "vocabulary_size": 824,
+      "type_token_ratio": 0.3263,
+      "hapax_ratio": 0.6311,
       "flesch_kincaid": {
-        "reading_ease": 40.8,
-        "grade_level": 13.7
+        "reading_ease": 41.0,
+        "grade_level": 13.6
       },
       "gunning_fog": 17.0,
       "sentiment": {}
@@ -422,16 +422,16 @@
     {
       "slug": "the-real-warren-buffett-anomaly-and-how-to-profit-from-it",
       "date": "2020-09-13",
-      "word_count": 3056,
-      "sentence_count": 139,
-      "avg_sentence_length": 22.5,
+      "word_count": 3001,
+      "sentence_count": 137,
+      "avg_sentence_length": 22.4,
       "sentence_length_std": 16.3,
-      "vocabulary_size": 1091,
-      "type_token_ratio": 0.357,
-      "hapax_ratio": 0.6306,
+      "vocabulary_size": 1073,
+      "type_token_ratio": 0.3575,
+      "hapax_ratio": 0.6384,
       "flesch_kincaid": {
-        "reading_ease": 41.2,
-        "grade_level": 13.0
+        "reading_ease": 41.4,
+        "grade_level": 12.9
       },
       "gunning_fog": 16.4,
       "sentiment": {}
@@ -439,151 +439,151 @@
     {
       "slug": "the-stock-split-anomaly-how-apple-tesla-created-powerful-alpha-last-month",
       "date": "2020-09-21",
-      "word_count": 1802,
-      "sentence_count": 84,
-      "avg_sentence_length": 22.1,
-      "sentence_length_std": 15.7,
-      "vocabulary_size": 675,
-      "type_token_ratio": 0.3746,
-      "hapax_ratio": 0.6563,
+      "word_count": 1757,
+      "sentence_count": 83,
+      "avg_sentence_length": 21.8,
+      "sentence_length_std": 15.9,
+      "vocabulary_size": 653,
+      "type_token_ratio": 0.3717,
+      "hapax_ratio": 0.6554,
       "flesch_kincaid": {
-        "reading_ease": 46.8,
-        "grade_level": 12.1
+        "reading_ease": 47.8,
+        "grade_level": 11.8
       },
-      "gunning_fog": 15.3,
+      "gunning_fog": 15.1,
       "sentiment": {}
     },
     {
       "slug": "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
       "date": "2020-09-26",
-      "word_count": 1898,
-      "sentence_count": 88,
-      "avg_sentence_length": 22.3,
-      "sentence_length_std": 15.9,
-      "vocabulary_size": 706,
-      "type_token_ratio": 0.372,
-      "hapax_ratio": 0.6459,
+      "word_count": 1862,
+      "sentence_count": 87,
+      "avg_sentence_length": 22.1,
+      "sentence_length_std": 15.5,
+      "vocabulary_size": 694,
+      "type_token_ratio": 0.3727,
+      "hapax_ratio": 0.6455,
       "flesch_kincaid": {
-        "reading_ease": 46.2,
-        "grade_level": 12.2
+        "reading_ease": 47.0,
+        "grade_level": 12.0
       },
-      "gunning_fog": 15.8,
+      "gunning_fog": 15.6,
       "sentiment": {}
     },
     {
       "slug": "the-european-unions-next-step-a-hamiltonian-commonwealth",
       "date": "2020-09-28",
-      "word_count": 1844,
-      "sentence_count": 81,
-      "avg_sentence_length": 23.2,
-      "sentence_length_std": 14.1,
-      "vocabulary_size": 754,
-      "type_token_ratio": 0.4089,
-      "hapax_ratio": 0.6857,
+      "word_count": 1827,
+      "sentence_count": 79,
+      "avg_sentence_length": 23.5,
+      "sentence_length_std": 13.2,
+      "vocabulary_size": 742,
+      "type_token_ratio": 0.4061,
+      "hapax_ratio": 0.6806,
       "flesch_kincaid": {
-        "reading_ease": 45.5,
-        "grade_level": 12.6
+        "reading_ease": 45.4,
+        "grade_level": 12.7
       },
-      "gunning_fog": 16.3,
+      "gunning_fog": 16.4,
       "sentiment": {}
     },
     {
       "slug": "the-small-investors-only-advantage-and-how-to-capture-it",
       "date": "2020-09-30",
       "word_count": 1400,
-      "sentence_count": 64,
-      "avg_sentence_length": 22.6,
+      "sentence_count": 63,
+      "avg_sentence_length": 23.0,
       "sentence_length_std": 15.6,
       "vocabulary_size": 557,
       "type_token_ratio": 0.3979,
       "hapax_ratio": 0.6409,
       "flesch_kincaid": {
-        "reading_ease": 44.0,
-        "grade_level": 12.6
+        "reading_ease": 43.7,
+        "grade_level": 12.7
       },
-      "gunning_fog": 16.4,
+      "gunning_fog": 16.5,
       "sentiment": {}
     },
     {
       "slug": "buffett-takes-on-japan-but-does-value-still-exist",
       "date": "2020-10-05",
       "word_count": 2261,
-      "sentence_count": 119,
-      "avg_sentence_length": 19.3,
+      "sentence_count": 118,
+      "avg_sentence_length": 19.5,
       "sentence_length_std": 13.7,
       "vocabulary_size": 821,
       "type_token_ratio": 0.3631,
       "hapax_ratio": 0.6541,
       "flesch_kincaid": {
-        "reading_ease": 48.8,
+        "reading_ease": 48.7,
         "grade_level": 11.2
       },
-      "gunning_fog": 15.0,
+      "gunning_fog": 15.1,
       "sentiment": {}
     },
     {
       "slug": "will-electoral-chaos-wreck-the-market",
       "date": "2020-10-12",
-      "word_count": 1487,
+      "word_count": 1477,
       "sentence_count": 63,
-      "avg_sentence_length": 24.1,
-      "sentence_length_std": 21.3,
-      "vocabulary_size": 660,
-      "type_token_ratio": 0.4438,
-      "hapax_ratio": 0.7106,
+      "avg_sentence_length": 24.0,
+      "sentence_length_std": 21.5,
+      "vocabulary_size": 654,
+      "type_token_ratio": 0.4428,
+      "hapax_ratio": 0.7125,
       "flesch_kincaid": {
-        "reading_ease": 40.9,
+        "reading_ease": 41.0,
         "grade_level": 13.4
       },
-      "gunning_fog": 17.1,
+      "gunning_fog": 17.0,
       "sentiment": {}
     },
     {
       "slug": "is-the-stock-market-at-risk-from-another-contested-election",
       "date": "2020-10-16",
-      "word_count": 1836,
-      "sentence_count": 88,
-      "avg_sentence_length": 21.6,
-      "sentence_length_std": 12.7,
-      "vocabulary_size": 708,
-      "type_token_ratio": 0.3856,
-      "hapax_ratio": 0.654,
+      "word_count": 1828,
+      "sentence_count": 85,
+      "avg_sentence_length": 22.3,
+      "sentence_length_std": 13.2,
+      "vocabulary_size": 706,
+      "type_token_ratio": 0.3862,
+      "hapax_ratio": 0.6572,
       "flesch_kincaid": {
-        "reading_ease": 44.7,
-        "grade_level": 12.2
+        "reading_ease": 43.9,
+        "grade_level": 12.5
       },
-      "gunning_fog": 15.9,
+      "gunning_fog": 16.2,
       "sentiment": {}
     },
     {
       "slug": "the-presidential-election-cycle-and-the-stock-market-a-classic-calendar-anomaly",
       "date": "2020-10-30",
-      "word_count": 1578,
-      "sentence_count": 59,
-      "avg_sentence_length": 27.7,
-      "sentence_length_std": 22.7,
-      "vocabulary_size": 637,
+      "word_count": 1568,
+      "sentence_count": 57,
+      "avg_sentence_length": 28.5,
+      "sentence_length_std": 22.3,
+      "vocabulary_size": 633,
       "type_token_ratio": 0.4037,
-      "hapax_ratio": 0.6829,
+      "hapax_ratio": 0.6888,
       "flesch_kincaid": {
-        "reading_ease": 36.0,
-        "grade_level": 14.9
+        "reading_ease": 35.1,
+        "grade_level": 15.2
       },
-      "gunning_fog": 18.6,
+      "gunning_fog": 19.0,
       "sentiment": {}
     },
     {
       "slug": "the-american-election-calendar-drives-foreign-stock-markets-too",
       "date": "2020-10-31",
-      "word_count": 1199,
-      "sentence_count": 53,
-      "avg_sentence_length": 23.6,
-      "sentence_length_std": 15.3,
-      "vocabulary_size": 504,
-      "type_token_ratio": 0.4204,
-      "hapax_ratio": 0.6607,
+      "word_count": 1159,
+      "sentence_count": 51,
+      "avg_sentence_length": 23.7,
+      "sentence_length_std": 15.6,
+      "vocabulary_size": 492,
+      "type_token_ratio": 0.4245,
+      "hapax_ratio": 0.6768,
       "flesch_kincaid": {
-        "reading_ease": 35.5,
+        "reading_ease": 35.7,
         "grade_level": 13.9
       },
       "gunning_fog": 17.9,
@@ -592,32 +592,32 @@
     {
       "slug": "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming",
       "date": "2020-11-08",
-      "word_count": 1819,
-      "sentence_count": 73,
-      "avg_sentence_length": 25.2,
-      "sentence_length_std": 17.2,
-      "vocabulary_size": 770,
-      "type_token_ratio": 0.4233,
-      "hapax_ratio": 0.7065,
+      "word_count": 1808,
+      "sentence_count": 76,
+      "avg_sentence_length": 24.1,
+      "sentence_length_std": 14.8,
+      "vocabulary_size": 765,
+      "type_token_ratio": 0.4231,
+      "hapax_ratio": 0.7085,
       "flesch_kincaid": {
-        "reading_ease": 39.5,
-        "grade_level": 13.9
+        "reading_ease": 40.5,
+        "grade_level": 13.5
       },
-      "gunning_fog": 17.7,
+      "gunning_fog": 17.3,
       "sentiment": {}
     },
     {
       "slug": "why-china-stopped-the-ant-groups-ipo-part-2-ants-dangerous-business-model",
       "date": "2020-11-16",
-      "word_count": 2219,
-      "sentence_count": 124,
-      "avg_sentence_length": 18.3,
-      "sentence_length_std": 13.3,
-      "vocabulary_size": 834,
-      "type_token_ratio": 0.3758,
-      "hapax_ratio": 0.6511,
+      "word_count": 2192,
+      "sentence_count": 123,
+      "avg_sentence_length": 18.2,
+      "sentence_length_std": 13.6,
+      "vocabulary_size": 823,
+      "type_token_ratio": 0.3755,
+      "hapax_ratio": 0.6501,
       "flesch_kincaid": {
-        "reading_ease": 47.3,
+        "reading_ease": 47.4,
         "grade_level": 11.1
       },
       "gunning_fog": 15.0,
@@ -626,152 +626,152 @@
     {
       "slug": "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
       "date": "2020-11-21",
-      "word_count": 2573,
-      "sentence_count": 113,
-      "avg_sentence_length": 23.1,
-      "sentence_length_std": 17.8,
-      "vocabulary_size": 946,
-      "type_token_ratio": 0.3677,
-      "hapax_ratio": 0.6691,
+      "word_count": 2508,
+      "sentence_count": 114,
+      "avg_sentence_length": 22.3,
+      "sentence_length_std": 17.2,
+      "vocabulary_size": 928,
+      "type_token_ratio": 0.37,
+      "hapax_ratio": 0.6767,
       "flesch_kincaid": {
-        "reading_ease": 42.5,
-        "grade_level": 13.0
+        "reading_ease": 43.4,
+        "grade_level": 12.7
       },
-      "gunning_fog": 16.9,
+      "gunning_fog": 16.6,
       "sentiment": {}
     },
     {
       "slug": "the-ant-group-part-4-fintech-or-bank-why-it-matters",
       "date": "2020-11-27",
-      "word_count": 1430,
+      "word_count": 1390,
       "sentence_count": 63,
-      "avg_sentence_length": 22.9,
-      "sentence_length_std": 17.5,
-      "vocabulary_size": 599,
-      "type_token_ratio": 0.4189,
-      "hapax_ratio": 0.6761,
+      "avg_sentence_length": 22.2,
+      "sentence_length_std": 16.8,
+      "vocabulary_size": 578,
+      "type_token_ratio": 0.4158,
+      "hapax_ratio": 0.6765,
       "flesch_kincaid": {
-        "reading_ease": 38.5,
-        "grade_level": 13.5
+        "reading_ease": 39.6,
+        "grade_level": 13.2
       },
-      "gunning_fog": 17.4,
+      "gunning_fog": 17.1,
       "sentiment": {}
     },
     {
       "slug": "chinas-ipo-problem-why-cant-shanghai-run-a-public-offering",
       "date": "2020-11-29",
-      "word_count": 1592,
+      "word_count": 1546,
       "sentence_count": 76,
-      "avg_sentence_length": 21.9,
-      "sentence_length_std": 15.2,
-      "vocabulary_size": 631,
-      "type_token_ratio": 0.3964,
-      "hapax_ratio": 0.6688,
+      "avg_sentence_length": 21.2,
+      "sentence_length_std": 15.3,
+      "vocabulary_size": 610,
+      "type_token_ratio": 0.3946,
+      "hapax_ratio": 0.6738,
       "flesch_kincaid": {
-        "reading_ease": 40.1,
-        "grade_level": 12.9
+        "reading_ease": 40.8,
+        "grade_level": 12.6
       },
-      "gunning_fog": 16.3,
+      "gunning_fog": 16.1,
       "sentiment": {}
     },
     {
       "slug": "salesforce-to-buy-slack-a-case-study-in-value-destruction-part-1",
       "date": "2020-12-09",
-      "word_count": 1636,
-      "sentence_count": 85,
-      "avg_sentence_length": 19.9,
-      "sentence_length_std": 13.5,
-      "vocabulary_size": 629,
-      "type_token_ratio": 0.3845,
-      "hapax_ratio": 0.6566,
+      "word_count": 1587,
+      "sentence_count": 83,
+      "avg_sentence_length": 19.8,
+      "sentence_length_std": 12.8,
+      "vocabulary_size": 610,
+      "type_token_ratio": 0.3844,
+      "hapax_ratio": 0.6574,
       "flesch_kincaid": {
-        "reading_ease": 47.0,
-        "grade_level": 11.5
+        "reading_ease": 47.5,
+        "grade_level": 11.4
       },
-      "gunning_fog": 15.4,
+      "gunning_fog": 15.3,
       "sentiment": {}
     },
     {
       "slug": "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
       "date": "2020-12-16",
-      "word_count": 2490,
-      "sentence_count": 130,
-      "avg_sentence_length": 19.5,
-      "sentence_length_std": 14.0,
-      "vocabulary_size": 908,
-      "type_token_ratio": 0.3647,
-      "hapax_ratio": 0.6465,
+      "word_count": 2441,
+      "sentence_count": 134,
+      "avg_sentence_length": 18.6,
+      "sentence_length_std": 13.8,
+      "vocabulary_size": 891,
+      "type_token_ratio": 0.365,
+      "hapax_ratio": 0.6543,
       "flesch_kincaid": {
-        "reading_ease": 46.0,
-        "grade_level": 11.6
+        "reading_ease": 47.0,
+        "grade_level": 11.2
       },
-      "gunning_fog": 15.4,
+      "gunning_fog": 15.0,
       "sentiment": {}
     },
     {
       "slug": "will-tesla-break-the-sp-500part-2-the-mechanics-of-market-turmoil",
       "date": "2021-01-04",
-      "word_count": 2367,
+      "word_count": 2295,
       "sentence_count": 90,
-      "avg_sentence_length": 27.2,
-      "sentence_length_std": 16.4,
-      "vocabulary_size": 801,
-      "type_token_ratio": 0.3384,
-      "hapax_ratio": 0.6305,
+      "avg_sentence_length": 26.3,
+      "sentence_length_std": 15.1,
+      "vocabulary_size": 775,
+      "type_token_ratio": 0.3377,
+      "hapax_ratio": 0.6348,
       "flesch_kincaid": {
-        "reading_ease": 41.6,
-        "grade_level": 14.0
+        "reading_ease": 42.7,
+        "grade_level": 13.6
       },
-      "gunning_fog": 17.2,
+      "gunning_fog": 16.9,
       "sentiment": {}
     },
     {
       "slug": "will-tesla-break-the-sp500-pt-3-did-the-way-it-was-added-help-create-a-bubble",
       "date": "2021-01-10",
-      "word_count": 1983,
-      "sentence_count": 102,
-      "avg_sentence_length": 20.1,
-      "sentence_length_std": 12.2,
-      "vocabulary_size": 724,
-      "type_token_ratio": 0.3651,
-      "hapax_ratio": 0.6464,
+      "word_count": 1954,
+      "sentence_count": 103,
+      "avg_sentence_length": 19.7,
+      "sentence_length_std": 12.3,
+      "vocabulary_size": 705,
+      "type_token_ratio": 0.3608,
+      "hapax_ratio": 0.6397,
       "flesch_kincaid": {
-        "reading_ease": 49.9,
-        "grade_level": 11.1
+        "reading_ease": 50.6,
+        "grade_level": 10.9
       },
-      "gunning_fog": 14.1,
+      "gunning_fog": 13.9,
       "sentiment": {}
     },
     {
       "slug": "financial-regulation-chinese-style-and-where-is-jack-ma",
       "date": "2021-01-19",
-      "word_count": 1831,
-      "sentence_count": 91,
-      "avg_sentence_length": 20.5,
-      "sentence_length_std": 16.4,
-      "vocabulary_size": 796,
-      "type_token_ratio": 0.4347,
-      "hapax_ratio": 0.7148,
+      "word_count": 1818,
+      "sentence_count": 84,
+      "avg_sentence_length": 22.1,
+      "sentence_length_std": 16.0,
+      "vocabulary_size": 789,
+      "type_token_ratio": 0.434,
+      "hapax_ratio": 0.7174,
       "flesch_kincaid": {
-        "reading_ease": 42.9,
-        "grade_level": 12.3
+        "reading_ease": 41.2,
+        "grade_level": 12.9
       },
-      "gunning_fog": 15.4,
+      "gunning_fog": 16.0,
       "sentiment": {}
     },
     {
       "slug": "jack-mas-hostage-video-fake-news-the-old-fashioned-way",
       "date": "2021-01-20",
-      "word_count": 1174,
-      "sentence_count": 60,
+      "word_count": 1142,
+      "sentence_count": 58,
       "avg_sentence_length": 19.9,
-      "sentence_length_std": 19.9,
-      "vocabulary_size": 587,
-      "type_token_ratio": 0.5,
-      "hapax_ratio": 0.7479,
+      "sentence_length_std": 19.6,
+      "vocabulary_size": 570,
+      "type_token_ratio": 0.4991,
+      "hapax_ratio": 0.7544,
       "flesch_kincaid": {
-        "reading_ease": 46.1,
-        "grade_level": 11.7
+        "reading_ease": 46.6,
+        "grade_level": 11.6
       },
       "gunning_fog": 14.9,
       "sentiment": {}
@@ -779,16 +779,16 @@
     {
       "slug": "jack-ma-reappears-but-what-does-the-market-see",
       "date": "2021-01-22",
-      "word_count": 1140,
-      "sentence_count": 59,
-      "avg_sentence_length": 19.8,
-      "sentence_length_std": 20.7,
-      "vocabulary_size": 552,
-      "type_token_ratio": 0.4842,
-      "hapax_ratio": 0.7029,
+      "word_count": 1108,
+      "sentence_count": 57,
+      "avg_sentence_length": 19.9,
+      "sentence_length_std": 20.4,
+      "vocabulary_size": 535,
+      "type_token_ratio": 0.4829,
+      "hapax_ratio": 0.7065,
       "flesch_kincaid": {
-        "reading_ease": 44.4,
-        "grade_level": 11.9
+        "reading_ease": 44.9,
+        "grade_level": 11.8
       },
       "gunning_fog": 15.2,
       "sentiment": {}
@@ -796,103 +796,103 @@
     {
       "slug": "will-tesla-break-the-sp-500-pt-4-managing-insane-trading-volume",
       "date": "2021-01-30",
-      "word_count": 1892,
-      "sentence_count": 96,
-      "avg_sentence_length": 20.1,
-      "sentence_length_std": 13.1,
-      "vocabulary_size": 713,
-      "type_token_ratio": 0.3768,
-      "hapax_ratio": 0.6802,
+      "word_count": 1884,
+      "sentence_count": 97,
+      "avg_sentence_length": 19.9,
+      "sentence_length_std": 12.8,
+      "vocabulary_size": 706,
+      "type_token_ratio": 0.3747,
+      "hapax_ratio": 0.6771,
       "flesch_kincaid": {
-        "reading_ease": 47.4,
-        "grade_level": 11.5
+        "reading_ease": 47.8,
+        "grade_level": 11.4
       },
-      "gunning_fog": 14.6,
+      "gunning_fog": 14.5,
       "sentiment": {}
     },
     {
       "slug": "gamestop-the-screenplay-5-hollywood-projects-3-competing-morality-tales",
       "date": "2021-02-06",
-      "word_count": 2079,
-      "sentence_count": 80,
-      "avg_sentence_length": 26.4,
-      "sentence_length_std": 22.8,
-      "vocabulary_size": 879,
-      "type_token_ratio": 0.4228,
-      "hapax_ratio": 0.7019,
+      "word_count": 2047,
+      "sentence_count": 81,
+      "avg_sentence_length": 25.7,
+      "sentence_length_std": 21.8,
+      "vocabulary_size": 873,
+      "type_token_ratio": 0.4265,
+      "hapax_ratio": 0.709,
       "flesch_kincaid": {
-        "reading_ease": 41.4,
-        "grade_level": 13.9
+        "reading_ease": 42.4,
+        "grade_level": 13.6
       },
-      "gunning_fog": 17.3,
+      "gunning_fog": 16.9,
       "sentiment": {}
     },
     {
       "slug": "gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed",
       "date": "2021-02-17",
-      "word_count": 1706,
+      "word_count": 1640,
       "sentence_count": 90,
-      "avg_sentence_length": 19.3,
-      "sentence_length_std": 15.1,
-      "vocabulary_size": 753,
-      "type_token_ratio": 0.4414,
-      "hapax_ratio": 0.672,
+      "avg_sentence_length": 18.6,
+      "sentence_length_std": 14.7,
+      "vocabulary_size": 730,
+      "type_token_ratio": 0.4451,
+      "hapax_ratio": 0.6836,
       "flesch_kincaid": {
-        "reading_ease": 40.3,
-        "grade_level": 12.3
+        "reading_ease": 41.2,
+        "grade_level": 12.0
       },
-      "gunning_fog": 16.0,
+      "gunning_fog": 15.8,
       "sentiment": {}
     },
     {
       "slug": "kill-chicken-scare-monkey-杀鸡儆猴-beijings-philosophy-of-regulation-wont-work",
       "date": "2021-02-22",
-      "word_count": 2073,
-      "sentence_count": 104,
-      "avg_sentence_length": 20.3,
-      "sentence_length_std": 16.3,
-      "vocabulary_size": 878,
-      "type_token_ratio": 0.4235,
-      "hapax_ratio": 0.6913,
+      "word_count": 1937,
+      "sentence_count": 103,
+      "avg_sentence_length": 19.1,
+      "sentence_length_std": 13.5,
+      "vocabulary_size": 838,
+      "type_token_ratio": 0.4326,
+      "hapax_ratio": 0.7064,
       "flesch_kincaid": {
-        "reading_ease": 41.6,
-        "grade_level": 12.4
+        "reading_ease": 43.3,
+        "grade_level": 11.9
       },
-      "gunning_fog": 15.7,
+      "gunning_fog": 15.2,
       "sentiment": {}
     },
     {
       "slug": "gamestopgamestonk-has-nothing-to-do-with-the-madness-of-crowds",
       "date": "2021-03-05",
-      "word_count": 2280,
-      "sentence_count": 130,
-      "avg_sentence_length": 17.8,
-      "sentence_length_std": 11.9,
-      "vocabulary_size": 795,
-      "type_token_ratio": 0.3487,
-      "hapax_ratio": 0.639,
+      "word_count": 2272,
+      "sentence_count": 133,
+      "avg_sentence_length": 17.4,
+      "sentence_length_std": 11.5,
+      "vocabulary_size": 788,
+      "type_token_ratio": 0.3468,
+      "hapax_ratio": 0.6358,
       "flesch_kincaid": {
-        "reading_ease": 54.7,
-        "grade_level": 10.0
+        "reading_ease": 55.3,
+        "grade_level": 9.8
       },
-      "gunning_fog": 13.5,
+      "gunning_fog": 13.3,
       "sentiment": {}
     },
     {
       "slug": "gamestop-the-second-surge-anatomy-of-a-gamma-swarm",
       "date": "2021-03-10",
-      "word_count": 2417,
-      "sentence_count": 118,
-      "avg_sentence_length": 21.2,
-      "sentence_length_std": 12.9,
-      "vocabulary_size": 839,
-      "type_token_ratio": 0.3471,
-      "hapax_ratio": 0.6615,
+      "word_count": 2391,
+      "sentence_count": 120,
+      "avg_sentence_length": 20.6,
+      "sentence_length_std": 13.0,
+      "vocabulary_size": 828,
+      "type_token_ratio": 0.3463,
+      "hapax_ratio": 0.6618,
       "flesch_kincaid": {
-        "reading_ease": 51.1,
-        "grade_level": 11.2
+        "reading_ease": 51.8,
+        "grade_level": 11.0
       },
-      "gunning_fog": 14.6,
+      "gunning_fog": 14.4,
       "sentiment": {}
     },
     {
@@ -915,35 +915,35 @@
     {
       "slug": "media-negativity-is-the-bond-rout-real-should-we-panic-over-inflation",
       "date": "2021-03-28",
-      "word_count": 1866,
-      "sentence_count": 113,
-      "avg_sentence_length": 16.9,
-      "sentence_length_std": 13.4,
-      "vocabulary_size": 747,
-      "type_token_ratio": 0.4003,
-      "hapax_ratio": 0.6627,
+      "word_count": 1838,
+      "sentence_count": 112,
+      "avg_sentence_length": 16.8,
+      "sentence_length_std": 13.9,
+      "vocabulary_size": 733,
+      "type_token_ratio": 0.3988,
+      "hapax_ratio": 0.6644,
       "flesch_kincaid": {
-        "reading_ease": 52.0,
-        "grade_level": 10.1
+        "reading_ease": 52.6,
+        "grade_level": 10.0
       },
-      "gunning_fog": 13.3,
+      "gunning_fog": 13.2,
       "sentiment": {}
     },
     {
       "slug": "the-new-inflation-scare-is-the-economy-really-in-danger",
       "date": "2021-03-31",
-      "word_count": 2205,
-      "sentence_count": 113,
-      "avg_sentence_length": 20.0,
-      "sentence_length_std": 12.1,
-      "vocabulary_size": 841,
-      "type_token_ratio": 0.3814,
-      "hapax_ratio": 0.673,
+      "word_count": 2181,
+      "sentence_count": 110,
+      "avg_sentence_length": 20.3,
+      "sentence_length_std": 12.8,
+      "vocabulary_size": 826,
+      "type_token_ratio": 0.3787,
+      "hapax_ratio": 0.6719,
       "flesch_kincaid": {
-        "reading_ease": 39.8,
+        "reading_ease": 39.7,
         "grade_level": 12.6
       },
-      "gunning_fog": 16.4,
+      "gunning_fog": 16.5,
       "sentiment": {}
     },
     {
@@ -966,18 +966,18 @@
     {
       "slug": "the-inflation-scare-doesnt-match-reality",
       "date": "2021-05-01",
-      "word_count": 1537,
+      "word_count": 1526,
       "sentence_count": 68,
-      "avg_sentence_length": 23.0,
-      "sentence_length_std": 15.9,
-      "vocabulary_size": 696,
-      "type_token_ratio": 0.4528,
-      "hapax_ratio": 0.6839,
+      "avg_sentence_length": 22.9,
+      "sentence_length_std": 16.0,
+      "vocabulary_size": 688,
+      "type_token_ratio": 0.4509,
+      "hapax_ratio": 0.6831,
       "flesch_kincaid": {
-        "reading_ease": 40.5,
-        "grade_level": 13.2
+        "reading_ease": 41.0,
+        "grade_level": 13.1
       },
-      "gunning_fog": 17.1,
+      "gunning_fog": 17.0,
       "sentiment": {}
     },
     {
@@ -1000,49 +1000,49 @@
     {
       "slug": "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
       "date": "2021-05-10",
-      "word_count": 2382,
-      "sentence_count": 112,
-      "avg_sentence_length": 21.8,
-      "sentence_length_std": 15.1,
-      "vocabulary_size": 947,
-      "type_token_ratio": 0.3976,
-      "hapax_ratio": 0.6716,
+      "word_count": 2281,
+      "sentence_count": 113,
+      "avg_sentence_length": 20.6,
+      "sentence_length_std": 13.3,
+      "vocabulary_size": 919,
+      "type_token_ratio": 0.4029,
+      "hapax_ratio": 0.6801,
       "flesch_kincaid": {
-        "reading_ease": 43.5,
-        "grade_level": 12.5
+        "reading_ease": 45.2,
+        "grade_level": 12.0
       },
-      "gunning_fog": 15.7,
+      "gunning_fog": 15.2,
       "sentiment": {}
     },
     {
       "slug": "the-inflation-bump-is-not-real-it-is-a-statistical-artifact",
       "date": "2021-05-12",
-      "word_count": 1389,
-      "sentence_count": 68,
-      "avg_sentence_length": 21.1,
-      "sentence_length_std": 13.6,
-      "vocabulary_size": 581,
-      "type_token_ratio": 0.4183,
-      "hapax_ratio": 0.6747,
+      "word_count": 1357,
+      "sentence_count": 67,
+      "avg_sentence_length": 20.9,
+      "sentence_length_std": 13.8,
+      "vocabulary_size": 566,
+      "type_token_ratio": 0.4171,
+      "hapax_ratio": 0.6731,
       "flesch_kincaid": {
-        "reading_ease": 49.0,
-        "grade_level": 11.5
+        "reading_ease": 49.4,
+        "grade_level": 11.4
       },
-      "gunning_fog": 15.0,
+      "gunning_fog": 14.9,
       "sentiment": {}
     },
     {
       "slug": "the-inflation-figures-are-grossly-inflated-heres-how",
       "date": "2021-05-22",
-      "word_count": 2092,
-      "sentence_count": 119,
-      "avg_sentence_length": 18.3,
-      "sentence_length_std": 10.1,
-      "vocabulary_size": 745,
-      "type_token_ratio": 0.3561,
-      "hapax_ratio": 0.6617,
+      "word_count": 2060,
+      "sentence_count": 118,
+      "avg_sentence_length": 18.2,
+      "sentence_length_std": 9.8,
+      "vocabulary_size": 726,
+      "type_token_ratio": 0.3524,
+      "hapax_ratio": 0.6584,
       "flesch_kincaid": {
-        "reading_ease": 48.9,
+        "reading_ease": 49.0,
         "grade_level": 10.8
       },
       "gunning_fog": 14.6,
@@ -1051,152 +1051,152 @@
     {
       "slug": "the-media-is-trying-to-rebrand-the-recovery-as-inflation-pressure",
       "date": "2021-05-26",
-      "word_count": 1707,
-      "sentence_count": 79,
-      "avg_sentence_length": 22.3,
-      "sentence_length_std": 13.8,
-      "vocabulary_size": 653,
-      "type_token_ratio": 0.3825,
-      "hapax_ratio": 0.6386,
+      "word_count": 1674,
+      "sentence_count": 78,
+      "avg_sentence_length": 22.1,
+      "sentence_length_std": 13.2,
+      "vocabulary_size": 640,
+      "type_token_ratio": 0.3823,
+      "hapax_ratio": 0.6359,
       "flesch_kincaid": {
-        "reading_ease": 41.3,
-        "grade_level": 12.9
+        "reading_ease": 41.2,
+        "grade_level": 12.8
       },
-      "gunning_fog": 16.4,
+      "gunning_fog": 16.3,
       "sentiment": {}
     },
     {
       "slug": "covid-19-testing-free-with-insurance-a-new-form-of-health-care-fraud",
       "date": "2021-06-03",
-      "word_count": 1973,
-      "sentence_count": 86,
-      "avg_sentence_length": 23.4,
-      "sentence_length_std": 16.1,
-      "vocabulary_size": 726,
-      "type_token_ratio": 0.368,
-      "hapax_ratio": 0.6419,
+      "word_count": 1961,
+      "sentence_count": 87,
+      "avg_sentence_length": 23.0,
+      "sentence_length_std": 15.2,
+      "vocabulary_size": 717,
+      "type_token_ratio": 0.3656,
+      "hapax_ratio": 0.6388,
       "flesch_kincaid": {
-        "reading_ease": 49.1,
-        "grade_level": 12.1
+        "reading_ease": 50.0,
+        "grade_level": 11.9
       },
-      "gunning_fog": 15.4,
+      "gunning_fog": 15.1,
       "sentiment": {}
     },
     {
       "slug": "the-sad-end-of-jack-ma-inc",
       "date": "2021-06-07",
       "word_count": 1560,
-      "sentence_count": 74,
-      "avg_sentence_length": 21.5,
-      "sentence_length_std": 12.2,
+      "sentence_count": 72,
+      "avg_sentence_length": 22.1,
+      "sentence_length_std": 12.5,
       "vocabulary_size": 685,
       "type_token_ratio": 0.4391,
       "hapax_ratio": 0.7343,
       "flesch_kincaid": {
-        "reading_ease": 44.8,
-        "grade_level": 12.3
+        "reading_ease": 44.2,
+        "grade_level": 12.5
       },
-      "gunning_fog": 15.9,
+      "gunning_fog": 16.1,
       "sentiment": {}
     },
     {
       "slug": "get-ready-for-more-inflation-panic-porn-the-may-cpi-release",
       "date": "2021-06-09",
-      "word_count": 1329,
-      "sentence_count": 63,
-      "avg_sentence_length": 21.7,
-      "sentence_length_std": 15.0,
-      "vocabulary_size": 565,
-      "type_token_ratio": 0.4251,
-      "hapax_ratio": 0.6973,
+      "word_count": 1323,
+      "sentence_count": 64,
+      "avg_sentence_length": 21.2,
+      "sentence_length_std": 14.7,
+      "vocabulary_size": 560,
+      "type_token_ratio": 0.4233,
+      "hapax_ratio": 0.6946,
       "flesch_kincaid": {
-        "reading_ease": 48.1,
-        "grade_level": 11.8
-      },
-      "gunning_fog": 15.3,
-      "sentiment": {}
-    },
-    {
-      "slug": "inflation-the-media-screams-but-the-market-is-unfazed",
-      "date": "2021-06-20",
-      "word_count": 2299,
-      "sentence_count": 108,
-      "avg_sentence_length": 22.0,
-      "sentence_length_std": 16.0,
-      "vocabulary_size": 877,
-      "type_token_ratio": 0.3815,
-      "hapax_ratio": 0.6784,
-      "flesch_kincaid": {
-        "reading_ease": 44.5,
-        "grade_level": 12.3
-      },
-      "gunning_fog": 16.5,
-      "sentiment": {}
-    },
-    {
-      "slug": "what-really-happened-to-jack-ma",
-      "date": "2021-06-24",
-      "word_count": 2040,
-      "sentence_count": 104,
-      "avg_sentence_length": 19.9,
-      "sentence_length_std": 14.8,
-      "vocabulary_size": 857,
-      "type_token_ratio": 0.4201,
-      "hapax_ratio": 0.6908,
-      "flesch_kincaid": {
-        "reading_ease": 46.8,
+        "reading_ease": 48.6,
         "grade_level": 11.6
-      },
-      "gunning_fog": 15.0,
-      "sentiment": {}
-    },
-    {
-      "slug": "what-is-the-bond-market-telling-us-now-maybe-nothing-at-all",
-      "date": "2021-07-10",
-      "word_count": 1430,
-      "sentence_count": 60,
-      "avg_sentence_length": 24.7,
-      "sentence_length_std": 18.5,
-      "vocabulary_size": 615,
-      "type_token_ratio": 0.4301,
-      "hapax_ratio": 0.6585,
-      "flesch_kincaid": {
-        "reading_ease": 42.6,
-        "grade_level": 13.2
-      },
-      "gunning_fog": 17.0,
-      "sentiment": {}
-    },
-    {
-      "slug": "there-is-no-inflation-the-june-cpi-headline-head-fake",
-      "date": "2021-07-14",
-      "word_count": 1249,
-      "sentence_count": 67,
-      "avg_sentence_length": 19.3,
-      "sentence_length_std": 15.6,
-      "vocabulary_size": 547,
-      "type_token_ratio": 0.438,
-      "hapax_ratio": 0.6673,
-      "flesch_kincaid": {
-        "reading_ease": 47.9,
-        "grade_level": 11.2
       },
       "gunning_fog": 15.2,
       "sentiment": {}
     },
     {
+      "slug": "inflation-the-media-screams-but-the-market-is-unfazed",
+      "date": "2021-06-20",
+      "word_count": 2286,
+      "sentence_count": 112,
+      "avg_sentence_length": 21.2,
+      "sentence_length_std": 16.8,
+      "vocabulary_size": 871,
+      "type_token_ratio": 0.381,
+      "hapax_ratio": 0.682,
+      "flesch_kincaid": {
+        "reading_ease": 45.8,
+        "grade_level": 11.9
+      },
+      "gunning_fog": 16.1,
+      "sentiment": {}
+    },
+    {
+      "slug": "what-really-happened-to-jack-ma",
+      "date": "2021-06-24",
+      "word_count": 1944,
+      "sentence_count": 105,
+      "avg_sentence_length": 18.7,
+      "sentence_length_std": 13.0,
+      "vocabulary_size": 831,
+      "type_token_ratio": 0.4275,
+      "hapax_ratio": 0.7124,
+      "flesch_kincaid": {
+        "reading_ease": 48.7,
+        "grade_level": 11.1
+      },
+      "gunning_fog": 14.5,
+      "sentiment": {}
+    },
+    {
+      "slug": "what-is-the-bond-market-telling-us-now-maybe-nothing-at-all",
+      "date": "2021-07-10",
+      "word_count": 1398,
+      "sentence_count": 59,
+      "avg_sentence_length": 24.6,
+      "sentence_length_std": 17.8,
+      "vocabulary_size": 604,
+      "type_token_ratio": 0.432,
+      "hapax_ratio": 0.6589,
+      "flesch_kincaid": {
+        "reading_ease": 42.0,
+        "grade_level": 13.3
+      },
+      "gunning_fog": 17.1,
+      "sentiment": {}
+    },
+    {
+      "slug": "there-is-no-inflation-the-june-cpi-headline-head-fake",
+      "date": "2021-07-14",
+      "word_count": 1218,
+      "sentence_count": 67,
+      "avg_sentence_length": 18.9,
+      "sentence_length_std": 15.7,
+      "vocabulary_size": 529,
+      "type_token_ratio": 0.4343,
+      "hapax_ratio": 0.6635,
+      "flesch_kincaid": {
+        "reading_ease": 48.3,
+        "grade_level": 11.0
+      },
+      "gunning_fog": 15.0,
+      "sentiment": {}
+    },
+    {
       "slug": "didi-means-war-a-financial-cold-war-with-china",
       "date": "2021-07-19",
-      "word_count": 2409,
+      "word_count": 2398,
       "sentence_count": 106,
-      "avg_sentence_length": 23.2,
-      "sentence_length_std": 14.6,
-      "vocabulary_size": 918,
-      "type_token_ratio": 0.3811,
-      "hapax_ratio": 0.6906,
+      "avg_sentence_length": 23.1,
+      "sentence_length_std": 14.7,
+      "vocabulary_size": 911,
+      "type_token_ratio": 0.3799,
+      "hapax_ratio": 0.6905,
       "flesch_kincaid": {
-        "reading_ease": 41.9,
-        "grade_level": 13.1
+        "reading_ease": 42.0,
+        "grade_level": 13.0
       },
       "gunning_fog": 16.2,
       "sentiment": {}
@@ -1221,15 +1221,15 @@
     {
       "slug": "review-of-a-world-without-work-part-2-what-doesnt-work",
       "date": "2021-07-31",
-      "word_count": 1219,
+      "word_count": 1212,
       "sentence_count": 49,
-      "avg_sentence_length": 25.4,
-      "sentence_length_std": 19.5,
-      "vocabulary_size": 577,
-      "type_token_ratio": 0.4733,
-      "hapax_ratio": 0.7054,
+      "avg_sentence_length": 25.2,
+      "sentence_length_std": 19.7,
+      "vocabulary_size": 571,
+      "type_token_ratio": 0.4711,
+      "hapax_ratio": 0.7023,
       "flesch_kincaid": {
-        "reading_ease": 30.2,
+        "reading_ease": 30.5,
         "grade_level": 15.2
       },
       "gunning_fog": 19.0,
@@ -1238,171 +1238,171 @@
     {
       "slug": "beijing-embraces-moral-hazard-the-huarong-bailout-was-the-right-move",
       "date": "2021-08-23",
-      "word_count": 2688,
-      "sentence_count": 105,
-      "avg_sentence_length": 25.8,
+      "word_count": 2653,
+      "sentence_count": 103,
+      "avg_sentence_length": 26.0,
       "sentence_length_std": 16.9,
-      "vocabulary_size": 1007,
-      "type_token_ratio": 0.3746,
-      "hapax_ratio": 0.6773,
+      "vocabulary_size": 992,
+      "type_token_ratio": 0.3739,
+      "hapax_ratio": 0.6804,
       "flesch_kincaid": {
-        "reading_ease": 39.8,
+        "reading_ease": 39.6,
         "grade_level": 14.1
       },
-      "gunning_fog": 17.4,
+      "gunning_fog": 17.5,
       "sentiment": {}
     },
     {
       "slug": "can-the-euro-survive-the-progressive-critique-joseph-stiglitz-part-1",
       "date": "2021-08-25",
-      "word_count": 1694,
-      "sentence_count": 56,
-      "avg_sentence_length": 30.5,
-      "sentence_length_std": 23.5,
-      "vocabulary_size": 744,
-      "type_token_ratio": 0.4392,
-      "hapax_ratio": 0.7151,
+      "word_count": 1668,
+      "sentence_count": 57,
+      "avg_sentence_length": 29.5,
+      "sentence_length_std": 22.5,
+      "vocabulary_size": 731,
+      "type_token_ratio": 0.4382,
+      "hapax_ratio": 0.7155,
       "flesch_kincaid": {
-        "reading_ease": 24.4,
-        "grade_level": 17.4
+        "reading_ease": 25.4,
+        "grade_level": 17.0
       },
-      "gunning_fog": 21.2,
+      "gunning_fog": 20.8,
       "sentiment": {}
     },
     {
       "slug": "how-not-to-think-about-the-euro-joseph-stiglitz-part-2",
       "date": "2021-08-27",
-      "word_count": 925,
+      "word_count": 915,
       "sentence_count": 37,
-      "avg_sentence_length": 25.3,
-      "sentence_length_std": 16.9,
-      "vocabulary_size": 485,
-      "type_token_ratio": 0.5243,
-      "hapax_ratio": 0.7649,
+      "avg_sentence_length": 25.0,
+      "sentence_length_std": 16.4,
+      "vocabulary_size": 479,
+      "type_token_ratio": 0.5235,
+      "hapax_ratio": 0.7683,
       "flesch_kincaid": {
-        "reading_ease": 35.7,
-        "grade_level": 14.5
+        "reading_ease": 36.0,
+        "grade_level": 14.4
       },
-      "gunning_fog": 18.3,
+      "gunning_fog": 18.2,
       "sentiment": {}
     },
     {
       "slug": "why-a-liberal-arts-education-is-the-best-foundation-for-a-career-in-finance",
       "date": "2021-08-30",
-      "word_count": 2262,
-      "sentence_count": 99,
-      "avg_sentence_length": 23.1,
-      "sentence_length_std": 18.4,
-      "vocabulary_size": 849,
-      "type_token_ratio": 0.3753,
-      "hapax_ratio": 0.6667,
+      "word_count": 2249,
+      "sentence_count": 105,
+      "avg_sentence_length": 21.7,
+      "sentence_length_std": 18.3,
+      "vocabulary_size": 842,
+      "type_token_ratio": 0.3744,
+      "hapax_ratio": 0.6686,
       "flesch_kincaid": {
-        "reading_ease": 42.4,
-        "grade_level": 13.0
+        "reading_ease": 43.9,
+        "grade_level": 12.5
       },
-      "gunning_fog": 16.6,
+      "gunning_fog": 16.1,
       "sentiment": {}
     },
     {
       "slug": "jackson-hole-the-federal-reserve-does-shark-week-for-the-markets",
       "date": "2021-08-31",
-      "word_count": 1674,
-      "sentence_count": 78,
-      "avg_sentence_length": 21.9,
-      "sentence_length_std": 14.7,
-      "vocabulary_size": 761,
-      "type_token_ratio": 0.4546,
-      "hapax_ratio": 0.7096,
+      "word_count": 1631,
+      "sentence_count": 79,
+      "avg_sentence_length": 21.0,
+      "sentence_length_std": 14.8,
+      "vocabulary_size": 741,
+      "type_token_ratio": 0.4543,
+      "hapax_ratio": 0.7152,
       "flesch_kincaid": {
-        "reading_ease": 42.0,
-        "grade_level": 12.7
+        "reading_ease": 43.1,
+        "grade_level": 12.4
       },
-      "gunning_fog": 16.0,
+      "gunning_fog": 15.7,
       "sentiment": {}
     },
     {
       "slug": "war-with-china-the-economic-factor-that-could-trigger-it",
       "date": "2021-09-12",
-      "word_count": 1809,
-      "sentence_count": 82,
-      "avg_sentence_length": 22.6,
-      "sentence_length_std": 15.9,
-      "vocabulary_size": 766,
-      "type_token_ratio": 0.4234,
-      "hapax_ratio": 0.6906,
+      "word_count": 1796,
+      "sentence_count": 83,
+      "avg_sentence_length": 22.2,
+      "sentence_length_std": 15.5,
+      "vocabulary_size": 759,
+      "type_token_ratio": 0.4226,
+      "hapax_ratio": 0.693,
       "flesch_kincaid": {
-        "reading_ease": 32.4,
-        "grade_level": 14.2
+        "reading_ease": 32.6,
+        "grade_level": 14.1
       },
-      "gunning_fog": 17.7,
+      "gunning_fog": 17.5,
       "sentiment": {}
     },
     {
       "slug": "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
       "date": "2021-09-23",
-      "word_count": 2492,
-      "sentence_count": 122,
-      "avg_sentence_length": 20.7,
+      "word_count": 2457,
+      "sentence_count": 123,
+      "avg_sentence_length": 20.3,
       "sentence_length_std": 14.1,
-      "vocabulary_size": 980,
-      "type_token_ratio": 0.3933,
-      "hapax_ratio": 0.6918,
+      "vocabulary_size": 967,
+      "type_token_ratio": 0.3936,
+      "hapax_ratio": 0.6908,
       "flesch_kincaid": {
-        "reading_ease": 46.0,
-        "grade_level": 11.9
+        "reading_ease": 46.6,
+        "grade_level": 11.7
       },
-      "gunning_fog": 15.3,
+      "gunning_fog": 15.1,
       "sentiment": {}
     },
     {
       "slug": "the-huawei-hostage-crisis-is-not-over-it-has-escalated",
       "date": "2021-09-27",
-      "word_count": 1885,
-      "sentence_count": 85,
-      "avg_sentence_length": 22.4,
-      "sentence_length_std": 21.9,
-      "vocabulary_size": 737,
-      "type_token_ratio": 0.391,
-      "hapax_ratio": 0.6662,
+      "word_count": 1734,
+      "sentence_count": 87,
+      "avg_sentence_length": 20.2,
+      "sentence_length_std": 14.9,
+      "vocabulary_size": 719,
+      "type_token_ratio": 0.4146,
+      "hapax_ratio": 0.6857,
       "flesch_kincaid": {
-        "reading_ease": 40.7,
-        "grade_level": 13.1
+        "reading_ease": 45.0,
+        "grade_level": 11.9
       },
-      "gunning_fog": 16.6,
+      "gunning_fog": 15.4,
       "sentiment": {}
     },
     {
       "slug": "why-china-probably-wont-go-to-war-over-taiwans-semiconductor-riches",
       "date": "2021-09-29",
-      "word_count": 1993,
-      "sentence_count": 82,
-      "avg_sentence_length": 24.7,
-      "sentence_length_std": 16.0,
-      "vocabulary_size": 825,
-      "type_token_ratio": 0.4139,
-      "hapax_ratio": 0.6836,
+      "word_count": 1971,
+      "sentence_count": 83,
+      "avg_sentence_length": 24.1,
+      "sentence_length_std": 14.7,
+      "vocabulary_size": 817,
+      "type_token_ratio": 0.4145,
+      "hapax_ratio": 0.6916,
       "flesch_kincaid": {
-        "reading_ease": 30.3,
-        "grade_level": 15.1
+        "reading_ease": 30.8,
+        "grade_level": 14.9
       },
-      "gunning_fog": 18.4,
+      "gunning_fog": 18.2,
       "sentiment": {}
     },
     {
       "slug": "the-semiconductor-scoreboard-part-1-the-basic-value-chain-who-adds-the-value",
       "date": "2021-09-30",
-      "word_count": 1110,
+      "word_count": 1084,
       "sentence_count": 49,
-      "avg_sentence_length": 23.0,
-      "sentence_length_std": 16.2,
-      "vocabulary_size": 497,
-      "type_token_ratio": 0.4477,
-      "hapax_ratio": 0.7022,
+      "avg_sentence_length": 22.4,
+      "sentence_length_std": 15.6,
+      "vocabulary_size": 482,
+      "type_token_ratio": 0.4446,
+      "hapax_ratio": 0.7012,
       "flesch_kincaid": {
-        "reading_ease": 35.4,
-        "grade_level": 14.0
+        "reading_ease": 35.6,
+        "grade_level": 13.8
       },
-      "gunning_fog": 17.9,
+      "gunning_fog": 17.8,
       "sentiment": {}
     },
     {
@@ -1425,168 +1425,168 @@
     {
       "slug": "the-us-still-dominates-in-semiconductors-china-is-vulnerable-pt-2",
       "date": "2021-10-11",
-      "word_count": 1763,
-      "sentence_count": 75,
-      "avg_sentence_length": 23.7,
-      "sentence_length_std": 15.8,
-      "vocabulary_size": 682,
-      "type_token_ratio": 0.3868,
-      "hapax_ratio": 0.6716,
+      "word_count": 1735,
+      "sentence_count": 73,
+      "avg_sentence_length": 23.9,
+      "sentence_length_std": 15.4,
+      "vocabulary_size": 670,
+      "type_token_ratio": 0.3862,
+      "hapax_ratio": 0.6731,
       "flesch_kincaid": {
-        "reading_ease": 33.3,
+        "reading_ease": 33.2,
         "grade_level": 14.5
       },
-      "gunning_fog": 18.3,
+      "gunning_fog": 18.4,
       "sentiment": {}
     },
     {
       "slug": "the-latest-jack-ma-sighting-is-it-for-real",
       "date": "2021-10-18",
-      "word_count": 1704,
+      "word_count": 1630,
       "sentence_count": 63,
-      "avg_sentence_length": 27.3,
-      "sentence_length_std": 25.8,
-      "vocabulary_size": 763,
-      "type_token_ratio": 0.4478,
-      "hapax_ratio": 0.7261,
+      "avg_sentence_length": 26.1,
+      "sentence_length_std": 23.5,
+      "vocabulary_size": 737,
+      "type_token_ratio": 0.4521,
+      "hapax_ratio": 0.7354,
       "flesch_kincaid": {
-        "reading_ease": 37.6,
-        "grade_level": 14.7
+        "reading_ease": 39.2,
+        "grade_level": 14.2
       },
-      "gunning_fog": 18.3,
+      "gunning_fog": 17.9,
       "sentiment": {}
     },
     {
       "slug": "semiconductors-more-us-leverage-more-bad-news-for-beijing-part-3",
       "date": "2021-10-23",
-      "word_count": 1778,
+      "word_count": 1742,
       "sentence_count": 75,
-      "avg_sentence_length": 24.1,
-      "sentence_length_std": 15.9,
-      "vocabulary_size": 674,
-      "type_token_ratio": 0.3791,
-      "hapax_ratio": 0.6454,
+      "avg_sentence_length": 23.5,
+      "sentence_length_std": 15.4,
+      "vocabulary_size": 656,
+      "type_token_ratio": 0.3766,
+      "hapax_ratio": 0.6433,
       "flesch_kincaid": {
-        "reading_ease": 37.2,
-        "grade_level": 14.0
+        "reading_ease": 37.5,
+        "grade_level": 13.8
       },
-      "gunning_fog": 17.1,
+      "gunning_fog": 17.0,
       "sentiment": {}
     },
     {
       "slug": "in-semiconductors-china-is-in-commodity-hell-part-4",
       "date": "2021-10-27",
-      "word_count": 1852,
-      "sentence_count": 96,
-      "avg_sentence_length": 19.7,
-      "sentence_length_std": 13.5,
-      "vocabulary_size": 671,
-      "type_token_ratio": 0.3623,
-      "hapax_ratio": 0.6438,
+      "word_count": 1846,
+      "sentence_count": 97,
+      "avg_sentence_length": 19.5,
+      "sentence_length_std": 12.9,
+      "vocabulary_size": 666,
+      "type_token_ratio": 0.3608,
+      "hapax_ratio": 0.6411,
       "flesch_kincaid": {
-        "reading_ease": 39.0,
-        "grade_level": 12.6
+        "reading_ease": 39.4,
+        "grade_level": 12.5
       },
-      "gunning_fog": 15.8,
+      "gunning_fog": 15.7,
       "sentiment": {}
     },
     {
       "slug": "beijings-jack-ma-kabuki-play-continues-is-alibaba-a-value-play",
       "date": "2021-10-31",
-      "word_count": 1788,
-      "sentence_count": 68,
-      "avg_sentence_length": 26.7,
-      "sentence_length_std": 20.7,
-      "vocabulary_size": 760,
-      "type_token_ratio": 0.4251,
-      "hapax_ratio": 0.7224,
+      "word_count": 1718,
+      "sentence_count": 67,
+      "avg_sentence_length": 26.0,
+      "sentence_length_std": 19.2,
+      "vocabulary_size": 731,
+      "type_token_ratio": 0.4255,
+      "hapax_ratio": 0.7278,
       "flesch_kincaid": {
-        "reading_ease": 39.8,
-        "grade_level": 14.2
+        "reading_ease": 40.8,
+        "grade_level": 13.9
       },
-      "gunning_fog": 18.0,
+      "gunning_fog": 17.8,
       "sentiment": {}
     },
     {
       "slug": "alibaba-is-a-spring-loaded-value-play-ready-to-explode",
       "date": "2021-11-07",
-      "word_count": 1590,
-      "sentence_count": 67,
-      "avg_sentence_length": 24.2,
-      "sentence_length_std": 21.7,
-      "vocabulary_size": 671,
-      "type_token_ratio": 0.422,
-      "hapax_ratio": 0.6766,
+      "word_count": 1537,
+      "sentence_count": 69,
+      "avg_sentence_length": 22.7,
+      "sentence_length_std": 20.0,
+      "vocabulary_size": 653,
+      "type_token_ratio": 0.4249,
+      "hapax_ratio": 0.683,
       "flesch_kincaid": {
-        "reading_ease": 44.5,
-        "grade_level": 13.0
+        "reading_ease": 45.8,
+        "grade_level": 12.4
       },
-      "gunning_fog": 16.1,
+      "gunning_fog": 15.5,
       "sentiment": {}
     },
     {
       "slug": "semiconductors-the-chips-act-what-it-is-part-1",
       "date": "2021-11-23",
-      "word_count": 1539,
-      "sentence_count": 73,
-      "avg_sentence_length": 21.6,
-      "sentence_length_std": 17.9,
-      "vocabulary_size": 657,
-      "type_token_ratio": 0.4269,
-      "hapax_ratio": 0.7062,
+      "word_count": 1449,
+      "sentence_count": 71,
+      "avg_sentence_length": 20.9,
+      "sentence_length_std": 17.2,
+      "vocabulary_size": 625,
+      "type_token_ratio": 0.4313,
+      "hapax_ratio": 0.7152,
       "flesch_kincaid": {
-        "reading_ease": 38.1,
-        "grade_level": 13.2
+        "reading_ease": 38.8,
+        "grade_level": 12.9
       },
-      "gunning_fog": 16.9,
+      "gunning_fog": 16.5,
       "sentiment": {}
     },
     {
       "slug": "the-chips-act-good-questions-bad-questions-bad-bets-part-2",
       "date": "2021-11-27",
-      "word_count": 1982,
-      "sentence_count": 99,
-      "avg_sentence_length": 20.3,
-      "sentence_length_std": 13.7,
-      "vocabulary_size": 759,
-      "type_token_ratio": 0.3829,
-      "hapax_ratio": 0.6614,
+      "word_count": 1923,
+      "sentence_count": 97,
+      "avg_sentence_length": 20.1,
+      "sentence_length_std": 12.9,
+      "vocabulary_size": 731,
+      "type_token_ratio": 0.3801,
+      "hapax_ratio": 0.6676,
       "flesch_kincaid": {
-        "reading_ease": 37.2,
+        "reading_ease": 37.5,
         "grade_level": 13.0
       },
-      "gunning_fog": 16.1,
+      "gunning_fog": 16.0,
       "sentiment": {}
     },
     {
       "slug": "semiconductors-the-chips-act-is-it-really-necessary-part-3",
       "date": "2021-11-29",
-      "word_count": 1629,
-      "sentence_count": 74,
-      "avg_sentence_length": 22.3,
-      "sentence_length_std": 14.6,
-      "vocabulary_size": 677,
-      "type_token_ratio": 0.4156,
-      "hapax_ratio": 0.678,
+      "word_count": 1603,
+      "sentence_count": 73,
+      "avg_sentence_length": 22.2,
+      "sentence_length_std": 14.9,
+      "vocabulary_size": 662,
+      "type_token_ratio": 0.413,
+      "hapax_ratio": 0.6767,
       "flesch_kincaid": {
-        "reading_ease": 37.4,
+        "reading_ease": 37.2,
         "grade_level": 13.5
       },
-      "gunning_fog": 17.5,
+      "gunning_fog": 17.6,
       "sentiment": {}
     },
     {
       "slug": "two-pseudo-facts-about-semiconductors-that-could-distort-the-chips-act-part-4",
       "date": "2021-11-30",
-      "word_count": 1229,
-      "sentence_count": 60,
-      "avg_sentence_length": 20.6,
-      "sentence_length_std": 13.4,
-      "vocabulary_size": 575,
-      "type_token_ratio": 0.4679,
-      "hapax_ratio": 0.7078,
+      "word_count": 1202,
+      "sentence_count": 58,
+      "avg_sentence_length": 20.9,
+      "sentence_length_std": 13.2,
+      "vocabulary_size": 561,
+      "type_token_ratio": 0.4667,
+      "hapax_ratio": 0.7094,
       "flesch_kincaid": {
-        "reading_ease": 38.6,
+        "reading_ease": 38.5,
         "grade_level": 13.0
       },
       "gunning_fog": 16.1,
@@ -1595,32 +1595,32 @@
     {
       "slug": "alibaba-update-whoops-is-this-stock-really-a-value-trap",
       "date": "2021-12-06",
-      "word_count": 1888,
-      "sentence_count": 77,
-      "avg_sentence_length": 25.1,
+      "word_count": 1879,
+      "sentence_count": 78,
+      "avg_sentence_length": 24.7,
       "sentence_length_std": 17.6,
-      "vocabulary_size": 730,
-      "type_token_ratio": 0.3867,
-      "hapax_ratio": 0.6384,
+      "vocabulary_size": 724,
+      "type_token_ratio": 0.3853,
+      "hapax_ratio": 0.6381,
       "flesch_kincaid": {
-        "reading_ease": 45.6,
-        "grade_level": 13.0
+        "reading_ease": 46.3,
+        "grade_level": 12.8
       },
-      "gunning_fog": 16.6,
+      "gunning_fog": 16.4,
       "sentiment": {}
     },
     {
       "slug": "will-tesla-break-the-sp-500-index-part-1",
       "date": "2021-12-28",
-      "word_count": 2704,
-      "sentence_count": 125,
-      "avg_sentence_length": 22.4,
+      "word_count": 2689,
+      "sentence_count": 123,
+      "avg_sentence_length": 22.6,
       "sentence_length_std": 16.3,
-      "vocabulary_size": 935,
-      "type_token_ratio": 0.3458,
-      "hapax_ratio": 0.661,
+      "vocabulary_size": 925,
+      "type_token_ratio": 0.344,
+      "hapax_ratio": 0.6605,
       "flesch_kincaid": {
-        "reading_ease": 43.5,
+        "reading_ease": 43.4,
         "grade_level": 12.6
       },
       "gunning_fog": 16.2,
@@ -1629,120 +1629,120 @@
     {
       "slug": "beijing-is-intentionally-underreporting-chinas-covid-death-rate-part-1",
       "date": "2022-01-02",
-      "word_count": 1983,
-      "sentence_count": 98,
-      "avg_sentence_length": 21.2,
-      "sentence_length_std": 12.1,
-      "vocabulary_size": 754,
-      "type_token_ratio": 0.3802,
-      "hapax_ratio": 0.6936,
+      "word_count": 1921,
+      "sentence_count": 97,
+      "avg_sentence_length": 20.8,
+      "sentence_length_std": 13.2,
+      "vocabulary_size": 735,
+      "type_token_ratio": 0.3826,
+      "hapax_ratio": 0.6993,
       "flesch_kincaid": {
-        "reading_ease": 37.2,
-        "grade_level": 13.1
-      },
-      "gunning_fog": 16.0,
-      "sentiment": {}
-    },
-    {
-      "slug": "beijing-is-intentionally-underreporting-chinas-covid-death-rate-part-2",
-      "date": "2022-01-05",
-      "word_count": 2320,
-      "sentence_count": 114,
-      "avg_sentence_length": 21.2,
-      "sentence_length_std": 17.1,
-      "vocabulary_size": 879,
-      "type_token_ratio": 0.3789,
-      "hapax_ratio": 0.6689,
-      "flesch_kincaid": {
-        "reading_ease": 36.6,
-        "grade_level": 13.2
+        "reading_ease": 37.6,
+        "grade_level": 12.9
       },
       "gunning_fog": 15.9,
       "sentiment": {}
     },
     {
-      "slug": "part-3-anomalies-in-the-chinese-covid-data-evidence-of-manipulation",
-      "date": "2022-01-11",
-      "word_count": 1912,
-      "sentence_count": 107,
-      "avg_sentence_length": 18.6,
-      "sentence_length_std": 13.4,
-      "vocabulary_size": 685,
-      "type_token_ratio": 0.3583,
-      "hapax_ratio": 0.654,
+      "slug": "beijing-is-intentionally-underreporting-chinas-covid-death-rate-part-2",
+      "date": "2022-01-05",
+      "word_count": 2224,
+      "sentence_count": 114,
+      "avg_sentence_length": 20.2,
+      "sentence_length_std": 16.9,
+      "vocabulary_size": 843,
+      "type_token_ratio": 0.379,
+      "hapax_ratio": 0.669,
       "flesch_kincaid": {
-        "reading_ease": 45.7,
-        "grade_level": 11.3
-      },
-      "gunning_fog": 13.6,
-      "sentiment": {}
-    },
-    {
-      "slug": "chinas-manipulation-of-covid-data-the-two-smoking-guns",
-      "date": "2022-01-17",
-      "word_count": 1277,
-      "sentence_count": 60,
-      "avg_sentence_length": 22.0,
-      "sentence_length_std": 19.2,
-      "vocabulary_size": 524,
-      "type_token_ratio": 0.4103,
-      "hapax_ratio": 0.6603,
-      "flesch_kincaid": {
-        "reading_ease": 39.2,
-        "grade_level": 13.1
+        "reading_ease": 37.2,
+        "grade_level": 12.9
       },
       "gunning_fog": 15.6,
       "sentiment": {}
     },
     {
-      "slug": "chinas-covid-data-gaps-and-inaccuracies-new-reports-from-science-and-nature",
-      "date": "2022-01-25",
-      "word_count": 1897,
-      "sentence_count": 76,
-      "avg_sentence_length": 25.7,
-      "sentence_length_std": 22.2,
-      "vocabulary_size": 713,
-      "type_token_ratio": 0.3759,
+      "slug": "part-3-anomalies-in-the-chinese-covid-data-evidence-of-manipulation",
+      "date": "2022-01-11",
+      "word_count": 1881,
+      "sentence_count": 106,
+      "avg_sentence_length": 18.5,
+      "sentence_length_std": 13.4,
+      "vocabulary_size": 669,
+      "type_token_ratio": 0.3557,
+      "hapax_ratio": 0.6532,
+      "flesch_kincaid": {
+        "reading_ease": 46.0,
+        "grade_level": 11.3
+      },
+      "gunning_fog": 13.5,
+      "sentiment": {}
+    },
+    {
+      "slug": "chinas-manipulation-of-covid-data-the-two-smoking-guns",
+      "date": "2022-01-17",
+      "word_count": 1264,
+      "sentence_count": 63,
+      "avg_sentence_length": 20.8,
+      "sentence_length_std": 16.7,
+      "vocabulary_size": 517,
+      "type_token_ratio": 0.409,
       "hapax_ratio": 0.6634,
       "flesch_kincaid": {
-        "reading_ease": 29.2,
-        "grade_level": 15.4
+        "reading_ease": 40.3,
+        "grade_level": 12.6
       },
-      "gunning_fog": 18.5,
+      "gunning_fog": 15.2,
+      "sentiment": {}
+    },
+    {
+      "slug": "chinas-covid-data-gaps-and-inaccuracies-new-reports-from-science-and-nature",
+      "date": "2022-01-25",
+      "word_count": 1780,
+      "sentence_count": 75,
+      "avg_sentence_length": 24.3,
+      "sentence_length_std": 21.3,
+      "vocabulary_size": 667,
+      "type_token_ratio": 0.3747,
+      "hapax_ratio": 0.6672,
+      "flesch_kincaid": {
+        "reading_ease": 30.5,
+        "grade_level": 14.9
+      },
+      "gunning_fog": 18.0,
       "sentiment": {}
     },
     {
       "slug": "would-you-buy-a-used-car-from-this-economist-is-inflation-real",
       "date": "2022-02-20",
-      "word_count": 2417,
-      "sentence_count": 120,
-      "avg_sentence_length": 20.6,
-      "sentence_length_std": 15.9,
-      "vocabulary_size": 903,
-      "type_token_ratio": 0.3736,
-      "hapax_ratio": 0.6788,
+      "word_count": 2358,
+      "sentence_count": 113,
+      "avg_sentence_length": 21.3,
+      "sentence_length_std": 16.2,
+      "vocabulary_size": 879,
+      "type_token_ratio": 0.3728,
+      "hapax_ratio": 0.6883,
       "flesch_kincaid": {
-        "reading_ease": 46.9,
-        "grade_level": 11.7
+        "reading_ease": 46.4,
+        "grade_level": 12.0
       },
-      "gunning_fog": 15.3,
+      "gunning_fog": 15.6,
       "sentiment": {}
     },
     {
       "slug": "the-31-flavors-of-inflation-do-we-really-understand-these-numbers",
       "date": "2022-02-23",
-      "word_count": 2025,
-      "sentence_count": 87,
-      "avg_sentence_length": 23.9,
-      "sentence_length_std": 17.5,
-      "vocabulary_size": 709,
-      "type_token_ratio": 0.3501,
-      "hapax_ratio": 0.6671,
+      "word_count": 1994,
+      "sentence_count": 85,
+      "avg_sentence_length": 24.1,
+      "sentence_length_std": 17.6,
+      "vocabulary_size": 691,
+      "type_token_ratio": 0.3465,
+      "hapax_ratio": 0.6614,
       "flesch_kincaid": {
-        "reading_ease": 41.6,
-        "grade_level": 13.2
+        "reading_ease": 41.3,
+        "grade_level": 13.3
       },
-      "gunning_fog": 17.3,
+      "gunning_fog": 17.4,
       "sentiment": {}
     },
     {
@@ -1765,66 +1765,66 @@
     {
       "slug": "germanys-pearl-harbor-moment-the-wars-weightiest-consequence",
       "date": "2022-02-27",
-      "word_count": 1169,
-      "sentence_count": 51,
-      "avg_sentence_length": 23.2,
-      "sentence_length_std": 25.8,
-      "vocabulary_size": 563,
-      "type_token_ratio": 0.4816,
-      "hapax_ratio": 0.7371,
+      "word_count": 1123,
+      "sentence_count": 52,
+      "avg_sentence_length": 21.8,
+      "sentence_length_std": 18.3,
+      "vocabulary_size": 536,
+      "type_token_ratio": 0.4773,
+      "hapax_ratio": 0.7369,
       "flesch_kincaid": {
-        "reading_ease": 39.1,
-        "grade_level": 13.5
+        "reading_ease": 41.0,
+        "grade_level": 12.9
       },
-      "gunning_fog": 17.8,
+      "gunning_fog": 17.2,
       "sentiment": {}
     },
     {
       "slug": "more-problems-with-inflation-coping-with-volatility",
       "date": "2022-02-28",
-      "word_count": 1343,
-      "sentence_count": 49,
-      "avg_sentence_length": 28.0,
+      "word_count": 1330,
+      "sentence_count": 50,
+      "avg_sentence_length": 27.2,
       "sentence_length_std": 21.2,
-      "vocabulary_size": 543,
-      "type_token_ratio": 0.4043,
-      "hapax_ratio": 0.6667,
+      "vocabulary_size": 536,
+      "type_token_ratio": 0.403,
+      "hapax_ratio": 0.6698,
       "flesch_kincaid": {
-        "reading_ease": 28.4,
-        "grade_level": 16.1
+        "reading_ease": 29.4,
+        "grade_level": 15.8
       },
-      "gunning_fog": 20.2,
+      "gunning_fog": 19.8,
       "sentiment": {}
     },
     {
       "slug": "alibaba-update-its-down-75-is-it-still-a-value-play",
       "date": "2022-06-01",
       "word_count": 1712,
-      "sentence_count": 85,
-      "avg_sentence_length": 20.7,
-      "sentence_length_std": 15.8,
+      "sentence_count": 84,
+      "avg_sentence_length": 20.9,
+      "sentence_length_std": 16.3,
       "vocabulary_size": 686,
       "type_token_ratio": 0.4007,
       "hapax_ratio": 0.6676,
       "flesch_kincaid": {
-        "reading_ease": 41.8,
-        "grade_level": 12.4
+        "reading_ease": 41.6,
+        "grade_level": 12.5
       },
-      "gunning_fog": 16.4,
+      "gunning_fog": 16.5,
       "sentiment": {}
     },
     {
       "slug": "media-laziness-in-evaluating-economic-data-inflation-gas-prices-china-russia",
       "date": "2022-09-06",
-      "word_count": 1978,
-      "sentence_count": 92,
-      "avg_sentence_length": 21.9,
-      "sentence_length_std": 16.1,
-      "vocabulary_size": 809,
-      "type_token_ratio": 0.409,
-      "hapax_ratio": 0.686,
+      "word_count": 1945,
+      "sentence_count": 91,
+      "avg_sentence_length": 21.7,
+      "sentence_length_std": 16.5,
+      "vocabulary_size": 797,
+      "type_token_ratio": 0.4098,
+      "hapax_ratio": 0.6876,
       "flesch_kincaid": {
-        "reading_ease": 39.0,
+        "reading_ease": 38.7,
         "grade_level": 13.2
       },
       "gunning_fog": 17.0,
@@ -1833,15 +1833,15 @@
     {
       "slug": "chinas-covid-catastrophe-contextual-evidence-part-1-demography-economics",
       "date": "2022-09-12",
-      "word_count": 1916,
-      "sentence_count": 94,
-      "avg_sentence_length": 20.8,
-      "sentence_length_std": 12.4,
-      "vocabulary_size": 743,
-      "type_token_ratio": 0.3878,
-      "hapax_ratio": 0.6891,
+      "word_count": 1872,
+      "sentence_count": 92,
+      "avg_sentence_length": 20.7,
+      "sentence_length_std": 11.5,
+      "vocabulary_size": 725,
+      "type_token_ratio": 0.3873,
+      "hapax_ratio": 0.6869,
       "flesch_kincaid": {
-        "reading_ease": 40.5,
+        "reading_ease": 40.3,
         "grade_level": 12.7
       },
       "gunning_fog": 15.2,
@@ -1850,151 +1850,151 @@
     {
       "slug": "the-biggest-crypto-fantasy-of-all",
       "date": "2022-09-18",
-      "word_count": 1460,
-      "sentence_count": 64,
-      "avg_sentence_length": 23.4,
-      "sentence_length_std": 17.5,
-      "vocabulary_size": 626,
-      "type_token_ratio": 0.4288,
-      "hapax_ratio": 0.7204,
+      "word_count": 1418,
+      "sentence_count": 63,
+      "avg_sentence_length": 23.0,
+      "sentence_length_std": 16.8,
+      "vocabulary_size": 611,
+      "type_token_ratio": 0.4309,
+      "hapax_ratio": 0.7234,
       "flesch_kincaid": {
-        "reading_ease": 46.9,
-        "grade_level": 12.4
-      },
-      "gunning_fog": 15.8,
-      "sentiment": {}
-    },
-    {
-      "slug": "the-putcall-ratio-says-get-in-the-market-now",
-      "date": "2022-09-27",
-      "word_count": 1434,
-      "sentence_count": 74,
-      "avg_sentence_length": 20.2,
-      "sentence_length_std": 12.8,
-      "vocabulary_size": 539,
-      "type_token_ratio": 0.3759,
-      "hapax_ratio": 0.6549,
-      "flesch_kincaid": {
-        "reading_ease": 53.5,
-        "grade_level": 10.6
-      },
-      "gunning_fog": 13.8,
-      "sentiment": {}
-    },
-    {
-      "slug": "what-is-really-driving-inflation-today",
-      "date": "2022-09-30",
-      "word_count": 1741,
-      "sentence_count": 69,
-      "avg_sentence_length": 25.6,
-      "sentence_length_std": 21.2,
-      "vocabulary_size": 783,
-      "type_token_ratio": 0.4497,
-      "hapax_ratio": 0.705,
-      "flesch_kincaid": {
-        "reading_ease": 35.4,
-        "grade_level": 14.6
-      },
-      "gunning_fog": 18.2,
-      "sentiment": {}
-    },
-    {
-      "slug": "shortages-gluts-deflation-the-bottlenecks-in-the-economy-are-breaking",
-      "date": "2022-10-03",
-      "word_count": 1827,
-      "sentence_count": 80,
-      "avg_sentence_length": 23.5,
-      "sentence_length_std": 18.2,
-      "vocabulary_size": 760,
-      "type_token_ratio": 0.416,
-      "hapax_ratio": 0.6921,
-      "flesch_kincaid": {
-        "reading_ease": 45.9,
-        "grade_level": 12.5
+        "reading_ease": 47.5,
+        "grade_level": 12.2
       },
       "gunning_fog": 15.5,
       "sentiment": {}
     },
     {
-      "slug": "the-ethics-of-crypto-sorting-out-good-intentions-and-bad-actors",
-      "date": "2022-10-11",
-      "word_count": 2046,
-      "sentence_count": 89,
-      "avg_sentence_length": 23.3,
-      "sentence_length_std": 20.9,
-      "vocabulary_size": 865,
-      "type_token_ratio": 0.4228,
+      "slug": "the-putcall-ratio-says-get-in-the-market-now",
+      "date": "2022-09-27",
+      "word_count": 1403,
+      "sentence_count": 74,
+      "avg_sentence_length": 19.8,
+      "sentence_length_std": 12.0,
+      "vocabulary_size": 523,
+      "type_token_ratio": 0.3728,
+      "hapax_ratio": 0.652,
+      "flesch_kincaid": {
+        "reading_ease": 54.3,
+        "grade_level": 10.4
+      },
+      "gunning_fog": 13.5,
+      "sentiment": {}
+    },
+    {
+      "slug": "what-is-really-driving-inflation-today",
+      "date": "2022-09-30",
+      "word_count": 1715,
+      "sentence_count": 70,
+      "avg_sentence_length": 24.8,
+      "sentence_length_std": 20.6,
+      "vocabulary_size": 770,
+      "type_token_ratio": 0.449,
       "hapax_ratio": 0.7052,
       "flesch_kincaid": {
-        "reading_ease": 34.1,
-        "grade_level": 14.2
+        "reading_ease": 35.9,
+        "grade_level": 14.3
       },
-      "gunning_fog": 17.5,
+      "gunning_fog": 17.9,
+      "sentiment": {}
+    },
+    {
+      "slug": "shortages-gluts-deflation-the-bottlenecks-in-the-economy-are-breaking",
+      "date": "2022-10-03",
+      "word_count": 1708,
+      "sentence_count": 84,
+      "avg_sentence_length": 20.9,
+      "sentence_length_std": 15.1,
+      "vocabulary_size": 717,
+      "type_token_ratio": 0.4198,
+      "hapax_ratio": 0.7001,
+      "flesch_kincaid": {
+        "reading_ease": 49.3,
+        "grade_level": 11.4
+      },
+      "gunning_fog": 14.4,
+      "sentiment": {}
+    },
+    {
+      "slug": "the-ethics-of-crypto-sorting-out-good-intentions-and-bad-actors",
+      "date": "2022-10-11",
+      "word_count": 1980,
+      "sentence_count": 90,
+      "avg_sentence_length": 22.3,
+      "sentence_length_std": 19.7,
+      "vocabulary_size": 845,
+      "type_token_ratio": 0.4268,
+      "hapax_ratio": 0.7172,
+      "flesch_kincaid": {
+        "reading_ease": 34.7,
+        "grade_level": 13.9
+      },
+      "gunning_fog": 17.2,
       "sentiment": {}
     },
     {
       "slug": "the-recession-meme-is-intense-but-can-the-market-see-around-the-corner",
       "date": "2022-10-19",
-      "word_count": 2036,
-      "sentence_count": 117,
-      "avg_sentence_length": 18.1,
-      "sentence_length_std": 11.7,
-      "vocabulary_size": 727,
-      "type_token_ratio": 0.3571,
-      "hapax_ratio": 0.6602,
+      "word_count": 2023,
+      "sentence_count": 120,
+      "avg_sentence_length": 17.5,
+      "sentence_length_std": 10.8,
+      "vocabulary_size": 720,
+      "type_token_ratio": 0.3559,
+      "hapax_ratio": 0.6625,
       "flesch_kincaid": {
-        "reading_ease": 48.1,
-        "grade_level": 10.9
+        "reading_ease": 48.8,
+        "grade_level": 10.6
       },
-      "gunning_fog": 14.3,
+      "gunning_fog": 14.1,
       "sentiment": {}
     },
     {
       "slug": "when-is-a-cycle-not-a-cycle-the-economist-magazine-flunks-semiconductors",
       "date": "2022-10-31",
-      "word_count": 1446,
-      "sentence_count": 65,
-      "avg_sentence_length": 22.6,
-      "sentence_length_std": 17.4,
-      "vocabulary_size": 645,
-      "type_token_ratio": 0.4461,
-      "hapax_ratio": 0.7519,
+      "word_count": 1437,
+      "sentence_count": 66,
+      "avg_sentence_length": 22.1,
+      "sentence_length_std": 19.3,
+      "vocabulary_size": 637,
+      "type_token_ratio": 0.4433,
+      "hapax_ratio": 0.7488,
       "flesch_kincaid": {
-        "reading_ease": 40.6,
-        "grade_level": 13.1
+        "reading_ease": 41.1,
+        "grade_level": 12.9
       },
-      "gunning_fog": 16.6,
+      "gunning_fog": 16.4,
       "sentiment": {}
     },
     {
       "slug": "the-inflation-narrative-falters-instead-we-have-gluts-now-and-soon-deflation",
       "date": "2022-10-31",
-      "word_count": 1220,
-      "sentence_count": 70,
-      "avg_sentence_length": 17.9,
-      "sentence_length_std": 13.5,
-      "vocabulary_size": 567,
-      "type_token_ratio": 0.4648,
-      "hapax_ratio": 0.6949,
+      "word_count": 1175,
+      "sentence_count": 69,
+      "avg_sentence_length": 17.5,
+      "sentence_length_std": 13.2,
+      "vocabulary_size": 550,
+      "type_token_ratio": 0.4681,
+      "hapax_ratio": 0.7055,
       "flesch_kincaid": {
-        "reading_ease": 45.2,
-        "grade_level": 11.3
+        "reading_ease": 45.8,
+        "grade_level": 11.1
       },
-      "gunning_fog": 14.7,
+      "gunning_fog": 14.6,
       "sentiment": {}
     },
     {
       "slug": "the-un-wisdom-of-crowds-prediction-markets-failed-their-midterm-exams",
       "date": "2022-11-14",
-      "word_count": 2418,
-      "sentence_count": 103,
-      "avg_sentence_length": 23.9,
-      "sentence_length_std": 17.1,
-      "vocabulary_size": 943,
-      "type_token_ratio": 0.39,
-      "hapax_ratio": 0.6744,
+      "word_count": 2379,
+      "sentence_count": 102,
+      "avg_sentence_length": 23.7,
+      "sentence_length_std": 16.8,
+      "vocabulary_size": 929,
+      "type_token_ratio": 0.3905,
+      "hapax_ratio": 0.6749,
       "flesch_kincaid": {
-        "reading_ease": 35.8,
+        "reading_ease": 35.9,
         "grade_level": 14.1
       },
       "gunning_fog": 17.6,
@@ -2003,50 +2003,50 @@
     {
       "slug": "ftx-and-esg-a-panorama-of-failed-governance-pt-1-the-internal-failures",
       "date": "2022-11-21",
-      "word_count": 1585,
-      "sentence_count": 74,
-      "avg_sentence_length": 21.6,
-      "sentence_length_std": 15.7,
-      "vocabulary_size": 737,
-      "type_token_ratio": 0.465,
-      "hapax_ratio": 0.7408,
+      "word_count": 1566,
+      "sentence_count": 67,
+      "avg_sentence_length": 23.6,
+      "sentence_length_std": 15.2,
+      "vocabulary_size": 726,
+      "type_token_ratio": 0.4636,
+      "hapax_ratio": 0.7397,
       "flesch_kincaid": {
-        "reading_ease": 38.4,
-        "grade_level": 13.2
+        "reading_ease": 36.4,
+        "grade_level": 14.0
       },
-      "gunning_fog": 17.3,
+      "gunning_fog": 18.1,
       "sentiment": {}
     },
     {
       "slug": "the-putcall-ratio-of-market-sentiment-went-crazy-in-november-what-can-it-mean",
       "date": "2022-12-05",
-      "word_count": 1167,
+      "word_count": 1120,
       "sentence_count": 77,
-      "avg_sentence_length": 15.8,
-      "sentence_length_std": 12.2,
-      "vocabulary_size": 499,
-      "type_token_ratio": 0.4276,
-      "hapax_ratio": 0.6473,
+      "avg_sentence_length": 15.2,
+      "sentence_length_std": 10.4,
+      "vocabulary_size": 482,
+      "type_token_ratio": 0.4304,
+      "hapax_ratio": 0.6577,
       "flesch_kincaid": {
-        "reading_ease": 51.0,
-        "grade_level": 9.9
+        "reading_ease": 51.4,
+        "grade_level": 9.7
       },
-      "gunning_fog": 13.4,
+      "gunning_fog": 13.2,
       "sentiment": {}
     },
     {
       "slug": "yes-todays-inflation-is-transitory-the-pundits-have-it-wrong",
       "date": "2022-12-11",
-      "word_count": 782,
-      "sentence_count": 38,
-      "avg_sentence_length": 20.9,
-      "sentence_length_std": 13.4,
-      "vocabulary_size": 400,
-      "type_token_ratio": 0.5115,
-      "hapax_ratio": 0.7225,
+      "word_count": 749,
+      "sentence_count": 37,
+      "avg_sentence_length": 20.6,
+      "sentence_length_std": 12.1,
+      "vocabulary_size": 376,
+      "type_token_ratio": 0.502,
+      "hapax_ratio": 0.7074,
       "flesch_kincaid": {
-        "reading_ease": 41.3,
-        "grade_level": 12.6
+        "reading_ease": 41.7,
+        "grade_level": 12.5
       },
       "gunning_fog": 16.2,
       "sentiment": {}
@@ -2055,219 +2055,219 @@
       "slug": "dissecting-the-consumer-price-index-pt-1-inflation-is-over",
       "date": "2022-12-14",
       "word_count": 1217,
-      "sentence_count": 67,
-      "avg_sentence_length": 18.7,
-      "sentence_length_std": 13.0,
+      "sentence_count": 69,
+      "avg_sentence_length": 18.2,
+      "sentence_length_std": 13.2,
       "vocabulary_size": 517,
       "type_token_ratio": 0.4248,
       "hapax_ratio": 0.6634,
       "flesch_kincaid": {
-        "reading_ease": 46.7,
-        "grade_level": 11.3
+        "reading_ease": 47.3,
+        "grade_level": 11.0
       },
-      "gunning_fog": 14.9,
+      "gunning_fog": 14.6,
       "sentiment": {}
     },
     {
       "slug": "why-the-federal-reserve-gets-inflation-wrong-and-why-monetary-policy-is-always-l",
       "date": "2022-12-29",
-      "word_count": 1520,
+      "word_count": 1488,
       "sentence_count": 74,
-      "avg_sentence_length": 21.2,
-      "sentence_length_std": 12.3,
-      "vocabulary_size": 535,
-      "type_token_ratio": 0.352,
-      "hapax_ratio": 0.6374,
+      "avg_sentence_length": 20.7,
+      "sentence_length_std": 12.1,
+      "vocabulary_size": 518,
+      "type_token_ratio": 0.3481,
+      "hapax_ratio": 0.6332,
       "flesch_kincaid": {
-        "reading_ease": 45.3,
-        "grade_level": 12.0
-      },
-      "gunning_fog": 16.0,
-      "sentiment": {}
-    },
-    {
-      "slug": "the-impact-of-chinas-zero-covid-exit-is-china-really-vaccinated",
-      "date": "2022-12-31",
-      "word_count": 1226,
-      "sentence_count": 56,
-      "avg_sentence_length": 22.2,
-      "sentence_length_std": 19.9,
-      "vocabulary_size": 544,
-      "type_token_ratio": 0.4437,
-      "hapax_ratio": 0.7188,
-      "flesch_kincaid": {
-        "reading_ease": 31.5,
-        "grade_level": 14.3
-      },
-      "gunning_fog": 17.2,
-      "sentiment": {}
-    },
-    {
-      "slug": "the-federal-reserve-has-an-egg-problem-and-a-chicken-and-egg-problem",
-      "date": "2023-01-17",
-      "word_count": 1546,
-      "sentence_count": 69,
-      "avg_sentence_length": 22.9,
-      "sentence_length_std": 14.7,
-      "vocabulary_size": 642,
-      "type_token_ratio": 0.4153,
-      "hapax_ratio": 0.6791,
-      "flesch_kincaid": {
-        "reading_ease": 42.9,
-        "grade_level": 12.8
-      },
-      "gunning_fog": 16.3,
-      "sentiment": {}
-    },
-    {
-      "slug": "is-inflation-created-by-corporate-greed-evidence-from-the-current-egg-flation-ep",
-      "date": "2023-01-21",
-      "word_count": 2058,
-      "sentence_count": 99,
-      "avg_sentence_length": 21.3,
-      "sentence_length_std": 15.9,
-      "vocabulary_size": 801,
-      "type_token_ratio": 0.3892,
-      "hapax_ratio": 0.6779,
-      "flesch_kincaid": {
-        "reading_ease": 44.5,
-        "grade_level": 12.2
+        "reading_ease": 46.2,
+        "grade_level": 11.8
       },
       "gunning_fog": 15.7,
       "sentiment": {}
     },
     {
-      "slug": "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
-      "date": "2023-01-28",
-      "word_count": 1564,
-      "sentence_count": 74,
-      "avg_sentence_length": 21.7,
-      "sentence_length_std": 17.2,
-      "vocabulary_size": 675,
-      "type_token_ratio": 0.4316,
-      "hapax_ratio": 0.7244,
-      "flesch_kincaid": {
-        "reading_ease": 46.0,
-        "grade_level": 12.1
-      },
-      "gunning_fog": 15.9,
-      "sentiment": {}
-    },
-    {
-      "slug": "the-egg-crisis-another-pseudo-inflation-phenomenon",
-      "date": "2023-02-05",
-      "word_count": 2631,
-      "sentence_count": 129,
-      "avg_sentence_length": 20.7,
-      "sentence_length_std": 17.3,
-      "vocabulary_size": 986,
-      "type_token_ratio": 0.3748,
-      "hapax_ratio": 0.6805,
-      "flesch_kincaid": {
-        "reading_ease": 46.8,
-        "grade_level": 11.8
-      },
-      "gunning_fog": 15.3,
-      "sentiment": {}
-    },
-    {
-      "slug": "what-is-transitory-inflation-1-the-facts",
-      "date": "2023-03-06",
-      "word_count": 2355,
-      "sentence_count": 118,
-      "avg_sentence_length": 20.2,
-      "sentence_length_std": 15.0,
-      "vocabulary_size": 823,
-      "type_token_ratio": 0.3495,
-      "hapax_ratio": 0.633,
-      "flesch_kincaid": {
-        "reading_ease": 42.6,
-        "grade_level": 12.3
-      },
-      "gunning_fog": 15.8,
-      "sentiment": {}
-    },
-    {
-      "slug": "what-is-transitory-inflation-2-the-politics",
-      "date": "2023-03-16",
-      "word_count": 1530,
+      "slug": "the-impact-of-chinas-zero-covid-exit-is-china-really-vaccinated",
+      "date": "2022-12-31",
+      "word_count": 1185,
       "sentence_count": 57,
-      "avg_sentence_length": 27.5,
-      "sentence_length_std": 16.8,
-      "vocabulary_size": 683,
-      "type_token_ratio": 0.4464,
-      "hapax_ratio": 0.7277,
+      "avg_sentence_length": 21.0,
+      "sentence_length_std": 15.9,
+      "vocabulary_size": 528,
+      "type_token_ratio": 0.4456,
+      "hapax_ratio": 0.7235,
       "flesch_kincaid": {
-        "reading_ease": 31.3,
-        "grade_level": 15.6
-      },
-      "gunning_fog": 19.4,
-      "sentiment": {}
-    },
-    {
-      "slug": "chinas-covid-exit-wave-2-is-it-over",
-      "date": "2023-03-19",
-      "word_count": 1359,
-      "sentence_count": 53,
-      "avg_sentence_length": 26.4,
-      "sentence_length_std": 18.4,
-      "vocabulary_size": 586,
-      "type_token_ratio": 0.4312,
-      "hapax_ratio": 0.6706,
-      "flesch_kincaid": {
-        "reading_ease": 30.2,
-        "grade_level": 15.4
-      },
-      "gunning_fog": 18.4,
-      "sentiment": {}
-    },
-    {
-      "slug": "chinas-covid-exit-wave-3-what-other-countries-zero-covid-exits-show",
-      "date": "2023-03-27",
-      "word_count": 2213,
-      "sentence_count": 103,
-      "avg_sentence_length": 22.1,
-      "sentence_length_std": 18.0,
-      "vocabulary_size": 807,
-      "type_token_ratio": 0.3647,
-      "hapax_ratio": 0.6667,
-      "flesch_kincaid": {
-        "reading_ease": 34.0,
+        "reading_ease": 32.1,
         "grade_level": 13.9
       },
       "gunning_fog": 16.9,
       "sentiment": {}
     },
     {
-      "slug": "chinas-covid-exit-wave-4-flattening-the-curve",
-      "date": "2023-03-31",
-      "word_count": 1553,
-      "sentence_count": 81,
-      "avg_sentence_length": 19.5,
-      "sentence_length_std": 10.9,
-      "vocabulary_size": 642,
-      "type_token_ratio": 0.4134,
-      "hapax_ratio": 0.6822,
+      "slug": "the-federal-reserve-has-an-egg-problem-and-a-chicken-and-egg-problem",
+      "date": "2023-01-17",
+      "word_count": 1524,
+      "sentence_count": 69,
+      "avg_sentence_length": 22.6,
+      "sentence_length_std": 15.0,
+      "vocabulary_size": 634,
+      "type_token_ratio": 0.416,
+      "hapax_ratio": 0.6814,
       "flesch_kincaid": {
-        "reading_ease": 41.2,
-        "grade_level": 12.3
+        "reading_ease": 43.5,
+        "grade_level": 12.7
+      },
+      "gunning_fog": 16.1,
+      "sentiment": {}
+    },
+    {
+      "slug": "is-inflation-created-by-corporate-greed-evidence-from-the-current-egg-flation-ep",
+      "date": "2023-01-21",
+      "word_count": 2002,
+      "sentence_count": 99,
+      "avg_sentence_length": 20.7,
+      "sentence_length_std": 15.6,
+      "vocabulary_size": 776,
+      "type_token_ratio": 0.3876,
+      "hapax_ratio": 0.6817,
+      "flesch_kincaid": {
+        "reading_ease": 45.4,
+        "grade_level": 11.9
+      },
+      "gunning_fog": 15.5,
+      "sentiment": {}
+    },
+    {
+      "slug": "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
+      "date": "2023-01-28",
+      "word_count": 1523,
+      "sentence_count": 73,
+      "avg_sentence_length": 21.4,
+      "sentence_length_std": 17.2,
+      "vocabulary_size": 654,
+      "type_token_ratio": 0.4294,
+      "hapax_ratio": 0.7232,
+      "flesch_kincaid": {
+        "reading_ease": 46.1,
+        "grade_level": 12.0
+      },
+      "gunning_fog": 15.8,
+      "sentiment": {}
+    },
+    {
+      "slug": "the-egg-crisis-another-pseudo-inflation-phenomenon",
+      "date": "2023-02-05",
+      "word_count": 2602,
+      "sentence_count": 130,
+      "avg_sentence_length": 20.3,
+      "sentence_length_std": 18.3,
+      "vocabulary_size": 969,
+      "type_token_ratio": 0.3724,
+      "hapax_ratio": 0.6801,
+      "flesch_kincaid": {
+        "reading_ease": 47.0,
+        "grade_level": 11.7
       },
       "gunning_fog": 15.2,
       "sentiment": {}
     },
     {
+      "slug": "what-is-transitory-inflation-1-the-facts",
+      "date": "2023-03-06",
+      "word_count": 2318,
+      "sentence_count": 118,
+      "avg_sentence_length": 19.9,
+      "sentence_length_std": 15.2,
+      "vocabulary_size": 805,
+      "type_token_ratio": 0.3473,
+      "hapax_ratio": 0.6335,
+      "flesch_kincaid": {
+        "reading_ease": 43.2,
+        "grade_level": 12.1
+      },
+      "gunning_fog": 15.7,
+      "sentiment": {}
+    },
+    {
+      "slug": "what-is-transitory-inflation-2-the-politics",
+      "date": "2023-03-16",
+      "word_count": 1452,
+      "sentence_count": 56,
+      "avg_sentence_length": 26.5,
+      "sentence_length_std": 16.5,
+      "vocabulary_size": 654,
+      "type_token_ratio": 0.4504,
+      "hapax_ratio": 0.737,
+      "flesch_kincaid": {
+        "reading_ease": 33.1,
+        "grade_level": 15.1
+      },
+      "gunning_fog": 19.0,
+      "sentiment": {}
+    },
+    {
+      "slug": "chinas-covid-exit-wave-2-is-it-over",
+      "date": "2023-03-19",
+      "word_count": 1338,
+      "sentence_count": 55,
+      "avg_sentence_length": 25.1,
+      "sentence_length_std": 15.1,
+      "vocabulary_size": 581,
+      "type_token_ratio": 0.4342,
+      "hapax_ratio": 0.6833,
+      "flesch_kincaid": {
+        "reading_ease": 31.4,
+        "grade_level": 14.9
+      },
+      "gunning_fog": 18.0,
+      "sentiment": {}
+    },
+    {
+      "slug": "chinas-covid-exit-wave-3-what-other-countries-zero-covid-exits-show",
+      "date": "2023-03-27",
+      "word_count": 2165,
+      "sentence_count": 104,
+      "avg_sentence_length": 21.4,
+      "sentence_length_std": 14.8,
+      "vocabulary_size": 785,
+      "type_token_ratio": 0.3626,
+      "hapax_ratio": 0.6675,
+      "flesch_kincaid": {
+        "reading_ease": 34.8,
+        "grade_level": 13.6
+      },
+      "gunning_fog": 16.7,
+      "sentiment": {}
+    },
+    {
+      "slug": "chinas-covid-exit-wave-4-flattening-the-curve",
+      "date": "2023-03-31",
+      "word_count": 1488,
+      "sentence_count": 80,
+      "avg_sentence_length": 18.9,
+      "sentence_length_std": 10.8,
+      "vocabulary_size": 607,
+      "type_token_ratio": 0.4079,
+      "hapax_ratio": 0.6755,
+      "flesch_kincaid": {
+        "reading_ease": 42.0,
+        "grade_level": 12.0
+      },
+      "gunning_fog": 15.0,
+      "sentiment": {}
+    },
+    {
       "slug": "the-bias-that-has-compromised-elite-science-reporting-on-the-covid-origins-story",
       "date": "2023-04-18",
-      "word_count": 2102,
+      "word_count": 2093,
       "sentence_count": 97,
-      "avg_sentence_length": 21.8,
-      "sentence_length_std": 16.7,
-      "vocabulary_size": 809,
-      "type_token_ratio": 0.3849,
-      "hapax_ratio": 0.6848,
+      "avg_sentence_length": 21.7,
+      "sentence_length_std": 18.3,
+      "vocabulary_size": 802,
+      "type_token_ratio": 0.3832,
+      "hapax_ratio": 0.682,
       "flesch_kincaid": {
-        "reading_ease": 39.9,
-        "grade_level": 13.1
+        "reading_ease": 40.0,
+        "grade_level": 13.0
       },
       "gunning_fog": 16.6,
       "sentiment": {}
@@ -2275,67 +2275,67 @@
     {
       "slug": "the-long-and-variable-lag-a-dangerous-monetary-policy-myth",
       "date": "2023-07-08",
-      "word_count": 1353,
-      "sentence_count": 61,
-      "avg_sentence_length": 23.0,
-      "sentence_length_std": 16.6,
-      "vocabulary_size": 543,
-      "type_token_ratio": 0.4013,
-      "hapax_ratio": 0.7311,
+      "word_count": 1324,
+      "sentence_count": 62,
+      "avg_sentence_length": 22.1,
+      "sentence_length_std": 16.5,
+      "vocabulary_size": 525,
+      "type_token_ratio": 0.3965,
+      "hapax_ratio": 0.7295,
       "flesch_kincaid": {
-        "reading_ease": 43.8,
-        "grade_level": 12.7
+        "reading_ease": 45.0,
+        "grade_level": 12.3
       },
-      "gunning_fog": 16.5,
+      "gunning_fog": 16.2,
       "sentiment": {}
     },
     {
       "slug": "does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage",
       "date": "2023-07-17",
-      "word_count": 1775,
+      "word_count": 1745,
       "sentence_count": 81,
-      "avg_sentence_length": 22.9,
-      "sentence_length_std": 12.6,
-      "vocabulary_size": 642,
-      "type_token_ratio": 0.3617,
-      "hapax_ratio": 0.6324,
+      "avg_sentence_length": 22.5,
+      "sentence_length_std": 12.4,
+      "vocabulary_size": 625,
+      "type_token_ratio": 0.3582,
+      "hapax_ratio": 0.6352,
       "flesch_kincaid": {
-        "reading_ease": 44.2,
-        "grade_level": 12.5
+        "reading_ease": 45.0,
+        "grade_level": 12.3
       },
-      "gunning_fog": 16.0,
+      "gunning_fog": 15.8,
       "sentiment": {}
     },
     {
       "slug": "chinas-covid-catastrophe-5-the-unvaxxed-elderly-are-a-deadly-accelerant",
       "date": "2023-08-01",
-      "word_count": 1622,
-      "sentence_count": 84,
-      "avg_sentence_length": 19.9,
-      "sentence_length_std": 13.3,
-      "vocabulary_size": 628,
-      "type_token_ratio": 0.3872,
-      "hapax_ratio": 0.6768,
+      "word_count": 1612,
+      "sentence_count": 83,
+      "avg_sentence_length": 20.0,
+      "sentence_length_std": 13.5,
+      "vocabulary_size": 619,
+      "type_token_ratio": 0.384,
+      "hapax_ratio": 0.6721,
       "flesch_kincaid": {
-        "reading_ease": 38.6,
+        "reading_ease": 38.5,
         "grade_level": 12.7
       },
-      "gunning_fog": 15.4,
+      "gunning_fog": 15.5,
       "sentiment": {}
     },
     {
       "slug": "the-case-for-intel-an-illustration-of-the-value-investing-mindset",
       "date": "2023-08-09",
-      "word_count": 3296,
-      "sentence_count": 154,
+      "word_count": 3231,
+      "sentence_count": 151,
       "avg_sentence_length": 21.9,
-      "sentence_length_std": 14.7,
-      "vocabulary_size": 1124,
-      "type_token_ratio": 0.341,
-      "hapax_ratio": 0.6254,
+      "sentence_length_std": 15.2,
+      "vocabulary_size": 1098,
+      "type_token_ratio": 0.3398,
+      "hapax_ratio": 0.6266,
       "flesch_kincaid": {
-        "reading_ease": 40.9,
-        "grade_level": 12.9
+        "reading_ease": 41.1,
+        "grade_level": 12.8
       },
       "gunning_fog": 16.5,
       "sentiment": {}
@@ -2343,13 +2343,13 @@
     {
       "slug": "the-flawed-cpi-the-fallacy-of-year-over-year-inflation-reporting",
       "date": "2023-09-18",
-      "word_count": 2242,
+      "word_count": 2236,
       "sentence_count": 112,
-      "avg_sentence_length": 20.8,
+      "avg_sentence_length": 20.7,
       "sentence_length_std": 12.6,
-      "vocabulary_size": 767,
-      "type_token_ratio": 0.3421,
-      "hapax_ratio": 0.661,
+      "vocabulary_size": 762,
+      "type_token_ratio": 0.3408,
+      "hapax_ratio": 0.6588,
       "flesch_kincaid": {
         "reading_ease": 47.7,
         "grade_level": 11.6
@@ -2360,49 +2360,49 @@
     {
       "slug": "what-is-structural-inflation-pt-1-a-compelling-case-study",
       "date": "2023-09-24",
-      "word_count": 2234,
-      "sentence_count": 101,
-      "avg_sentence_length": 22.7,
-      "sentence_length_std": 15.0,
-      "vocabulary_size": 780,
-      "type_token_ratio": 0.3491,
-      "hapax_ratio": 0.6269,
+      "word_count": 2151,
+      "sentence_count": 99,
+      "avg_sentence_length": 22.3,
+      "sentence_length_std": 14.2,
+      "vocabulary_size": 749,
+      "type_token_ratio": 0.3482,
+      "hapax_ratio": 0.6328,
       "flesch_kincaid": {
-        "reading_ease": 39.8,
-        "grade_level": 13.2
+        "reading_ease": 40.4,
+        "grade_level": 13.0
       },
-      "gunning_fog": 16.5,
+      "gunning_fog": 16.4,
       "sentiment": {}
     },
     {
       "slug": "inflation-is-over-what-comes-next",
       "date": "2023-10-07",
-      "word_count": 1874,
-      "sentence_count": 83,
-      "avg_sentence_length": 23.2,
-      "sentence_length_std": 16.1,
-      "vocabulary_size": 711,
-      "type_token_ratio": 0.3794,
-      "hapax_ratio": 0.6653,
+      "word_count": 1861,
+      "sentence_count": 86,
+      "avg_sentence_length": 22.2,
+      "sentence_length_std": 15.4,
+      "vocabulary_size": 704,
+      "type_token_ratio": 0.3783,
+      "hapax_ratio": 0.6676,
       "flesch_kincaid": {
-        "reading_ease": 41.8,
-        "grade_level": 13.0
+        "reading_ease": 42.9,
+        "grade_level": 12.7
       },
-      "gunning_fog": 16.3,
+      "gunning_fog": 15.9,
       "sentiment": {}
     },
     {
       "slug": "decoding-the-inflation-signals-how-to-read-and-correct-the-latest-cpi-figure",
       "date": "2023-10-13",
-      "word_count": 991,
+      "word_count": 985,
       "sentence_count": 39,
-      "avg_sentence_length": 26.4,
+      "avg_sentence_length": 26.3,
       "sentence_length_std": 14.8,
-      "vocabulary_size": 412,
-      "type_token_ratio": 0.4157,
-      "hapax_ratio": 0.6748,
+      "vocabulary_size": 407,
+      "type_token_ratio": 0.4132,
+      "hapax_ratio": 0.6708,
       "flesch_kincaid": {
-        "reading_ease": 46.8,
+        "reading_ease": 47.1,
         "grade_level": 13.0
       },
       "gunning_fog": 17.0,
@@ -2411,35 +2411,35 @@
     {
       "slug": "the-market-fears-the-fed-more-than-hamas",
       "date": "2023-11-08",
-      "word_count": 1762,
+      "word_count": 1742,
       "sentence_count": 93,
-      "avg_sentence_length": 19.5,
-      "sentence_length_std": 13.4,
-      "vocabulary_size": 699,
-      "type_token_ratio": 0.3967,
-      "hapax_ratio": 0.691,
+      "avg_sentence_length": 19.3,
+      "sentence_length_std": 13.3,
+      "vocabulary_size": 689,
+      "type_token_ratio": 0.3955,
+      "hapax_ratio": 0.6981,
       "flesch_kincaid": {
-        "reading_ease": 54.3,
-        "grade_level": 10.4
+        "reading_ease": 54.6,
+        "grade_level": 10.3
       },
-      "gunning_fog": 13.4,
+      "gunning_fog": 13.3,
       "sentiment": {}
     },
     {
       "slug": "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve",
       "date": "2023-11-08",
-      "word_count": 2619,
-      "sentence_count": 126,
-      "avg_sentence_length": 21.4,
-      "sentence_length_std": 13.9,
-      "vocabulary_size": 929,
-      "type_token_ratio": 0.3547,
-      "hapax_ratio": 0.6566,
+      "word_count": 2526,
+      "sentence_count": 124,
+      "avg_sentence_length": 21.0,
+      "sentence_length_std": 13.0,
+      "vocabulary_size": 905,
+      "type_token_ratio": 0.3583,
+      "hapax_ratio": 0.6674,
       "flesch_kincaid": {
-        "reading_ease": 52.1,
-        "grade_level": 11.2
+        "reading_ease": 52.4,
+        "grade_level": 11.0
       },
-      "gunning_fog": 14.1,
+      "gunning_fog": 14.0,
       "sentiment": {}
     },
     {
@@ -2463,65 +2463,65 @@
       "slug": "inflation-is-a-fever-is-it-a-common-cold-or-economic-leukemia",
       "date": "2024-02-13",
       "word_count": 2167,
-      "sentence_count": 122,
-      "avg_sentence_length": 18.1,
-      "sentence_length_std": 9.9,
+      "sentence_count": 120,
+      "avg_sentence_length": 18.4,
+      "sentence_length_std": 10.5,
       "vocabulary_size": 823,
       "type_token_ratio": 0.3798,
       "hapax_ratio": 0.6719,
       "flesch_kincaid": {
-        "reading_ease": 38.3,
-        "grade_level": 12.3
+        "reading_ease": 38.0,
+        "grade_level": 12.4
       },
-      "gunning_fog": 16.4,
+      "gunning_fog": 16.5,
       "sentiment": {}
     },
     {
       "slug": "inflation-is-a-fever-is-it-as-mild-as-a-common-cold-or-something-more-serious",
       "date": "2024-02-13",
       "word_count": 2226,
-      "sentence_count": 121,
-      "avg_sentence_length": 18.8,
-      "sentence_length_std": 10.7,
+      "sentence_count": 119,
+      "avg_sentence_length": 19.1,
+      "sentence_length_std": 11.2,
       "vocabulary_size": 837,
       "type_token_ratio": 0.376,
       "hapax_ratio": 0.6691,
       "flesch_kincaid": {
-        "reading_ease": 36.4,
-        "grade_level": 12.7
+        "reading_ease": 36.1,
+        "grade_level": 12.9
       },
-      "gunning_fog": 16.8,
+      "gunning_fog": 16.9,
       "sentiment": {}
     },
     {
       "slug": "the-feds-two-pronged-monetary-blitzkrieg-pt-1-surveying-the-damage",
       "date": "2024-03-07",
       "word_count": 1338,
-      "sentence_count": 53,
-      "avg_sentence_length": 26.1,
-      "sentence_length_std": 19.2,
+      "sentence_count": 52,
+      "avg_sentence_length": 26.6,
+      "sentence_length_std": 19.6,
       "vocabulary_size": 569,
       "type_token_ratio": 0.4253,
       "hapax_ratio": 0.6889,
       "flesch_kincaid": {
-        "reading_ease": 39.3,
-        "grade_level": 14.0
+        "reading_ease": 38.8,
+        "grade_level": 14.2
       },
-      "gunning_fog": 18.1,
+      "gunning_fog": 18.3,
       "sentiment": {}
     },
     {
       "slug": "collateral-damage-from-fed-policy-part-2-a-broken-housing-market",
       "date": "2024-03-13",
-      "word_count": 2430,
+      "word_count": 2424,
       "sentence_count": 91,
       "avg_sentence_length": 27.6,
       "sentence_length_std": 18.1,
-      "vocabulary_size": 808,
-      "type_token_ratio": 0.3325,
-      "hapax_ratio": 0.6275,
+      "vocabulary_size": 804,
+      "type_token_ratio": 0.3317,
+      "hapax_ratio": 0.6269,
       "flesch_kincaid": {
-        "reading_ease": 38.4,
+        "reading_ease": 38.5,
         "grade_level": 14.5
       },
       "gunning_fog": 17.7,
@@ -2530,32 +2530,32 @@
     {
       "slug": "collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg",
       "date": "2024-03-26",
-      "word_count": 2381,
-      "sentence_count": 122,
-      "avg_sentence_length": 20.0,
-      "sentence_length_std": 10.2,
-      "vocabulary_size": 761,
-      "type_token_ratio": 0.3196,
-      "hapax_ratio": 0.6045,
+      "word_count": 2375,
+      "sentence_count": 120,
+      "avg_sentence_length": 20.3,
+      "sentence_length_std": 10.5,
+      "vocabulary_size": 756,
+      "type_token_ratio": 0.3183,
+      "hapax_ratio": 0.6019,
       "flesch_kincaid": {
-        "reading_ease": 46.7,
-        "grade_level": 11.6
+        "reading_ease": 46.4,
+        "grade_level": 11.7
       },
-      "gunning_fog": 14.3,
+      "gunning_fog": 14.4,
       "sentiment": {}
     },
     {
       "slug": "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-1-the-",
       "date": "2024-05-04",
-      "word_count": 2558,
-      "sentence_count": 116,
+      "word_count": 2538,
+      "sentence_count": 115,
       "avg_sentence_length": 22.9,
-      "sentence_length_std": 16.8,
-      "vocabulary_size": 925,
-      "type_token_ratio": 0.3616,
-      "hapax_ratio": 0.6865,
+      "sentence_length_std": 16.4,
+      "vocabulary_size": 917,
+      "type_token_ratio": 0.3613,
+      "hapax_ratio": 0.6903,
       "flesch_kincaid": {
-        "reading_ease": 29.2,
+        "reading_ease": 29.3,
         "grade_level": 14.7
       },
       "gunning_fog": 17.7,
@@ -2564,84 +2564,84 @@
     {
       "slug": "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-2-esti",
       "date": "2024-05-12",
-      "word_count": 1892,
-      "sentence_count": 75,
-      "avg_sentence_length": 26.6,
-      "sentence_length_std": 25.2,
-      "vocabulary_size": 738,
-      "type_token_ratio": 0.3901,
-      "hapax_ratio": 0.6816,
+      "word_count": 1830,
+      "sentence_count": 77,
+      "avg_sentence_length": 25.0,
+      "sentence_length_std": 22.7,
+      "vocabulary_size": 716,
+      "type_token_ratio": 0.3913,
+      "hapax_ratio": 0.6872,
       "flesch_kincaid": {
-        "reading_ease": 32.1,
-        "grade_level": 15.0
+        "reading_ease": 33.4,
+        "grade_level": 14.5
       },
-      "gunning_fog": 17.6,
+      "gunning_fog": 17.0,
       "sentiment": {}
     },
     {
       "slug": "the-feds-rate-cut-a-soft-landing-or-fake-news",
       "date": "2024-09-26",
-      "word_count": 2201,
+      "word_count": 2166,
       "sentence_count": 116,
-      "avg_sentence_length": 19.5,
-      "sentence_length_std": 13.3,
-      "vocabulary_size": 794,
-      "type_token_ratio": 0.3607,
-      "hapax_ratio": 0.6436,
+      "avg_sentence_length": 19.2,
+      "sentence_length_std": 13.0,
+      "vocabulary_size": 782,
+      "type_token_ratio": 0.361,
+      "hapax_ratio": 0.6419,
       "flesch_kincaid": {
-        "reading_ease": 53.5,
-        "grade_level": 10.5
+        "reading_ease": 54.4,
+        "grade_level": 10.3
       },
-      "gunning_fog": 13.6,
+      "gunning_fog": 13.5,
       "sentiment": {}
     },
     {
       "slug": "update-on-interest-rates-is-the-federal-reserve-shooting-blanks",
       "date": "2024-10-07",
-      "word_count": 1215,
+      "word_count": 1204,
       "sentence_count": 63,
-      "avg_sentence_length": 19.8,
-      "sentence_length_std": 12.2,
-      "vocabulary_size": 499,
-      "type_token_ratio": 0.4107,
-      "hapax_ratio": 0.6573,
+      "avg_sentence_length": 19.6,
+      "sentence_length_std": 12.1,
+      "vocabulary_size": 491,
+      "type_token_ratio": 0.4078,
+      "hapax_ratio": 0.6558,
       "flesch_kincaid": {
-        "reading_ease": 52.5,
+        "reading_ease": 52.6,
         "grade_level": 10.7
       },
-      "gunning_fog": 13.8,
+      "gunning_fog": 13.7,
       "sentiment": {}
     },
     {
       "slug": "prediction-markets-how-reliable-are-they-really-part-1",
       "date": "2024-10-23",
       "word_count": 2151,
-      "sentence_count": 106,
-      "avg_sentence_length": 20.5,
-      "sentence_length_std": 15.6,
+      "sentence_count": 105,
+      "avg_sentence_length": 20.7,
+      "sentence_length_std": 15.7,
       "vocabulary_size": 884,
       "type_token_ratio": 0.411,
       "hapax_ratio": 0.6821,
       "flesch_kincaid": {
-        "reading_ease": 40.0,
-        "grade_level": 12.7
+        "reading_ease": 39.8,
+        "grade_level": 12.8
       },
-      "gunning_fog": 16.1,
+      "gunning_fog": 16.2,
       "sentiment": {}
     },
     {
       "slug": "is-price-gouging-real-whos-doing-it-is-it-driving-inflation",
       "date": "2024-11-14",
-      "word_count": 2805,
+      "word_count": 2798,
       "sentence_count": 129,
       "avg_sentence_length": 22.3,
       "sentence_length_std": 16.0,
-      "vocabulary_size": 903,
-      "type_token_ratio": 0.3219,
-      "hapax_ratio": 0.6246,
+      "vocabulary_size": 897,
+      "type_token_ratio": 0.3206,
+      "hapax_ratio": 0.6221,
       "flesch_kincaid": {
-        "reading_ease": 38.7,
-        "grade_level": 13.3
+        "reading_ease": 38.8,
+        "grade_level": 13.2
       },
       "gunning_fog": 16.5,
       "sentiment": {}
@@ -2650,153 +2650,153 @@
       "slug": "is-chinas-economy-entering-historical-garbage-time-part-1",
       "date": "2025-01-27",
       "word_count": 2188,
-      "sentence_count": 111,
-      "avg_sentence_length": 20.2,
-      "sentence_length_std": 17.5,
+      "sentence_count": 110,
+      "avg_sentence_length": 20.3,
+      "sentence_length_std": 18.2,
       "vocabulary_size": 854,
       "type_token_ratio": 0.3903,
       "hapax_ratio": 0.6897,
       "flesch_kincaid": {
-        "reading_ease": 40.2,
-        "grade_level": 12.5
+        "reading_ease": 40.1,
+        "grade_level": 12.6
       },
-      "gunning_fog": 15.9,
+      "gunning_fog": 16.0,
       "sentiment": {}
     },
     {
       "slug": "chinas-economic-problem-isnt-just-japanification-it-may-be-worse",
       "date": "2025-02-06",
-      "word_count": 1601,
+      "word_count": 1592,
       "sentence_count": 107,
       "avg_sentence_length": 15.6,
       "sentence_length_std": 9.1,
-      "vocabulary_size": 621,
-      "type_token_ratio": 0.3879,
-      "hapax_ratio": 0.6828,
+      "vocabulary_size": 615,
+      "type_token_ratio": 0.3863,
+      "hapax_ratio": 0.6829,
       "flesch_kincaid": {
         "reading_ease": 43.3,
         "grade_level": 10.9
       },
-      "gunning_fog": 14.4,
+      "gunning_fog": 14.3,
       "sentiment": {}
     },
     {
       "slug": "chinas-economic-crisis-is-tracking-japans-downturn-in-the-1990s",
       "date": "2025-02-15",
-      "word_count": 1695,
-      "sentence_count": 94,
-      "avg_sentence_length": 18.5,
-      "sentence_length_std": 10.4,
-      "vocabulary_size": 642,
-      "type_token_ratio": 0.3788,
-      "hapax_ratio": 0.6573,
+      "word_count": 1685,
+      "sentence_count": 92,
+      "avg_sentence_length": 18.8,
+      "sentence_length_std": 10.1,
+      "vocabulary_size": 636,
+      "type_token_ratio": 0.3774,
+      "hapax_ratio": 0.6604,
       "flesch_kincaid": {
-        "reading_ease": 43.2,
-        "grade_level": 11.7
+        "reading_ease": 42.9,
+        "grade_level": 11.8
       },
-      "gunning_fog": 14.9,
+      "gunning_fog": 15.0,
       "sentiment": {}
     },
     {
       "slug": "universities-face-a-reckoning-over-federal-rd-funding-pt-1",
       "date": "2025-02-26",
       "word_count": 1819,
-      "sentence_count": 82,
-      "avg_sentence_length": 22.8,
-      "sentence_length_std": 16.7,
+      "sentence_count": 80,
+      "avg_sentence_length": 23.4,
+      "sentence_length_std": 17.2,
       "vocabulary_size": 701,
       "type_token_ratio": 0.3854,
       "hapax_ratio": 0.6847,
       "flesch_kincaid": {
-        "reading_ease": 38.3,
-        "grade_level": 13.4
+        "reading_ease": 37.8,
+        "grade_level": 13.6
       },
-      "gunning_fog": 17.0,
+      "gunning_fog": 17.2,
       "sentiment": {}
     },
     {
       "slug": "tariffs-first-consider-the-certainties",
       "date": "2025-04-11",
-      "word_count": 2144,
-      "sentence_count": 106,
-      "avg_sentence_length": 20.9,
-      "sentence_length_std": 13.1,
-      "vocabulary_size": 823,
-      "type_token_ratio": 0.3839,
-      "hapax_ratio": 0.6829,
+      "word_count": 2136,
+      "sentence_count": 103,
+      "avg_sentence_length": 21.5,
+      "sentence_length_std": 14.1,
+      "vocabulary_size": 816,
+      "type_token_ratio": 0.382,
+      "hapax_ratio": 0.6801,
       "flesch_kincaid": {
-        "reading_ease": 35.8,
-        "grade_level": 13.3
+        "reading_ease": 35.2,
+        "grade_level": 13.5
       },
-      "gunning_fog": 16.3,
+      "gunning_fog": 16.5,
       "sentiment": {}
     },
     {
       "slug": "tariff-uncertainties-part-2-the-link-to-inflation",
       "date": "2025-04-30",
-      "word_count": 3084,
-      "sentence_count": 146,
-      "avg_sentence_length": 21.9,
-      "sentence_length_std": 16.9,
-      "vocabulary_size": 989,
-      "type_token_ratio": 0.3207,
-      "hapax_ratio": 0.6239,
+      "word_count": 3080,
+      "sentence_count": 143,
+      "avg_sentence_length": 22.4,
+      "sentence_length_std": 17.0,
+      "vocabulary_size": 986,
+      "type_token_ratio": 0.3201,
+      "hapax_ratio": 0.6227,
       "flesch_kincaid": {
-        "reading_ease": 38.6,
-        "grade_level": 13.1
+        "reading_ease": 38.2,
+        "grade_level": 13.3
       },
-      "gunning_fog": 16.2,
+      "gunning_fog": 16.4,
       "sentiment": {}
     },
     {
       "slug": "tariff-uncertainties-part-3-the-bond-markets",
       "date": "2025-05-25",
-      "word_count": 3125,
-      "sentence_count": 163,
-      "avg_sentence_length": 20.1,
-      "sentence_length_std": 13.9,
-      "vocabulary_size": 1001,
-      "type_token_ratio": 0.3203,
-      "hapax_ratio": 0.6364,
+      "word_count": 3121,
+      "sentence_count": 161,
+      "avg_sentence_length": 20.3,
+      "sentence_length_std": 14.0,
+      "vocabulary_size": 997,
+      "type_token_ratio": 0.3194,
+      "hapax_ratio": 0.6349,
       "flesch_kincaid": {
-        "reading_ease": 45.5,
-        "grade_level": 11.7
+        "reading_ease": 45.3,
+        "grade_level": 11.8
       },
-      "gunning_fog": 15.7,
+      "gunning_fog": 15.8,
       "sentiment": {}
     },
     {
       "slug": "tariff-uncertainties-part-4-a-little-qa-trump-trade-china",
       "date": "2025-05-31",
-      "word_count": 1788,
-      "sentence_count": 61,
-      "avg_sentence_length": 29.6,
-      "sentence_length_std": 17.9,
-      "vocabulary_size": 718,
-      "type_token_ratio": 0.4016,
-      "hapax_ratio": 0.6797,
+      "word_count": 1765,
+      "sentence_count": 62,
+      "avg_sentence_length": 28.8,
+      "sentence_length_std": 16.8,
+      "vocabulary_size": 707,
+      "type_token_ratio": 0.4006,
+      "hapax_ratio": 0.6846,
       "flesch_kincaid": {
-        "reading_ease": 35.7,
-        "grade_level": 15.6
+        "reading_ease": 36.4,
+        "grade_level": 15.2
       },
-      "gunning_fog": 18.6,
+      "gunning_fog": 18.3,
       "sentiment": {}
     },
     {
       "slug": "tariff-uncertainties-pt-5-the-big-one-will-it-cause-a-recession",
       "date": "2025-07-17",
-      "word_count": 2325,
+      "word_count": 2306,
       "sentence_count": 132,
-      "avg_sentence_length": 18.1,
-      "sentence_length_std": 11.8,
-      "vocabulary_size": 872,
-      "type_token_ratio": 0.3751,
-      "hapax_ratio": 0.6479,
+      "avg_sentence_length": 18.0,
+      "sentence_length_std": 12.3,
+      "vocabulary_size": 864,
+      "type_token_ratio": 0.3747,
+      "hapax_ratio": 0.6528,
       "flesch_kincaid": {
-        "reading_ease": 43.2,
-        "grade_level": 11.6
+        "reading_ease": 43.4,
+        "grade_level": 11.5
       },
-      "gunning_fog": 15.5,
+      "gunning_fog": 15.4,
       "sentiment": {}
     },
     {
@@ -2837,15 +2837,15 @@
       "slug": "will-the-fed-cut-interest-rates-does-it-matter-recent-history-says-no",
       "date": "2025-08-28",
       "word_count": 1902,
-      "sentence_count": 99,
-      "avg_sentence_length": 19.8,
+      "sentence_count": 100,
+      "avg_sentence_length": 19.6,
       "sentence_length_std": 12.8,
       "vocabulary_size": 655,
       "type_token_ratio": 0.3444,
       "hapax_ratio": 0.658,
       "flesch_kincaid": {
-        "reading_ease": 49.5,
-        "grade_level": 11.1
+        "reading_ease": 49.7,
+        "grade_level": 11.0
       },
       "gunning_fog": 14.7,
       "sentiment": {}
@@ -2854,34 +2854,34 @@
       "slug": "the-tariff-scorecard-did-we-miss-the-apocalypse-or-was-it-just-postponed",
       "date": "2025-09-07",
       "word_count": 2661,
-      "sentence_count": 135,
-      "avg_sentence_length": 20.6,
-      "sentence_length_std": 15.0,
+      "sentence_count": 133,
+      "avg_sentence_length": 20.9,
+      "sentence_length_std": 15.1,
       "vocabulary_size": 926,
       "type_token_ratio": 0.348,
       "hapax_ratio": 0.6523,
       "flesch_kincaid": {
-        "reading_ease": 42.5,
-        "grade_level": 12.2
+        "reading_ease": 42.2,
+        "grade_level": 12.3
       },
-      "gunning_fog": 15.8,
+      "gunning_fog": 15.9,
       "sentiment": {}
     },
     {
       "slug": "the-case-against-quarterly-reporting-by-public-companies-part-1-the-fundamentals",
       "date": "2025-11-02",
       "word_count": 2566,
-      "sentence_count": 95,
-      "avg_sentence_length": 27.4,
-      "sentence_length_std": 32.1,
+      "sentence_count": 94,
+      "avg_sentence_length": 27.7,
+      "sentence_length_std": 32.3,
       "vocabulary_size": 922,
       "type_token_ratio": 0.3593,
       "hapax_ratio": 0.6486,
       "flesch_kincaid": {
-        "reading_ease": 19.3,
-        "grade_level": 17.3
+        "reading_ease": 19.0,
+        "grade_level": 17.4
       },
-      "gunning_fog": 22.2,
+      "gunning_fog": 22.3,
       "sentiment": {}
     },
     {
@@ -2905,34 +2905,34 @@
       "slug": "make-venezuela-great-again-pt-1-what-happened-the-rise-and-fall",
       "date": "2026-02-02",
       "word_count": 1653,
-      "sentence_count": 88,
-      "avg_sentence_length": 19.6,
+      "sentence_count": 89,
+      "avg_sentence_length": 19.4,
       "sentence_length_std": 15.5,
       "vocabulary_size": 696,
       "type_token_ratio": 0.4211,
       "hapax_ratio": 0.7083,
       "flesch_kincaid": {
-        "reading_ease": 33.8,
-        "grade_level": 13.2
+        "reading_ease": 34.0,
+        "grade_level": 13.1
       },
-      "gunning_fog": 16.7,
+      "gunning_fog": 16.6,
       "sentiment": {}
     },
     {
       "slug": "venezuela-great-again-pt-2-the-inevitability-of-a-failed-petrostate",
       "date": "2026-02-24",
       "word_count": 2866,
-      "sentence_count": 150,
-      "avg_sentence_length": 19.9,
-      "sentence_length_std": 14.4,
+      "sentence_count": 146,
+      "avg_sentence_length": 20.4,
+      "sentence_length_std": 15.1,
       "vocabulary_size": 1017,
       "type_token_ratio": 0.3548,
       "hapax_ratio": 0.65,
       "flesch_kincaid": {
-        "reading_ease": 33.9,
-        "grade_level": 13.3
+        "reading_ease": 33.4,
+        "grade_level": 13.5
       },
-      "gunning_fog": 16.8,
+      "gunning_fog": 17.0,
       "sentiment": {}
     },
     {
@@ -2941,7 +2941,7 @@
       "word_count": 2295,
       "sentence_count": 113,
       "avg_sentence_length": 20.9,
-      "sentence_length_std": 12.3,
+      "sentence_length_std": 12.4,
       "vocabulary_size": 844,
       "type_token_ratio": 0.3678,
       "hapax_ratio": 0.6588,
@@ -2956,17 +2956,17 @@
       "slug": "to-price-in-hormuz-markets-must-recognize-two-economic-risks",
       "date": "2026-04-01",
       "word_count": 2149,
-      "sentence_count": 114,
-      "avg_sentence_length": 19.4,
-      "sentence_length_std": 12.5,
+      "sentence_count": 112,
+      "avg_sentence_length": 19.7,
+      "sentence_length_std": 12.6,
       "vocabulary_size": 753,
       "type_token_ratio": 0.3504,
       "hapax_ratio": 0.6481,
       "flesch_kincaid": {
-        "reading_ease": 47.5,
-        "grade_level": 11.3
+        "reading_ease": 47.1,
+        "grade_level": 11.5
       },
-      "gunning_fog": 14.4,
+      "gunning_fog": 14.5,
       "sentiment": {}
     },
     {
@@ -2990,17 +2990,17 @@
       "slug": "who-won-the-xitrump-summit",
       "date": "2026-05-25",
       "word_count": 2125,
-      "sentence_count": 110,
-      "avg_sentence_length": 19.8,
-      "sentence_length_std": 16.5,
+      "sentence_count": 104,
+      "avg_sentence_length": 21.0,
+      "sentence_length_std": 18.3,
       "vocabulary_size": 823,
       "type_token_ratio": 0.3873,
       "hapax_ratio": 0.695,
       "flesch_kincaid": {
-        "reading_ease": 43.2,
-        "grade_level": 12.0
+        "reading_ease": 42.1,
+        "grade_level": 12.5
       },
-      "gunning_fog": 14.8,
+      "gunning_fog": 15.3,
       "sentiment": {}
     },
     {
@@ -3008,8 +3008,8 @@
       "date": "2026-06-18",
       "word_count": 1593,
       "sentence_count": 84,
-      "avg_sentence_length": 19.5,
-      "sentence_length_std": 12.8,
+      "avg_sentence_length": 19.6,
+      "sentence_length_std": 14.1,
       "vocabulary_size": 671,
       "type_token_ratio": 0.4212,
       "hapax_ratio": 0.7004,
@@ -3041,51 +3041,136 @@
       "slug": "the-us-is-awash-in-oil-and-gasoline-so-why-are-pump-prices-so-high",
       "date": "2026-07-06",
       "word_count": 2036,
-      "sentence_count": 104,
-      "avg_sentence_length": 19.9,
-      "sentence_length_std": 10.3,
+      "sentence_count": 101,
+      "avg_sentence_length": 20.5,
+      "sentence_length_std": 11.2,
       "vocabulary_size": 667,
       "type_token_ratio": 0.3276,
       "hapax_ratio": 0.6297,
       "flesch_kincaid": {
-        "reading_ease": 46.9,
-        "grade_level": 11.6
+        "reading_ease": 46.3,
+        "grade_level": 11.8
       },
-      "gunning_fog": 15.0,
+      "gunning_fog": 15.3,
       "sentiment": {}
     },
     {
       "slug": "is-the-us-gas-tank-running-on-empty-are-reported-shortages-real",
       "date": "2026-07-31",
       "word_count": 2104,
-      "sentence_count": 118,
-      "avg_sentence_length": 18.1,
-      "sentence_length_std": 12.3,
+      "sentence_count": 116,
+      "avg_sentence_length": 18.4,
+      "sentence_length_std": 12.6,
       "vocabulary_size": 804,
       "type_token_ratio": 0.3821,
       "hapax_ratio": 0.6642,
       "flesch_kincaid": {
-        "reading_ease": 50.0,
-        "grade_level": 10.7
+        "reading_ease": 49.7,
+        "grade_level": 10.8
       },
-      "gunning_fog": 14.0,
+      "gunning_fog": 14.1,
       "sentiment": {}
     },
     {
       "slug": "the-feds-influence-over-interest-rates-is-weakening-as-it-should",
       "date": "2026-09-02",
       "word_count": 1791,
-      "sentence_count": 82,
-      "avg_sentence_length": 22.1,
+      "sentence_count": 83,
+      "avg_sentence_length": 21.9,
       "sentence_length_std": 14.7,
       "vocabulary_size": 652,
       "type_token_ratio": 0.364,
       "hapax_ratio": 0.6656,
       "flesch_kincaid": {
-        "reading_ease": 46.0,
-        "grade_level": 12.3
+        "reading_ease": 46.3,
+        "grade_level": 12.2
       },
-      "gunning_fog": 15.6,
+      "gunning_fog": 15.5,
+      "sentiment": {}
+    },
+    {
+      "slug": "the-fed-is-making-another-mistake",
+      "date": "2026-09-19",
+      "word_count": 2158,
+      "sentence_count": 111,
+      "avg_sentence_length": 20.1,
+      "sentence_length_std": 15.5,
+      "vocabulary_size": 774,
+      "type_token_ratio": 0.3587,
+      "hapax_ratio": 0.6499,
+      "flesch_kincaid": {
+        "reading_ease": 52.2,
+        "grade_level": 10.8
+      },
+      "gunning_fog": 14.1,
+      "sentiment": {}
+    },
+    {
+      "slug": "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+      "date": "2026-10-22",
+      "word_count": 2175,
+      "sentence_count": 102,
+      "avg_sentence_length": 21.7,
+      "sentence_length_std": 14.8,
+      "vocabulary_size": 810,
+      "type_token_ratio": 0.3724,
+      "hapax_ratio": 0.6605,
+      "flesch_kincaid": {
+        "reading_ease": 46.7,
+        "grade_level": 12.0
+      },
+      "gunning_fog": 15.4,
+      "sentiment": {}
+    },
+    {
+      "slug": "intel-is-still-too-strategic-to-fail",
+      "date": "2026-10-31",
+      "word_count": 1292,
+      "sentence_count": 85,
+      "avg_sentence_length": 15.5,
+      "sentence_length_std": 8.5,
+      "vocabulary_size": 523,
+      "type_token_ratio": 0.4048,
+      "hapax_ratio": 0.6367,
+      "flesch_kincaid": {
+        "reading_ease": 51.7,
+        "grade_level": 9.8
+      },
+      "gunning_fog": 12.8,
+      "sentiment": {}
+    },
+    {
+      "slug": "we-just-entered-the-financial-sweet-spot-in-the-election-cycle",
+      "date": "2026-11-04",
+      "word_count": 1146,
+      "sentence_count": 61,
+      "avg_sentence_length": 19.4,
+      "sentence_length_std": 12.2,
+      "vocabulary_size": 481,
+      "type_token_ratio": 0.4197,
+      "hapax_ratio": 0.6819,
+      "flesch_kincaid": {
+        "reading_ease": 46.8,
+        "grade_level": 11.4
+      },
+      "gunning_fog": 14.9,
+      "sentiment": {}
+    },
+    {
+      "slug": "risk-adjusted-returns-your-financial-advisors-favorite-illusion",
+      "date": "2026-11-21",
+      "word_count": 1765,
+      "sentence_count": 95,
+      "avg_sentence_length": 18.7,
+      "sentence_length_std": 12.9,
+      "vocabulary_size": 681,
+      "type_token_ratio": 0.3858,
+      "hapax_ratio": 0.6725,
+      "flesch_kincaid": {
+        "reading_ease": 42.7,
+        "grade_level": 11.9
+      },
+      "gunning_fog": 15.0,
       "sentiment": {}
     }
   ],
@@ -3093,72 +3178,72 @@
     {
       "bin_start": 0,
       "bin_end": 5,
-      "count": 666
+      "count": 744
     },
     {
       "bin_start": 5,
       "bin_end": 10,
-      "count": 2562
+      "count": 2616
     },
     {
       "bin_start": 10,
       "bin_end": 15,
-      "count": 3095
+      "count": 3170
     },
     {
       "bin_start": 15,
       "bin_end": 20,
-      "count": 2647
+      "count": 2698
     },
     {
       "bin_start": 20,
       "bin_end": 25,
-      "count": 2142
+      "count": 2198
     },
     {
       "bin_start": 25,
       "bin_end": 30,
-      "count": 1623
+      "count": 1659
     },
     {
       "bin_start": 30,
       "bin_end": 35,
-      "count": 995
+      "count": 1041
     },
     {
       "bin_start": 35,
       "bin_end": 40,
-      "count": 720
+      "count": 719
     },
     {
       "bin_start": 40,
       "bin_end": 45,
-      "count": 457
+      "count": 458
     },
     {
       "bin_start": 45,
       "bin_end": 50,
-      "count": 292
+      "count": 298
     },
     {
       "bin_start": 50,
       "bin_end": 55,
-      "count": 240
+      "count": 244
     },
     {
       "bin_start": 55,
       "bin_end": 60,
-      "count": 182
+      "count": 186
     },
     {
       "bin_start": 60,
       "bin_end": 65,
-      "count": 111
+      "count": 114
     },
     {
       "bin_start": 65,
       "bin_end": 70,
-      "count": 143
+      "count": 134
     },
     {
       "bin_start": 70,
@@ -3168,7 +3253,7 @@
     {
       "bin_start": 75,
       "bin_end": 80,
-      "count": 50
+      "count": 49
     },
     {
       "bin_start": 80,
@@ -3178,269 +3263,274 @@
     {
       "bin_start": 85,
       "bin_end": 90,
-      "count": 26
+      "count": 21
     },
     {
       "bin_start": 90,
       "bin_end": 95,
-      "count": 33
+      "count": 23
     },
     {
       "bin_start": 95,
       "bin_end": 100,
-      "count": 30
+      "count": 27
+    },
+    {
+      "bin_start": 100,
+      "bin_end": null,
+      "count": 42
     }
   ],
   "distinctive_words": [
     {
       "word": "market",
-      "count": 1747,
-      "frequency": 64.06
-    },
-    {
-      "word": "china",
-      "count": 1091,
-      "frequency": 40.01
+      "count": 1800,
+      "frequency": 65.32
     },
     {
       "word": "inflation",
-      "count": 1048,
-      "frequency": 38.43
+      "count": 1080,
+      "frequency": 39.19
+    },
+    {
+      "word": "china",
+      "count": 1009,
+      "frequency": 36.62
     },
     {
       "word": "price",
-      "count": 872,
-      "frequency": 31.98
+      "count": 880,
+      "frequency": 31.93
     },
     {
       "word": "value",
-      "count": 735,
-      "frequency": 26.95
+      "count": 743,
+      "frequency": 26.96
     },
     {
       "word": "may",
-      "count": 722,
-      "frequency": 26.48
-    },
-    {
-      "word": "financial",
-      "count": 684,
-      "frequency": 25.08
-    },
-    {
-      "word": "chinese",
-      "count": 667,
-      "frequency": 24.46
+      "count": 739,
+      "frequency": 26.82
     },
     {
       "word": "fed",
-      "count": 654,
-      "frequency": 23.98
+      "count": 708,
+      "frequency": 25.69
+    },
+    {
+      "word": "financial",
+      "count": 689,
+      "frequency": 25.0
+    },
+    {
+      "word": "chinese",
+      "count": 664,
+      "frequency": 24.1
     },
     {
       "word": "years",
-      "count": 630,
-      "frequency": 23.1
+      "count": 646,
+      "frequency": 23.44
     },
     {
       "word": "rate",
-      "count": 610,
-      "frequency": 22.37
+      "count": 645,
+      "frequency": 23.41
     },
     {
       "word": "prices",
-      "count": 604,
-      "frequency": 22.15
+      "count": 608,
+      "frequency": 22.06
     },
     {
       "word": "covid",
-      "count": 594,
-      "frequency": 21.78
-    },
-    {
-      "word": "industry",
-      "count": 567,
-      "frequency": 20.79
+      "count": 586,
+      "frequency": 21.27
     },
     {
       "word": "company",
-      "count": 566,
-      "frequency": 20.75
+      "count": 579,
+      "frequency": 21.01
+    },
+    {
+      "word": "industry",
+      "count": 573,
+      "frequency": 20.79
     },
     {
       "word": "companies",
-      "count": 516,
-      "frequency": 18.92
-    },
-    {
-      "word": "public",
-      "count": 509,
-      "frequency": 18.66
-    },
-    {
-      "word": "technology",
-      "count": 499,
-      "frequency": 18.3
-    },
-    {
-      "word": "economic",
-      "count": 497,
-      "frequency": 18.22
-    },
-    {
-      "word": "were",
-      "count": 497,
-      "frequency": 18.22
+      "count": 518,
+      "frequency": 18.8
     },
     {
       "word": "policy",
-      "count": 484,
-      "frequency": 17.75
+      "count": 514,
+      "frequency": 18.65
+    },
+    {
+      "word": "public",
+      "count": 508,
+      "frequency": 18.43
+    },
+    {
+      "word": "were",
+      "count": 503,
+      "frequency": 18.25
+    },
+    {
+      "word": "economic",
+      "count": 501,
+      "frequency": 18.18
+    },
+    {
+      "word": "technology",
+      "count": 498,
+      "frequency": 18.07
     },
     {
       "word": "several",
-      "count": 453,
-      "frequency": 16.61
+      "count": 457,
+      "frequency": 16.58
     },
     {
       "word": "high",
-      "count": 442,
-      "frequency": 16.21
+      "count": 453,
+      "frequency": 16.44
     },
     {
       "word": "index",
-      "count": 438,
-      "frequency": 16.06
+      "count": 443,
+      "frequency": 16.08
     },
     {
       "word": "economy",
-      "count": 423,
-      "frequency": 15.51
+      "count": 437,
+      "frequency": 15.86
     },
     {
       "word": "markets",
-      "count": 408,
-      "frequency": 14.96
+      "count": 423,
+      "frequency": 15.35
     },
     {
       "word": "stock",
-      "count": 402,
-      "frequency": 14.74
-    },
-    {
-      "word": "federal",
-      "count": 374,
-      "frequency": 13.71
-    },
-    {
-      "word": "here",
-      "count": 367,
-      "frequency": 13.46
+      "count": 401,
+      "frequency": 14.55
     },
     {
       "word": "cpi",
-      "count": 367,
+      "count": 392,
+      "frequency": 14.23
+    },
+    {
+      "word": "last",
+      "count": 373,
+      "frequency": 13.54
+    },
+    {
+      "word": "federal",
+      "count": 372,
+      "frequency": 13.5
+    },
+    {
+      "word": "here",
+      "count": 371,
       "frequency": 13.46
     },
     {
       "word": "business",
-      "count": 362,
-      "frequency": 13.27
+      "count": 369,
+      "frequency": 13.39
     },
     {
       "word": "wireless",
       "count": 361,
-      "frequency": 13.24
-    },
-    {
-      "word": "last",
-      "count": 361,
-      "frequency": 13.24
-    },
-    {
-      "word": "chairman",
-      "count": 353,
-      "frequency": 12.94
+      "frequency": 13.1
     },
     {
       "word": "world",
-      "count": 353,
-      "frequency": 12.94
+      "count": 359,
+      "frequency": 13.03
     },
     {
       "word": "rates",
-      "count": 343,
-      "frequency": 12.58
+      "count": 351,
+      "frequency": 12.74
     },
     {
-      "word": "supply",
-      "count": 340,
-      "frequency": 12.47
-    },
-    {
-      "word": "down",
-      "count": 335,
-      "frequency": 12.28
+      "word": "chairman",
+      "count": 346,
+      "frequency": 12.56
     },
     {
       "word": "investors",
-      "count": 335,
-      "frequency": 12.28
+      "count": 345,
+      "frequency": 12.52
+    },
+    {
+      "word": "down",
+      "count": 341,
+      "frequency": 12.37
+    },
+    {
+      "word": "supply",
+      "count": 341,
+      "frequency": 12.37
+    },
+    {
+      "word": "government",
+      "count": 327,
+      "frequency": 11.87
     },
     {
       "word": "stevens",
       "count": 325,
-      "frequency": 11.92
+      "frequency": 11.79
     },
     {
       "word": "oil",
-      "count": 325,
-      "frequency": 11.92
+      "count": 322,
+      "frequency": 11.68
     },
     {
-      "word": "government",
-      "count": 323,
-      "frequency": 11.84
+      "word": "risk",
+      "count": 320,
+      "frequency": 11.61
+    },
+    {
+      "word": "funds",
+      "count": 319,
+      "frequency": 11.58
+    },
+    {
+      "word": "short",
+      "count": 317,
+      "frequency": 11.5
     },
     {
       "word": "development",
       "count": 311,
-      "frequency": 11.4
-    },
-    {
-      "word": "short",
-      "count": 311,
-      "frequency": 11.4
-    },
-    {
-      "word": "funds",
-      "count": 303,
-      "frequency": 11.11
-    },
-    {
-      "word": "reserve",
-      "count": 301,
-      "frequency": 11.04
-    },
-    {
-      "word": "risk",
-      "count": 299,
-      "frequency": 10.96
-    },
-    {
-      "word": "photo",
-      "count": 297,
-      "frequency": 10.89
+      "frequency": 11.29
     },
     {
       "word": "today",
-      "count": 296,
-      "frequency": 10.85
+      "count": 305,
+      "frequency": 11.07
     },
     {
-      "word": "equity",
-      "count": 288,
-      "frequency": 10.56
+      "word": "reserve",
+      "count": 300,
+      "frequency": 10.89
+    },
+    {
+      "word": "share",
+      "count": 292,
+      "frequency": 10.6
+    },
+    {
+      "word": "higher",
+      "count": 289,
+      "frequency": 10.49
     }
   ]
 }

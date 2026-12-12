@@ -1,387 +1,279 @@
 {
   "num_clusters": 9,
-  "silhouette_score": 0.076,
+  "silhouette_score": 0.074,
   "clusters": [
     {
       "id": 0,
-      "size": 15,
-      "keywords": [
-        "semiconductor",
-        "industry",
-        "chips",
-        "semiconductor industry",
-        "chip",
-        "ic",
-        "china",
-        "intel",
-        "fabrication",
-        "semiconductors",
-        "design",
-        "segments",
-        "value",
-        "fabless",
-        "foundry"
-      ],
-      "representative_articles": [
-        {
-          "slug": "the-chips-act-good-questions-bad-questions-bad-bets-part-2",
-          "title": "The CHIPS Act: Good Questions, Bad Questions, Bad Bets? (Part 2)",
-          "date": "2021-11-27",
-          "similarity": 0.71
-        },
-        {
-          "slug": "the-semiconductor-scoreboard-part-1-the-basic-value-chain-who-adds-the-value",
-          "title": "The Semiconductor Scoreboard: Part 1, The Basic Value-Chain – Who Adds The Value?",
-          "date": "2021-09-30",
-          "similarity": 0.708
-        },
-        {
-          "slug": "the-us-still-dominates-in-semiconductors-china-is-vulnerable-pt-2",
-          "title": "The U.S. Still Dominates In Semiconductors; China Is Vulnerable (Pt 2)",
-          "date": "2021-10-11",
-          "similarity": 0.696
-        },
-        {
-          "slug": "intel-nvidia-et-al-and-american-semiconductor-hegemony",
-          "title": "Intel, Nvidia, Et Al., And American Semiconductor Hegemony",
-          "date": "2020-08-02",
-          "similarity": 0.661
-        },
-        {
-          "slug": "semiconductors-the-chips-act-is-it-really-necessary-part-3",
-          "title": "Semiconductors: The CHIPS Act – Is It Really Necessary? (Part 3)",
-          "date": "2021-11-29",
-          "similarity": 0.653
-        }
-      ],
-      "label": "Semiconductor / Industry / Chips"
-    },
-    {
-      "id": 1,
-      "size": 16,
-      "keywords": [
-        "tariff",
-        "tariffs",
-        "egg",
-        "recession",
-        "inflation",
-        "eggs",
-        "trade",
-        "prices",
-        "supply",
-        "price",
-        "liberation day",
-        "liberation",
-        "forecasts",
-        "economic",
-        "quarterly"
-      ],
-      "representative_articles": [
-        {
-          "slug": "the-tariff-scorecard-did-we-miss-the-apocalypse-or-was-it-just-postponed",
-          "title": "The Tariff Scorecard: Did We Miss The Apocalypse? Or Was It Just Postponed?",
-          "date": "2025-09-07",
-          "similarity": 0.681
-        },
-        {
-          "slug": "tariff-uncertainties-part-2-the-link-to-inflation",
-          "title": "Tariff Uncertainties – Part 2: The Link To Inflation",
-          "date": "2025-04-30",
-          "similarity": 0.636
-        },
-        {
-          "slug": "tariff-uncertainties-pt-5-the-big-one-will-it-cause-a-recession",
-          "title": "Tariff Uncertainties, Pt 5: The Big One – Will It Cause A Recession?",
-          "date": "2025-07-17",
-          "similarity": 0.629
-        },
-        {
-          "slug": "tariffs-first-consider-the-certainties",
-          "title": "Tariffs: First, Consider The Certainties",
-          "date": "2025-04-11",
-          "similarity": 0.569
-        },
-        {
-          "slug": "tariff-uncertainties-part-3-the-bond-markets",
-          "title": "Tariff Uncertainties, Part 3: The Bond Markets",
-          "date": "2025-05-25",
-          "similarity": 0.51
-        }
-      ],
-      "label": "Tariff / Tariffs / Egg"
-    },
-    {
-      "id": 2,
-      "size": 30,
+      "size": 11,
       "keywords": [
         "huawei",
-        "technology",
-        "eu",
-        "wireless",
-        "crypto",
-        "financial",
-        "stevens",
-        "european",
-        "career",
+        "chinese",
+        "pcaob",
+        "listing",
+        "china",
         "company",
-        "industry",
-        "stiglitz",
-        "wireless technology",
-        "europe",
-        "debt"
+        "cross",
+        "didi",
+        "companies",
+        "technology",
+        "cross listing",
+        "meng",
+        "trust",
+        "wireless",
+        "beijing"
       ],
       "representative_articles": [
         {
-          "slug": "george-calhoun",
-          "title": "George Calhoun",
-          "date": "",
-          "similarity": 0.596
-        },
-        {
-          "slug": "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
-          "title": "“Carthage Must Be Destroyed” —  Or — Will Covid-19 Kill Huawei?",
-          "date": "2020-05-29",
-          "similarity": 0.584
+          "slug": "how-huawei-could-save-itself-a-five-point-plan",
+          "title": "How Huawei Could Save Itself: A Five-Point Plan",
+          "date": "2020-07-23",
+          "similarity": 0.787
         },
         {
           "slug": "how-does-huawei-acquire-customers-it-buys-them-with-cheap-credit",
           "title": "How Does Huawei Acquire Customers? It Buys Them With Cheap Credit",
           "date": "2020-06-06",
-          "similarity": 0.557
+          "similarity": 0.725
+        },
+        {
+          "slug": "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
+          "title": "“Carthage Must Be Destroyed” —  Or — Will Covid-19 Kill Huawei?",
+          "date": "2020-05-29",
+          "similarity": 0.72
         },
         {
           "slug": "is-the-uk-ban-on-huawei-the-endgame-for-free-trade",
           "title": "Is The UK Ban On Huawei The “Endgame” For Free Trade?",
           "date": "2020-07-24",
-          "similarity": 0.547
+          "similarity": 0.693
         },
         {
           "slug": "huawei-is-happy-with-crappy-why-are-their-customers",
           "title": "Huawei Is “Happy With Crappy” – Why Are Their Customers?",
           "date": "2020-06-04",
-          "similarity": 0.532
+          "similarity": 0.679
         }
       ],
-      "label": "Huawei / Technology / Eu"
+      "label": "Huawei / Chinese / Pcaob"
     },
     {
-      "id": 3,
-      "size": 34,
+      "id": 1,
+      "size": 31,
       "keywords": [
         "inflation",
         "cpi",
-        "fed",
-        "prices",
         "pce",
+        "fed",
         "price",
-        "rate",
-        "index",
-        "transitory",
+        "prices",
         "supply",
-        "bond",
-        "yields",
-        "consumer",
+        "rate",
+        "transitory",
+        "egg",
+        "month",
         "headline",
-        "federal"
+        "index",
+        "federal",
+        "year year"
       ],
       "representative_articles": [
         {
-          "slug": "inflation-the-media-screams-but-the-market-is-unfazed",
-          "title": "Inflation:  The Media Screams, But The Market Is Unfazed",
-          "date": "2021-06-20",
-          "similarity": 0.682
-        },
-        {
-          "slug": "the-new-inflation-scare-is-the-economy-really-in-danger",
-          "title": "The New Inflation Scare: Is The Economy Really In Danger?",
-          "date": "2021-03-31",
-          "similarity": 0.678
+          "slug": "what-is-transitory-inflation-1-the-facts",
+          "title": "What Is Transitory Inflation? (1) The Facts",
+          "date": "2023-03-06",
+          "similarity": 0.69
         },
         {
           "slug": "dissecting-the-consumer-price-index-pt-1-inflation-is-over",
           "title": "Dissecting The Consumer Price Index, Pt 1: ‘Inflation’ Is Over",
           "date": "2022-12-14",
-          "similarity": 0.67
-        },
-        {
-          "slug": "what-is-transitory-inflation-1-the-facts",
-          "title": "What Is Transitory Inflation? (1) The Facts",
-          "date": "2023-03-06",
-          "similarity": 0.654
+          "similarity": 0.682
         },
         {
           "slug": "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
           "title": "A Deflation Alert Hidden In The Latest Consumer Price Indicators",
           "date": "2023-01-28",
+          "similarity": 0.664
+        },
+        {
+          "slug": "the-31-flavors-of-inflation-do-we-really-understand-these-numbers",
+          "title": "The 31 Flavors Of “Inflation” –Do We Really Understand These Numbers?",
+          "date": "2022-02-23",
           "similarity": 0.646
+        },
+        {
+          "slug": "decoding-the-inflation-signals-how-to-read-and-correct-the-latest-cpi-figure",
+          "title": "Decoding The Inflation Signals: How To Read (And Correct) The Latest CPI Figure",
+          "date": "2023-10-13",
+          "similarity": 0.645
         }
       ],
-      "label": "Inflation / Cpi / Fed"
+      "label": "Inflation / Cpi / Pce"
     },
     {
-      "id": 4,
-      "size": 23,
+      "id": 2,
+      "size": 48,
       "keywords": [
-        "ma",
-        "ant",
         "china",
+        "semiconductor",
+        "industry",
+        "technology",
         "chinese",
-        "jack",
-        "jack ma",
-        "alibaba",
-        "beijing",
+        "crypto",
+        "chips",
+        "intel",
+        "semiconductor industry",
         "company",
-        "financial",
-        "ipo",
         "value",
-        "huarong",
-        "listing",
-        "companies"
+        "companies",
+        "eu",
+        "financial",
+        "debt"
       ],
       "representative_articles": [
         {
-          "slug": "the-sad-end-of-jack-ma-inc",
-          "title": "The Sad End Of Jack Ma Inc.",
-          "date": "2021-06-07",
-          "similarity": 0.744
+          "slug": "the-semiconductor-scoreboard-part-1-the-basic-value-chain-who-adds-the-value",
+          "title": "The Semiconductor Scoreboard: Part 1, The Basic Value-Chain – Who Adds The Value?",
+          "date": "2021-09-30",
+          "similarity": 0.591
         },
         {
-          "slug": "jack-ma-reappears-but-what-does-the-market-see",
-          "title": "Jack Ma Reappears –  But What Does The Market See?",
-          "date": "2021-01-22",
-          "similarity": 0.731
+          "slug": "war-with-china-the-economic-factor-that-could-trigger-it",
+          "title": "War With China? The Economic Factor That Could Trigger It",
+          "date": "2021-09-12",
+          "similarity": 0.586
         },
         {
-          "slug": "beijings-jack-ma-kabuki-play-continues-is-alibaba-a-value-play",
-          "title": "Beijing’s Jack Ma Kabuki Play Continues... Is Alibaba A Value Play?",
-          "date": "2021-10-31",
-          "similarity": 0.721
+          "slug": "intel-nvidia-et-al-and-american-semiconductor-hegemony",
+          "title": "Intel, Nvidia, Et Al., And American Semiconductor Hegemony",
+          "date": "2020-08-02",
+          "similarity": 0.535
         },
         {
-          "slug": "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming",
-          "title": "Why China Stepped On The Ant Group – (Part 1) A Bubble Looming",
-          "date": "2020-11-08",
-          "similarity": 0.709
+          "slug": "the-us-still-dominates-in-semiconductors-china-is-vulnerable-pt-2",
+          "title": "The U.S. Still Dominates In Semiconductors; China Is Vulnerable (Pt 2)",
+          "date": "2021-10-11",
+          "similarity": 0.527
         },
         {
-          "slug": "kill-chicken-scare-monkey-杀鸡儆猴-beijings-philosophy-of-regulation-wont-work",
-          "title": "Kill Chicken Scare Monkey (杀鸡儆猴) – Beijing’s Philosophy Of Regulation Won’t Work",
-          "date": "2021-02-22",
-          "similarity": 0.68
+          "slug": "why-china-probably-wont-go-to-war-over-taiwans-semiconductor-riches",
+          "title": "Why China (Probably) Won’t Go To War Over Taiwan’s Semiconductor Riches",
+          "date": "2021-09-29",
+          "similarity": 0.501
         }
       ],
-      "label": "Ma / Ant / China"
+      "label": "China / Semiconductor / Industry"
     },
     {
-      "id": 5,
-      "size": 26,
+      "id": 3,
+      "size": 28,
       "keywords": [
         "tesla",
+        "index",
         "shares",
         "price",
-        "value",
-        "index",
-        "options",
         "stock",
-        "trading",
+        "options",
         "pcr",
+        "value",
+        "trading",
+        "500",
         "share",
-        "company",
         "volume",
+        "election",
         "investors",
-        "sentiment",
-        "buffett"
+        "sentiment"
       ],
       "representative_articles": [
         {
           "slug": "will-tesla-break-the-sp-500-pt-4-managing-insane-trading-volume",
           "title": "Will Tesla Break The S&P 500? (Pt 4) – Managing “Insane” Trading Volume",
           "date": "2021-01-30",
-          "similarity": 0.587
-        },
-        {
-          "slug": "gamestopgamestonk-has-nothing-to-do-with-the-madness-of-crowds",
-          "title": "“GameStop/Gamestonk” Has Nothing To Do With The Madness Of Crowds",
-          "date": "2021-03-05",
-          "similarity": 0.578
+          "similarity": 0.573
         },
         {
           "slug": "will-tesla-break-the-sp-500part-2-the-mechanics-of-market-turmoil",
           "title": "Will Tesla Break The S&P 500?(Part 2) – The Mechanics Of Market Turmoil",
           "date": "2021-01-04",
+          "similarity": 0.569
+        },
+        {
+          "slug": "gamestopgamestonk-has-nothing-to-do-with-the-madness-of-crowds",
+          "title": "“GameStop/Gamestonk” Has Nothing To Do With The Madness Of Crowds",
+          "date": "2021-03-05",
           "similarity": 0.56
         },
         {
           "slug": "will-tesla-break-the-sp500-pt-3-did-the-way-it-was-added-help-create-a-bubble",
           "title": "Will Tesla Break The S&P500? (Pt 3) – Did The Way It Was Added Help Create A Bubble?",
           "date": "2021-01-10",
-          "similarity": 0.55
+          "similarity": 0.556
         },
         {
-          "slug": "gamestop-the-second-surge-anatomy-of-a-gamma-swarm",
-          "title": "GameStop – The Second Surge: Anatomy Of A “Gamma Swarm”",
-          "date": "2021-03-10",
-          "similarity": 0.535
+          "slug": "will-tesla-break-the-sp-500-index-part-1",
+          "title": "Will Tesla Break The S&P 500 Index? (Part 1)",
+          "date": "2021-12-28",
+          "similarity": 0.546
         }
       ],
-      "label": "Tesla / Shares / Price"
+      "label": "Tesla / Index / Shares"
     },
     {
-      "id": 6,
-      "size": 14,
+      "id": 4,
+      "size": 13,
       "keywords": [
-        "fed",
-        "rate",
-        "rates",
-        "greenspan",
-        "qt",
-        "ffr",
-        "bond",
-        "stimulus",
-        "policy",
-        "federal",
-        "reserve",
-        "fomc",
-        "markets",
-        "federal reserve",
-        "yields"
+        "oil",
+        "prices",
+        "crude",
+        "venezuela",
+        "price",
+        "gas",
+        "supply",
+        "gasoline",
+        "production",
+        "crude oil",
+        "energy",
+        "barrel",
+        "hormuz",
+        "demand",
+        "egg"
       ],
       "representative_articles": [
         {
-          "slug": "will-the-fed-cut-interest-rates-does-it-matter-recent-history-says-no",
-          "title": "Will The Fed Cut Interest Rates? Does It Matter? Recent History Says No.",
-          "date": "2025-08-28",
-          "similarity": 0.731
+          "slug": "is-the-us-gas-tank-running-on-empty-are-reported-shortages-real",
+          "title": "Is The U.S. ‘Gas Tank’ Running On Empty? Are Reported Shortages Real?",
+          "date": "2026-07-31",
+          "similarity": 0.646
         },
         {
-          "slug": "the-market-fears-the-fed-more-than-hamas",
-          "title": "The Market Fears The Fed More Than Hamas",
-          "date": "2023-11-08",
-          "similarity": 0.7
+          "slug": "to-price-in-hormuz-markets-must-recognize-two-economic-risks",
+          "title": "To ‘Price In’ Hormuz, Markets Must Recognize Two Economic Risks",
+          "date": "2026-04-01",
+          "similarity": 0.631
         },
         {
-          "slug": "three-ways-in-which-greenspan-changed-forever-the-way-markets-work",
-          "title": "Three Ways In Which Greenspan Changed Forever The Way Markets Work",
-          "date": "2026-06-26",
-          "similarity": 0.687
+          "slug": "the-us-is-awash-in-oil-and-gasoline-so-why-are-pump-prices-so-high",
+          "title": "The U.S. Is Awash In Oil And Gasoline. So Why Are Pump Prices So High?",
+          "date": "2026-07-06",
+          "similarity": 0.586
         },
         {
-          "slug": "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve",
-          "title": "The Market’s Big Fear Is Not Geopolitics – It Is The Federal Reserve",
-          "date": "2023-11-08",
-          "similarity": 0.685
+          "slug": "the-other-epidemic-a-cluster-of-historic-blunders-exhibit-1-the-saudirussia-oil-",
+          "title": "The Other Epidemic: A Cluster Of Historic Blunders — Exhibit 1: The Saudi/Russia Oil Price War",
+          "date": "2020-06-03",
+          "similarity": 0.582
         },
         {
-          "slug": "the-feds-rate-cut-a-soft-landing-or-fake-news",
-          "title": "The Fed’s Rate Cut:  A ‘Soft Landing’ – Or ‘Fake News’?",
-          "date": "2024-09-26",
-          "similarity": 0.684
+          "slug": "venezuela-great-again-pt-2-the-inevitability-of-a-failed-petrostate",
+          "title": "Venezuela Great Again? Pt 2: The Inevitability Of A Failed Petrostate",
+          "date": "2026-02-24",
+          "similarity": 0.568
         }
       ],
-      "label": "Fed / Rate / Rates"
+      "label": "Oil / Prices / Crude"
     },
     {
-      "id": 7,
+      "id": 5,
       "size": 13,
       "keywords": [
         "covid",
@@ -389,8 +281,8 @@
         "mortality",
         "zero covid",
         "deaths",
-        "zero",
         "chinese",
+        "zero",
         "death",
         "data",
         "population",
@@ -405,88 +297,196 @@
           "slug": "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-1-the-",
           "title": "The Missing Factor In Explanations Of China’s Economic Distress: Covid (Part 1: The Cover-Up)",
           "date": "2024-05-04",
-          "similarity": 0.866
-        },
-        {
-          "slug": "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-2-esti",
-          "title": "The Missing Factor In Explanations Of China’s Economic Distress: COVID  – Part 2: Estimating The True Death Toll",
-          "date": "2024-05-12",
-          "similarity": 0.826
+          "similarity": 0.864
         },
         {
           "slug": "part-3-anomalies-in-the-chinese-covid-data-evidence-of-manipulation",
           "title": "Part 3: Anomalies In The Chinese Covid Data – Evidence Of Manipulation?",
           "date": "2022-01-11",
-          "similarity": 0.824
+          "similarity": 0.826
+        },
+        {
+          "slug": "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-2-esti",
+          "title": "The Missing Factor In Explanations Of China’s Economic Distress: COVID  – Part 2: Estimating The True Death Toll",
+          "date": "2024-05-12",
+          "similarity": 0.825
         },
         {
           "slug": "chinas-covid-catastrophe-contextual-evidence-part-1-demography-economics",
           "title": "China’s Covid Catastrophe: Contextual Evidence (Part 1: Demography, Economics)",
           "date": "2022-09-12",
-          "similarity": 0.779
+          "similarity": 0.775
         },
         {
           "slug": "chinas-manipulation-of-covid-data-the-two-smoking-guns",
           "title": "China’s Manipulation Of Covid Data : The Two ‘Smoking Guns’",
           "date": "2022-01-17",
-          "similarity": 0.769
+          "similarity": 0.768
         }
       ],
       "label": "Covid / China / Mortality"
     },
     {
-      "id": 8,
-      "size": 10,
+      "id": 6,
+      "size": 22,
       "keywords": [
-        "oil",
-        "crude",
-        "venezuela",
-        "prices",
-        "gas",
-        "supply",
-        "price",
-        "barrel",
-        "crude oil",
-        "production",
-        "energy",
-        "hormuz",
-        "demand",
-        "war",
-        "barrels"
+        "fed",
+        "rate",
+        "bond",
+        "yields",
+        "bonds",
+        "inflation",
+        "treasury",
+        "rates",
+        "policy",
+        "ffr",
+        "fed funds",
+        "funds rate",
+        "reserve",
+        "tightening",
+        "federal"
       ],
       "representative_articles": [
         {
-          "slug": "is-the-us-gas-tank-running-on-empty-are-reported-shortages-real",
-          "title": "Is The U.S. ‘Gas Tank’ Running On Empty? Are Reported Shortages Real?",
-          "date": "2026-07-31",
-          "similarity": 0.687
+          "slug": "will-the-fed-cut-interest-rates-does-it-matter-recent-history-says-no",
+          "title": "Will The Fed Cut Interest Rates? Does It Matter? Recent History Says No.",
+          "date": "2025-08-28",
+          "similarity": 0.716
         },
         {
-          "slug": "to-price-in-hormuz-markets-must-recognize-two-economic-risks",
-          "title": "To ‘Price In’ Hormuz, Markets Must Recognize Two Economic Risks",
-          "date": "2026-04-01",
-          "similarity": 0.649
+          "slug": "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+          "title": "September’s Bond Market Massacre Was Caused By Monetary Policy Malpractice",
+          "date": "2026-10-22",
+          "similarity": 0.699
         },
         {
-          "slug": "the-us-is-awash-in-oil-and-gasoline-so-why-are-pump-prices-so-high",
-          "title": "The U.S. Is Awash In Oil And Gasoline. So Why Are Pump Prices So High?",
-          "date": "2026-07-06",
-          "similarity": 0.637
+          "slug": "the-feds-influence-over-interest-rates-is-weakening-as-it-should",
+          "title": "The Fed’s Influence Over Interest Rates Is Weakening – As It Should",
+          "date": "2026-09-02",
+          "similarity": 0.652
         },
         {
-          "slug": "the-other-epidemic-a-cluster-of-historic-blunders-exhibit-1-the-saudirussia-oil-",
-          "title": "The Other Epidemic: A Cluster Of Historic Blunders — Exhibit 1: The Saudi/Russia Oil Price War",
-          "date": "2020-06-03",
-          "similarity": 0.617
+          "slug": "the-market-fears-the-fed-more-than-hamas",
+          "title": "The Market Fears The Fed More Than Hamas",
+          "date": "2023-11-08",
+          "similarity": 0.645
         },
         {
-          "slug": "venezuela-great-again-pt-2-the-inevitability-of-a-failed-petrostate",
-          "title": "Venezuela Great Again? Pt 2: The Inevitability Of A Failed Petrostate",
-          "date": "2026-02-24",
-          "similarity": 0.616
+          "slug": "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve",
+          "title": "The Market’s Big Fear Is Not Geopolitics – It Is The Federal Reserve",
+          "date": "2023-11-08",
+          "similarity": 0.642
         }
       ],
-      "label": "Oil / Crude / Venezuela"
+      "label": "Fed / Rate / Bond"
+    },
+    {
+      "id": 7,
+      "size": 6,
+      "keywords": [
+        "tariff",
+        "tariffs",
+        "recession",
+        "trade",
+        "forecasts",
+        "liberation",
+        "liberation day",
+        "currency",
+        "dollar",
+        "inflation",
+        "april",
+        "professional",
+        "growth",
+        "economists",
+        "2025"
+      ],
+      "representative_articles": [
+        {
+          "slug": "the-tariff-scorecard-did-we-miss-the-apocalypse-or-was-it-just-postponed",
+          "title": "The Tariff Scorecard: Did We Miss The Apocalypse? Or Was It Just Postponed?",
+          "date": "2025-09-07",
+          "similarity": 0.796
+        },
+        {
+          "slug": "tariffs-first-consider-the-certainties",
+          "title": "Tariffs: First, Consider The Certainties",
+          "date": "2025-04-11",
+          "similarity": 0.792
+        },
+        {
+          "slug": "tariff-uncertainties-part-2-the-link-to-inflation",
+          "title": "Tariff Uncertainties – Part 2: The Link To Inflation",
+          "date": "2025-04-30",
+          "similarity": 0.785
+        },
+        {
+          "slug": "tariff-uncertainties-pt-5-the-big-one-will-it-cause-a-recession",
+          "title": "Tariff Uncertainties, Pt 5: The Big One – Will It Cause A Recession?",
+          "date": "2025-07-17",
+          "similarity": 0.759
+        },
+        {
+          "slug": "tariff-uncertainties-part-4-a-little-qa-trump-trade-china",
+          "title": "Tariff Uncertainties, Part 4: A Little Q&A (Trump, Trade, China)",
+          "date": "2025-05-31",
+          "similarity": 0.646
+        }
+      ],
+      "label": "Tariff / Tariffs / Recession"
+    },
+    {
+      "id": 8,
+      "size": 14,
+      "keywords": [
+        "ma",
+        "ant",
+        "jack",
+        "alibaba",
+        "jack ma",
+        "chinese",
+        "china",
+        "company",
+        "value",
+        "video",
+        "ipo",
+        "fintech",
+        "beijing",
+        "business",
+        "ant group"
+      ],
+      "representative_articles": [
+        {
+          "slug": "jack-ma-reappears-but-what-does-the-market-see",
+          "title": "Jack Ma Reappears –  But What Does The Market See?",
+          "date": "2021-01-22",
+          "similarity": 0.816
+        },
+        {
+          "slug": "the-sad-end-of-jack-ma-inc",
+          "title": "The Sad End Of Jack Ma Inc.",
+          "date": "2021-06-07",
+          "similarity": 0.803
+        },
+        {
+          "slug": "beijings-jack-ma-kabuki-play-continues-is-alibaba-a-value-play",
+          "title": "Beijing’s Jack Ma Kabuki Play Continues... Is Alibaba A Value Play?",
+          "date": "2021-10-31",
+          "similarity": 0.788
+        },
+        {
+          "slug": "jack-mas-hostage-video-fake-news-the-old-fashioned-way",
+          "title": "Jack Ma’s Hostage Video – Fake News, The Old-Fashioned Way",
+          "date": "2021-01-20",
+          "similarity": 0.769
+        },
+        {
+          "slug": "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming",
+          "title": "Why China Stepped On The Ant Group – (Part 1) A Bubble Looming",
+          "date": "2020-11-08",
+          "similarity": 0.758
+        }
+      ],
+      "label": "Ma / Ant / Jack"
     }
   ],
   "articles": [
@@ -497,7 +497,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/archive/",
       "word_count": 267,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "how-covid-19-will-change-finance-fear-federalism-and-fixed-income",
@@ -506,7 +506,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/04/13/how-covid-19-will-change-finance-fear-federalism-and-fixed-income/",
       "word_count": 1720,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "how-covid-19-will-change-finance-ford-the-fed-and-the-bond-market",
@@ -514,8 +514,8 @@
       "date": "2020-04-21",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/04/21/how-covid-19-will-change-the-financial-world-ford-the-fed-and-the-bond-market/",
       "word_count": 2097,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit",
@@ -524,7 +524,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/04/27/how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit/",
       "word_count": 2058,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "whatever-it-takes-or-whatever-germany-allows",
@@ -533,7 +533,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/05/05/whatever-it-takes-or-whatever-germany-allows/",
       "word_count": 1901,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "does-inflation-still-exist-does-anyone-really-know",
@@ -541,8 +541,8 @@
       "date": "2020-05-20",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/05/20/does-inflation-still-exist-does-anyone-really-know/",
       "word_count": 1997,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "gradually-then-suddenly-clarity-comes-to-the-eu",
@@ -551,7 +551,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/05/24/gradually-then-suddenly-clarity-comes-to-the-eu/",
       "word_count": 1313,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "europes-hamiltonian-moment-what-is-it-really",
@@ -560,7 +560,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/05/26/europes-hamiltonian-moment--what-is-it-really/",
       "word_count": 1804,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
@@ -568,8 +568,8 @@
       "date": "2020-05-29",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/05/29/carthage-must-be-destroyed----or---will-covid-19-kill-huawei/",
       "word_count": 1494,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "the-other-epidemic-a-cluster-of-historic-blunders-exhibit-1-the-saudirussia-oil-",
@@ -577,8 +577,8 @@
       "date": "2020-06-03",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/06/03/the-other-epidemic-a-cluster-of-historic-blunders---exhibit-1-the-saudirussia-oil-price-war/",
       "word_count": 1912,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "huawei-is-happy-with-crappy-why-are-their-customers",
@@ -586,8 +586,8 @@
       "date": "2020-06-04",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/06/04/huawei-is-happy-with-crappy--why-are-their-customers/",
       "word_count": 1178,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "how-does-huawei-acquire-customers-it-buys-them-with-cheap-credit",
@@ -595,8 +595,8 @@
       "date": "2020-06-06",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/06/06/how-does-huawei-acquire-customers-mostly-it-buys-them/",
       "word_count": 1412,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "george-floyd-robert-e-lee-blm-global-and-the-economics-of-diversity",
@@ -605,7 +605,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/06/25/george-floyd-robert-e-lee-blm-global--and-the-economics-of-diversity/",
       "word_count": 2803,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-hierarchy-of-financial-superpowers-whos-really-on-top",
@@ -613,8 +613,8 @@
       "date": "2020-06-29",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/06/29/the-hierarchy-of-financial-superpowers--whos-really-on-top/",
       "word_count": 2446,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "the-fed-doesnt-just-print-money-it-also-prints-alpha",
@@ -623,7 +623,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/07/06/the-fed-doesnt-just-print-money-it-also-prints-alpha/",
       "word_count": 2434,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
@@ -632,7 +632,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/07/12/5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who/",
       "word_count": 2281,
       "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "the-hong-kong-crackdown-is-a-financial-disaster-for-china-is-it-time-to-fire-the",
@@ -640,8 +640,8 @@
       "date": "2020-07-19",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/07/19/the-hong-kong-crackdown-is-a-financial-disaster-for-china-is-it-time-to-fire-the-ceo/",
       "word_count": 2113,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "how-huawei-could-save-itself-a-five-point-plan",
@@ -649,8 +649,8 @@
       "date": "2020-07-23",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/07/23/how-huawei-could-save-itself-a-five-point-plan/",
       "word_count": 2241,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "is-the-uk-ban-on-huawei-the-endgame-for-free-trade",
@@ -658,8 +658,8 @@
       "date": "2020-07-24",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/07/24/is-the-uk-ban-on-huawei-the-endgame-for-free-trade/",
       "word_count": 1345,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "intel-nvidia-et-al-and-american-semiconductor-hegemony",
@@ -667,8 +667,8 @@
       "date": "2020-08-02",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/08/02/intel-nvidia-et-al-and-american-semiconductor-hegemony/",
       "word_count": 1426,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
@@ -676,8 +676,8 @@
       "date": "2020-08-09",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/08/09/a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance/",
       "word_count": 1901,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "what-happens-if-chinese-firms-are-kicked-out-of-the-us-stock-market",
@@ -685,8 +685,8 @@
       "date": "2020-08-11",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/08/11/what-happens-if-chinese-firms-are-kicked-out-of-the-us-stock-market/",
       "word_count": 2665,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "why-do-chinese-companies-list-their-shares-in-new-york",
@@ -694,8 +694,8 @@
       "date": "2020-08-14",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/08/14/why-do-chinese-companies-list-their-shares-in-new-york/",
       "word_count": 1784,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "a-strange-new-bubble-in-chinese-a-shares-a-is-for-arbitrage",
@@ -703,8 +703,8 @@
       "date": "2020-08-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/08/30/a-strange-new-bubble-in-chinese-a-shares-a-is-for-arbitrage/",
       "word_count": 2505,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "the-real-warren-buffett-anomaly-and-how-to-profit-from-it",
@@ -712,8 +712,8 @@
       "date": "2020-09-13",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/09/13/the-real-warren-buffett-anomaly-and-how-to-profit-from-it/",
       "word_count": 3030,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "the-stock-split-anomaly-how-apple-tesla-created-powerful-alpha-last-month",
@@ -721,8 +721,8 @@
       "date": "2020-09-21",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/09/21/the-stock-split-anomaly-how-apple-tesla-created-powerful-alpha-last-month/",
       "word_count": 1777,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
@@ -730,8 +730,8 @@
       "date": "2020-09-26",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/09/26/after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too/",
       "word_count": 1898,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "the-european-unions-next-step-a-hamiltonian-commonwealth",
@@ -740,7 +740,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/09/28/the-european-unions-next-step-a-hamiltonian-commonwealth/",
       "word_count": 1838,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-small-investors-only-advantage-and-how-to-capture-it",
@@ -748,8 +748,8 @@
       "date": "2020-09-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/09/30/the-small-investors-only-advantage--and-how-to-capture-it/",
       "word_count": 1400,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "buffett-takes-on-japan-but-does-value-still-exist",
@@ -757,8 +757,8 @@
       "date": "2020-10-05",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/10/05/buffett-takes-on-japan-but-does-value-still-exist/",
       "word_count": 2224,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "will-electoral-chaos-wreck-the-market",
@@ -767,7 +767,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/10/12/will-electoral-chaos-wreck-the-market/",
       "word_count": 1490,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "is-the-stock-market-at-risk-from-another-contested-election",
@@ -775,8 +775,8 @@
       "date": "2020-10-16",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/10/16/is-the-stock-market-at-risk-from-another-contested-election/",
       "word_count": 1885,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "the-presidential-election-cycle-and-the-stock-market-a-classic-calendar-anomaly",
@@ -784,8 +784,8 @@
       "date": "2020-10-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/10/30/the-presidential-election-cycle-and-the-stock-market-a-classic-calendar-anomaly/",
       "word_count": 1595,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "the-american-election-calendar-drives-foreign-stock-markets-too",
@@ -794,7 +794,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/10/31/the-american-election-calendar-drives-foreign-stock-markets-too/",
       "word_count": 1205,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming",
@@ -802,8 +802,8 @@
       "date": "2020-11-08",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/11/08/why-china-stepped-on-the-ant-group-part-1-a-bubble-looming/",
       "word_count": 1796,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "why-china-stopped-the-ant-groups-ipo-part-2-ants-dangerous-business-model",
@@ -811,8 +811,8 @@
       "date": "2020-11-16",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/11/16/why-china-stopped-the-ant-groups-ipopart-2-ants-dangerous-business-model/",
       "word_count": 2178,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
@@ -820,8 +820,8 @@
       "date": "2020-11-21",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/11/21/ants-botched-ipopart-3-the-regulators-performed-a-radical-value-ectomy/",
       "word_count": 2518,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "the-ant-group-part-4-fintech-or-bank-why-it-matters",
@@ -829,8 +829,8 @@
       "date": "2020-11-27",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/11/27/the-ant-group-part-4-fintech-or-bank-why-it-matters/",
       "word_count": 1412,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "chinas-ipo-problem-why-cant-shanghai-run-a-public-offering",
@@ -838,8 +838,8 @@
       "date": "2020-11-29",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/11/29/chinas-ipo-problem-why-cant-shanghai-run-a-public-offering/",
       "word_count": 1588,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "salesforce-to-buy-slack-a-case-study-in-value-destruction-part-1",
@@ -847,8 +847,8 @@
       "date": "2020-12-09",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/12/09/salesforce-to-buy-slack--a-case-study-in-value-destruction-part-1/",
       "word_count": 1640,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
@@ -856,8 +856,8 @@
       "date": "2020-12-16",
       "url": "https://www.forbes.com/sites/georgecalhoun/2020/12/16/a-check-on-market-sentiment-has-the-pandemic-changed-the-signal/",
       "word_count": 2500,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "will-tesla-break-the-sp-500part-2-the-mechanics-of-market-turmoil",
@@ -865,8 +865,8 @@
       "date": "2021-01-04",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/01/04/will-tesla-break-the-sp-500part-2--the-mechanics-of-market-turmoil/",
       "word_count": 2354,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "will-tesla-break-the-sp500-pt-3-did-the-way-it-was-added-help-create-a-bubble",
@@ -874,8 +874,8 @@
       "date": "2021-01-10",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/01/10/will-tesla-break-the-sp500-pt-3--did-the-way-it-was-added-help-create-a-bubble/",
       "word_count": 1989,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "financial-regulation-chinese-style-and-where-is-jack-ma",
@@ -883,8 +883,8 @@
       "date": "2021-01-19",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/01/19/financial-regulation-chinese-style-and-where-is-jack-ma/",
       "word_count": 1851,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "jack-mas-hostage-video-fake-news-the-old-fashioned-way",
@@ -892,8 +892,8 @@
       "date": "2021-01-20",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/01/20/jack-mas-hostage-video-fake-news-the-old-fashioned-way/",
       "word_count": 1168,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "jack-ma-reappears-but-what-does-the-market-see",
@@ -901,8 +901,8 @@
       "date": "2021-01-22",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/01/22/jack-ma-reappears--but-what-does-the-market-see/",
       "word_count": 1128,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "will-tesla-break-the-sp-500-pt-4-managing-insane-trading-volume",
@@ -910,8 +910,8 @@
       "date": "2021-01-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/01/30/will-tesla-break-the-sp-500-pt-4--managing-insane-trading-volume/",
       "word_count": 1869,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "gamestop-the-screenplay-5-hollywood-projects-3-competing-morality-tales",
@@ -919,8 +919,8 @@
       "date": "2021-02-06",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/02/06/gamestop-the-screenplay-5-hollywood-projects-3-competing-morality-tales/",
       "word_count": 2050,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed",
@@ -928,8 +928,8 @@
       "date": "2021-02-17",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/02/17/gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed/",
       "word_count": 1692,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "kill-chicken-scare-monkey-杀鸡儆猴-beijings-philosophy-of-regulation-wont-work",
@@ -937,8 +937,8 @@
       "date": "2021-02-22",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/02/22/kill-chicken-scare-monkey---beijings-philosophy-of-regulation-wont-work/",
       "word_count": 2074,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "gamestopgamestonk-has-nothing-to-do-with-the-madness-of-crowds",
@@ -946,8 +946,8 @@
       "date": "2021-03-05",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/03/05/gamestopgamestonk-has-nothing-to-do-with-the-madness-of-crowds/",
       "word_count": 2278,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "gamestop-the-second-surge-anatomy-of-a-gamma-swarm",
@@ -955,8 +955,8 @@
       "date": "2021-03-10",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/03/10/gamestop-the-second-surgeanatomy-of-a-gamma-swarm/",
       "word_count": 2464,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "gamestop-were-the-short-sellers-routed-does-it-matter-beware-the-gamma",
@@ -964,8 +964,8 @@
       "date": "2021-03-19",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/03/19/gamestop-were-the-short-sellers-routed-does-it-matter-beware-the-gamma/",
       "word_count": 2553,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "media-negativity-is-the-bond-rout-real-should-we-panic-over-inflation",
@@ -973,8 +973,8 @@
       "date": "2021-03-28",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/03/28/media-negativity-is-the-bond-rout-real-should-we-panic-over-inflation/",
       "word_count": 1858,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-new-inflation-scare-is-the-economy-really-in-danger",
@@ -982,8 +982,8 @@
       "date": "2021-03-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/03/31/the-new-inflation-scare-is-the-economy-really-in-danger/",
       "word_count": 2216,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "what-are-the-true-fundamentals-behind-the-treasury-bond-rout",
@@ -991,8 +991,8 @@
       "date": "2021-04-08",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/04/08/what-are-the-true-fundamentals-behind-the-treasury-bond-rout/",
       "word_count": 1717,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-inflation-scare-doesnt-match-reality",
@@ -1000,8 +1000,8 @@
       "date": "2021-05-01",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/05/01/the-inflation-scare-doesnt-match-reality/",
       "word_count": 1539,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "commodity-price-increases-do-not-create-inflation",
@@ -1009,8 +1009,8 @@
       "date": "2021-05-05",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/05/05/commodity-price-increases-do-not-create-inflation/",
       "word_count": 1893,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
@@ -1019,7 +1019,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/05/10/janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl/",
       "word_count": 2375,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-inflation-bump-is-not-real-it-is-a-statistical-artifact",
@@ -1027,8 +1027,8 @@
       "date": "2021-05-12",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/05/12/the-inflation-bump-is-not-real-it-is-a-statistical-artifact/",
       "word_count": 1402,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "the-inflation-figures-are-grossly-inflated-heres-how",
@@ -1036,8 +1036,8 @@
       "date": "2021-05-22",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/05/22/the-inflation-figures-are-grossly-inflated--heres-how/",
       "word_count": 2125,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "the-media-is-trying-to-rebrand-the-recovery-as-inflation-pressure",
@@ -1045,8 +1045,8 @@
       "date": "2021-05-26",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/05/26/the-media-is-trying-to-rebrand-the-recovery-as-inflation-pressure/",
       "word_count": 1719,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "covid-19-testing-free-with-insurance-a-new-form-of-health-care-fraud",
@@ -1055,7 +1055,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/06/03/covid-19-testing-free-with-insurance-a-new-form-of-health-care-fraud/",
       "word_count": 1970,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-sad-end-of-jack-ma-inc",
@@ -1063,8 +1063,8 @@
       "date": "2021-06-07",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/06/07/the-sad-end-of-jack-ma-inc/",
       "word_count": 1542,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "get-ready-for-more-inflation-panic-porn-the-may-cpi-release",
@@ -1072,8 +1072,8 @@
       "date": "2021-06-09",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/06/09/get-ready-for-more-inflation-panic-porn--the-may-cpi-release/",
       "word_count": 1326,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "inflation-the-media-screams-but-the-market-is-unfazed",
@@ -1081,8 +1081,8 @@
       "date": "2021-06-20",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/06/20/inflation--the-media-screams-but-the-market-is-unfazed/",
       "word_count": 2312,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "what-really-happened-to-jack-ma",
@@ -1090,8 +1090,8 @@
       "date": "2021-06-24",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/06/24/what-really-happened-to-jack-ma/",
       "word_count": 2019,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "what-is-the-bond-market-telling-us-now-maybe-nothing-at-all",
@@ -1099,8 +1099,8 @@
       "date": "2021-07-10",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/07/10/what-is-the-bond-market-telling-us-now-maybe-nothing-at-all/",
       "word_count": 1456,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "there-is-no-inflation-the-june-cpi-headline-head-fake",
@@ -1108,8 +1108,8 @@
       "date": "2021-07-14",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/07/14/there-is-no-inflation-the-june-cpi-headline-head-fake/",
       "word_count": 1247,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "didi-means-war-a-financial-cold-war-with-china",
@@ -1117,8 +1117,8 @@
       "date": "2021-07-19",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/07/19/didi-means-war--a-financial-cold-war-with-china/",
       "word_count": 2411,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "suggested-reading-a-world-without-work-by-david-susskind-part-1",
@@ -1127,7 +1127,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/07/28/suggested-reading-a-world-without-work-by-david-susskind-part-1/",
       "word_count": 1834,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "review-of-a-world-without-work-part-2-what-doesnt-work",
@@ -1136,7 +1136,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/07/31/review-of-a-world-without-work-part-2--what-doesnt--work/",
       "word_count": 1227,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "beijing-embraces-moral-hazard-the-huarong-bailout-was-the-right-move",
@@ -1144,8 +1144,8 @@
       "date": "2021-08-23",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/08/23/beijing-embraces-moral-hazard--the-huarong-bailout-was-the-right-move/",
       "word_count": 2672,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "can-the-euro-survive-the-progressive-critique-joseph-stiglitz-part-1",
@@ -1154,7 +1154,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/08/25/can-the-euro-survive-the-progressive-critique-joseph-stiglitz-part-1/",
       "word_count": 1681,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "how-not-to-think-about-the-euro-joseph-stiglitz-part-2",
@@ -1163,7 +1163,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/08/27/how-not-to-think-about-the-euro-joseph-stiglitz-part-2/",
       "word_count": 930,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "why-a-liberal-arts-education-is-the-best-foundation-for-a-career-in-finance",
@@ -1172,7 +1172,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/08/30/why-a-liberal-arts-education-is-the-best-foundation-for-a-career-in-finance/",
       "word_count": 2271,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "jackson-hole-the-federal-reserve-does-shark-week-for-the-markets",
@@ -1181,7 +1181,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/08/31/jackson-hole-the-federal-reserve-does-shark-week-for-the-markets/",
       "word_count": 1685,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "war-with-china-the-economic-factor-that-could-trigger-it",
@@ -1189,8 +1189,8 @@
       "date": "2021-09-12",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/09/12/war-with-china-the-economic-factor-that-could-trigger-it/",
       "word_count": 1813,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
@@ -1199,7 +1199,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/09/23/tapering-talking-tightening-the-federal-reserves-masterful-messaging/",
       "word_count": 2480,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-huawei-hostage-crisis-is-not-over-it-has-escalated",
@@ -1207,8 +1207,8 @@
       "date": "2021-09-27",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/09/27/the-huawei-hostage-crisis-is-not-over-it-has-escalated/",
       "word_count": 1921,
-      "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_id": 0,
+      "cluster_label": "Huawei / Chinese / Pcaob"
     },
     {
       "slug": "why-china-probably-wont-go-to-war-over-taiwans-semiconductor-riches",
@@ -1216,8 +1216,8 @@
       "date": "2021-09-29",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/09/29/why-china-probably-wont-go-to-war-over-taiwans-semiconductor-riches/",
       "word_count": 1983,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-semiconductor-scoreboard-part-1-the-basic-value-chain-who-adds-the-value",
@@ -1225,8 +1225,8 @@
       "date": "2021-09-30",
       "url": "http://www.forbes.com/sites/georgecalhoun/2021/09/30/the-semiconductor-scoreboard-part-1-the-basic-value-chain-and-the-value-added/",
       "word_count": 1104,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "which-companies-add-the-most-value-in-the-semiconductor-industry-part-1",
@@ -1234,8 +1234,8 @@
       "date": "2021-09-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/09/30/the-semiconductor-scoreboard-part-1-the-basic-value-chain-and-the-value-added/",
       "word_count": 806,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-us-still-dominates-in-semiconductors-china-is-vulnerable-pt-2",
@@ -1243,8 +1243,8 @@
       "date": "2021-10-11",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/10/11/the-us-still-dominates-in-semiconductors-china-is-vulnerable-pt-2/",
       "word_count": 1726,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-latest-jack-ma-sighting-is-it-for-real",
@@ -1252,8 +1252,8 @@
       "date": "2021-10-18",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/10/18/the-latest-jack-ma-sighting-is-it-for-real/",
       "word_count": 1681,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "semiconductors-more-us-leverage-more-bad-news-for-beijing-part-3",
@@ -1261,8 +1261,8 @@
       "date": "2021-10-23",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/10/23/semiconductors-more-us-leverage-more-bad-news-for-beijing-part-3/",
       "word_count": 1767,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "in-semiconductors-china-is-in-commodity-hell-part-4",
@@ -1270,8 +1270,8 @@
       "date": "2021-10-27",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/10/27/in-semiconductors-china-is-in-commodity-hell-part-4/",
       "word_count": 1824,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "beijings-jack-ma-kabuki-play-continues-is-alibaba-a-value-play",
@@ -1279,8 +1279,8 @@
       "date": "2021-10-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/10/31/beijings-jack-ma-kabuki-play-continues-is-alibaba-a-value-play/",
       "word_count": 1789,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "alibaba-is-a-spring-loaded-value-play-ready-to-explode",
@@ -1288,8 +1288,8 @@
       "date": "2021-11-07",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/11/07/alibaba-is-a-spring-loaded-value-play-ready-to-explode/",
       "word_count": 1593,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "semiconductors-the-chips-act-what-it-is-part-1",
@@ -1297,8 +1297,8 @@
       "date": "2021-11-23",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/11/23/semiconductors--the-chips-act-why-it-is-what-it-is-part-1/",
       "word_count": 1549,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-chips-act-good-questions-bad-questions-bad-bets-part-2",
@@ -1306,8 +1306,8 @@
       "date": "2021-11-27",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/11/27/the-chips-act-good-questions-bad-questions-bad-bets-part-2/",
       "word_count": 1968,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "semiconductors-the-chips-act-is-it-really-necessary-part-3",
@@ -1315,8 +1315,8 @@
       "date": "2021-11-29",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/11/29/semiconductors-the-chips-act--is-it-really-necessary-part-3/",
       "word_count": 1617,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "two-pseudo-facts-about-semiconductors-that-could-distort-the-chips-act-part-4",
@@ -1324,8 +1324,8 @@
       "date": "2021-11-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/11/30/two-pseudo-facts-about-semiconductors-that-could-distort-the-chips-act/",
       "word_count": 1207,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "alibaba-update-whoops-is-this-stock-really-a-value-trap",
@@ -1333,8 +1333,8 @@
       "date": "2021-12-06",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/12/06/alibaba-update-whoops-is-this-stock-really-a-value-trap/",
       "word_count": 1913,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "will-tesla-break-the-sp-500-index-part-1",
@@ -1342,8 +1342,8 @@
       "date": "2021-12-28",
       "url": "https://www.forbes.com/sites/georgecalhoun/2021/12/28/will-tesla-break-the-sp-500-index-part-1/",
       "word_count": 2699,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "beijing-is-intentionally-underreporting-chinas-covid-death-rate-part-1",
@@ -1351,7 +1351,7 @@
       "date": "2022-01-02",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/01/02/beijing-is-intentionally-underreporting-chinas-covid-death-rate-part-1/",
       "word_count": 2043,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1360,7 +1360,7 @@
       "date": "2022-01-05",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/01/05/beijing-is-intentionally-underreporting-chinas-covid-death-rate-part-2/",
       "word_count": 2342,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1369,7 +1369,7 @@
       "date": "2022-01-11",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/01/11/part-3-anomalies-in-the-chinese-covid-data--evidence-of-manipulation/",
       "word_count": 1961,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1378,7 +1378,7 @@
       "date": "2022-01-17",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/01/17/chinas-manipulation-of-covid-data--the-two-smoking-guns/",
       "word_count": 1285,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1387,7 +1387,7 @@
       "date": "2022-01-25",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/01/25/chinas-covid-data-gaps-and-inaccuracies-new-reports-from-science-and-nature/",
       "word_count": 1892,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1396,8 +1396,8 @@
       "date": "2022-02-20",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/02/20/would-you-buy-a-used-car-from-this-economist-is-inflation-real/",
       "word_count": 2388,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "the-31-flavors-of-inflation-do-we-really-understand-these-numbers",
@@ -1405,8 +1405,8 @@
       "date": "2022-02-23",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/02/23/the-31-flavors-of-inflation-do-we-really-understand-these-numbers/",
       "word_count": 2046,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "problems-with-the-inflation-figures-the-cpi-has-a-kink-in-it",
@@ -1415,7 +1415,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/02/25/problems-with-the-inflation-figures--the-cpi-has-a-kink-in-it/",
       "word_count": 1452,
       "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "germanys-pearl-harbor-moment-the-wars-weightiest-consequence",
@@ -1424,7 +1424,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/02/27/germanys-pearl-harbor-moment-the-wars-weightiest-consequence/",
       "word_count": 1161,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "more-problems-with-inflation-coping-with-volatility",
@@ -1432,8 +1432,8 @@
       "date": "2022-02-28",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/02/28/more-problems-with-inflation-coping-with-volatility/",
       "word_count": 1363,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "alibaba-update-its-down-75-is-it-still-a-value-play",
@@ -1441,8 +1441,8 @@
       "date": "2022-06-01",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/06/01/alibaba-update-its-down-75-is-it-still-a-value-play/",
       "word_count": 1713,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 8,
+      "cluster_label": "Ma / Ant / Jack"
     },
     {
       "slug": "media-laziness-in-evaluating-economic-data-inflation-gas-prices-china-russia",
@@ -1450,8 +1450,8 @@
       "date": "2022-09-06",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/09/06/media-laziness-in-evaluating-economic-data-inflation-gas-prices-china-russia/",
       "word_count": 1979,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "chinas-covid-catastrophe-contextual-evidence-part-1-demography-economics",
@@ -1459,7 +1459,7 @@
       "date": "2022-09-12",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/09/12/chinas-covid-catastrophe-contextual-evidence-part-1-demography-economics/",
       "word_count": 1913,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1468,8 +1468,8 @@
       "date": "2022-09-18",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/09/18/the-biggest-crypto-fantasy-of-all/",
       "word_count": 1449,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-putcall-ratio-says-get-in-the-market-now",
@@ -1477,8 +1477,8 @@
       "date": "2022-09-27",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/09/27/the--putcall-ratio-says-get-in-the-market-now/",
       "word_count": 1447,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "what-is-really-driving-inflation-today",
@@ -1487,7 +1487,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/09/30/what-is-really-driving-inflation-today/",
       "word_count": 1758,
       "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "shortages-gluts-deflation-the-bottlenecks-in-the-economy-are-breaking",
@@ -1495,8 +1495,8 @@
       "date": "2022-10-03",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/10/03/shortages-gluts-deflation-the-bottlenecks-in-the-economy-are-breaking/",
       "word_count": 1846,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "the-ethics-of-crypto-sorting-out-good-intentions-and-bad-actors",
@@ -1505,7 +1505,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/10/11/the-ethics-of-crypto-sorting-out-good-intentions-and-bad-actors/",
       "word_count": 2049,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-recession-meme-is-intense-but-can-the-market-see-around-the-corner",
@@ -1513,8 +1513,8 @@
       "date": "2022-10-19",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/10/19/the-recession-meme-is-intense-but-can-the-market-see-around-the-corner/",
       "word_count": 2093,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "when-is-a-cycle-not-a-cycle-the-economist-magazine-flunks-semiconductors",
@@ -1522,8 +1522,8 @@
       "date": "2022-10-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/10/31/when-is-a-cycle-not-a-cycle-the-economist-magazine-flunks-semiconductors/",
       "word_count": 1427,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-inflation-narrative-falters-instead-we-have-gluts-now-and-soon-deflation",
@@ -1531,8 +1531,8 @@
       "date": "2022-10-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/10/31/the-inflation-narrative-falters--instead-we-have-gluts-now-and-soon--deflation/",
       "word_count": 1232,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "the-un-wisdom-of-crowds-prediction-markets-failed-their-midterm-exams",
@@ -1540,8 +1540,8 @@
       "date": "2022-11-14",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/11/14/the-un-wisdom-of-crowds-prediction-markets-failed-their-midterm-exams/",
       "word_count": 2412,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "ftx-and-esg-a-panorama-of-failed-governance-pt-1-the-internal-failures",
@@ -1550,7 +1550,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/11/21/ftx-and-esg-a-panorama-of-failed-governance-pt-1--the-internal-failures/",
       "word_count": 1559,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-putcall-ratio-of-market-sentiment-went-crazy-in-november-what-can-it-mean",
@@ -1558,8 +1558,8 @@
       "date": "2022-12-05",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/12/05/the-putcall-ratio-of-market-sentiment-went-crazy-in-november-what-can-it-mean/",
       "word_count": 1201,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "yes-todays-inflation-is-transitory-the-pundits-have-it-wrong",
@@ -1567,8 +1567,8 @@
       "date": "2022-12-11",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/12/11/yes-todays-inflation-is-transitory-the-pundits-have-it-wrong/",
       "word_count": 789,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "dissecting-the-consumer-price-index-pt-1-inflation-is-over",
@@ -1576,8 +1576,8 @@
       "date": "2022-12-14",
       "url": "http://www.forbes.com/sites/georgecalhoun/2022/12/14/dissecting-the-consumer-price-index-pt-1-inflation-is-over/",
       "word_count": 1209,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "why-the-federal-reserve-gets-inflation-wrong-and-why-monetary-policy-is-always-l",
@@ -1585,8 +1585,8 @@
       "date": "2022-12-29",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/12/29/why-the-federal-reserve-gets-inflation-wrong--and-monetary-policy-is-always-late/",
       "word_count": 1521,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "the-impact-of-chinas-zero-covid-exit-is-china-really-vaccinated",
@@ -1594,7 +1594,7 @@
       "date": "2022-12-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2022/12/31/the-impact-of-chinas-zero-covid-exit-is-china-really-vaccinated/",
       "word_count": 1219,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1604,7 +1604,7 @@
       "url": "http://www.forbes.com/sites/georgecalhoun/2023/01/17/the-federal-reserve-has-an-egg-problem--and-a-chicken-and-egg-problem/",
       "word_count": 1545,
       "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "is-inflation-created-by-corporate-greed-evidence-from-the-current-egg-flation-ep",
@@ -1612,8 +1612,8 @@
       "date": "2023-01-21",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/01/21/is-inflation-created-by-corporate-greed-evidence-from-the-current-egg-flation-episode/",
       "word_count": 2062,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
@@ -1621,8 +1621,8 @@
       "date": "2023-01-28",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/01/28/a-deflation-alert-hidden-in-the-latest-consumer-price-indicators/",
       "word_count": 1569,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "the-egg-crisis-another-pseudo-inflation-phenomenon",
@@ -1631,7 +1631,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/02/05/the-egg-crisis--another-pseudo-inflation-phenomenon/",
       "word_count": 2614,
       "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "what-is-transitory-inflation-1-the-facts",
@@ -1639,8 +1639,8 @@
       "date": "2023-03-06",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/03/06/what-is-transitory-inflation-1-the-facts/",
       "word_count": 2340,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "what-is-transitory-inflation-2-the-politics",
@@ -1648,8 +1648,8 @@
       "date": "2023-03-16",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/03/16/what-is-transitory-inflation-2-the-politics/",
       "word_count": 1519,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "chinas-covid-exit-wave-2-is-it-over",
@@ -1657,7 +1657,7 @@
       "date": "2023-03-19",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/03/19/chinas-covid-exit-wave-2-is-it-over/",
       "word_count": 1348,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1666,7 +1666,7 @@
       "date": "2023-03-27",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/03/27/chinas-covid-exit-wave-3-what-other-countries-zero-covid-exits-show/",
       "word_count": 2195,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1675,7 +1675,7 @@
       "date": "2023-03-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/03/31/chinas-covid-exit-wave-4-flattening-the-curve/",
       "word_count": 1538,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1684,8 +1684,8 @@
       "date": "2023-04-18",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/04/18/the-bias-that-has-compromised-elite-science-reporting-on-the-covid-origins-story/",
       "word_count": 2048,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-long-and-variable-lag-a-dangerous-monetary-policy-myth",
@@ -1693,8 +1693,8 @@
       "date": "2023-07-08",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/07/08/the-long-and-variable-lag--a-dangerous-monetary-policy-myth/",
       "word_count": 1388,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage",
@@ -1702,8 +1702,8 @@
       "date": "2023-07-17",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/07/17/does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage/",
       "word_count": 1817,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "chinas-covid-catastrophe-5-the-unvaxxed-elderly-are-a-deadly-accelerant",
@@ -1711,7 +1711,7 @@
       "date": "2023-08-01",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/08/01/chinas-covid-catastrophe-5-the-unvaxxed-elderly-are-a-deadly-accelerant/",
       "word_count": 1650,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1720,8 +1720,8 @@
       "date": "2023-08-09",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/08/09/the-case-for-intel-an-illustration-of-the-value-investing-mindset/",
       "word_count": 3277,
-      "cluster_id": 0,
-      "cluster_label": "Semiconductor / Industry / Chips"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-flawed-cpi-the-fallacy-of-year-over-year-inflation-reporting",
@@ -1729,8 +1729,8 @@
       "date": "2023-09-18",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/09/18/the-flawed-cpi-the-fallacy-of-year-over-year-inflation-reporting/",
       "word_count": 2249,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "what-is-structural-inflation-pt-1-a-compelling-case-study",
@@ -1738,8 +1738,8 @@
       "date": "2023-09-24",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/09/24/what-is-structural-inflation-pt-1-a-compelling-case-study/",
       "word_count": 2249,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "inflation-is-over-what-comes-next",
@@ -1747,8 +1747,8 @@
       "date": "2023-10-07",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/10/07/inflation-is-over--what-comes-next/",
       "word_count": 1862,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "decoding-the-inflation-signals-how-to-read-and-correct-the-latest-cpi-figure",
@@ -1756,8 +1756,8 @@
       "date": "2023-10-13",
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/10/13/decoding-the-inflation-signals-how-to-read-and-correct-the-latest-cpi-figure/",
       "word_count": 1002,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "the-market-fears-the-fed-more-than-hamas",
@@ -1766,7 +1766,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/11/08/the-market-fears-the-fed-more-than-hamas/",
       "word_count": 1758,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve",
@@ -1775,7 +1775,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2023/11/08/why-the-stock-markets-greatest-fear-is-the-federal-reserve/",
       "word_count": 2608,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-verdict-on-the-2021-2023-inflation-transitory-on-all-counts",
@@ -1783,8 +1783,8 @@
       "date": "2024-02-05",
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/02/05/the-verdict-on-the-2021-2023-inflation--transitory-on-all-counts/",
       "word_count": 1338,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "inflation-is-a-fever-is-it-a-common-cold-or-economic-leukemia",
@@ -1792,8 +1792,8 @@
       "date": "2024-02-13",
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/02/13/inflation-is-a-fever--is-it-a-common-cold-or-economic-leukemia/",
       "word_count": 2154,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "inflation-is-a-fever-is-it-as-mild-as-a-common-cold-or-something-more-serious",
@@ -1801,8 +1801,8 @@
       "date": "2024-02-13",
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/02/13/inflation-is-a-fever-is-it-as-mild-as-a-common-cold-or-something-more-serious/",
       "word_count": 2222,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "the-feds-two-pronged-monetary-blitzkrieg-pt-1-surveying-the-damage",
@@ -1811,7 +1811,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/03/07/the-feds-2-pronged-monetary-blitzkrieg-pt-1--surveying-the-damage/",
       "word_count": 1350,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "collateral-damage-from-fed-policy-part-2-a-broken-housing-market",
@@ -1820,7 +1820,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/03/13/collateral-damage-from-fed-policy-part-2-a-broken-housing-market/",
       "word_count": 2469,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg",
@@ -1829,7 +1829,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/03/26/collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg/",
       "word_count": 2396,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-1-the-",
@@ -1837,7 +1837,7 @@
       "date": "2024-05-04",
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/05/04/the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-1-the-cover-up/",
       "word_count": 2555,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1846,7 +1846,7 @@
       "date": "2024-05-12",
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/05/12/the-missing-factor-in-explanations-of-chinas-economic-distress-covid---part-2-estimating-the-true-death-toll/",
       "word_count": 1899,
-      "cluster_id": 7,
+      "cluster_id": 5,
       "cluster_label": "Covid / China / Mortality"
     },
     {
@@ -1856,7 +1856,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/09/26/the-feds-rate-cut--a-soft-landing--or-fake-news/",
       "word_count": 2225,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "update-on-interest-rates-is-the-federal-reserve-shooting-blanks",
@@ -1865,7 +1865,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/10/07/update-on-interest-rates-is-the-federal-reserve-shooting-blanks/",
       "word_count": 1211,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "prediction-markets-how-reliable-are-they-really-part-1",
@@ -1873,8 +1873,8 @@
       "date": "2024-10-23",
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/10/23/prediction-markets-how-reliable-are-they-really-part-1/",
       "word_count": 2132,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     },
     {
       "slug": "is-price-gouging-real-whos-doing-it-is-it-driving-inflation",
@@ -1882,8 +1882,8 @@
       "date": "2024-11-14",
       "url": "https://www.forbes.com/sites/georgecalhoun/2024/11/14/is-price-gouging-real-whos-doing-it-is-it-driving-inflation/",
       "word_count": 2824,
-      "cluster_id": 3,
-      "cluster_label": "Inflation / Cpi / Fed"
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
     },
     {
       "slug": "is-chinas-economy-entering-historical-garbage-time-part-1",
@@ -1891,8 +1891,8 @@
       "date": "2025-01-27",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/01/27/is-chinas-economy-entering-historical-garbage-time--part-1/",
       "word_count": 2176,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "chinas-economic-problem-isnt-just-japanification-it-may-be-worse",
@@ -1900,8 +1900,8 @@
       "date": "2025-02-06",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/02/06/chinas-economic-problem-isnt-just-japanification--it-may-be-worse/",
       "word_count": 1622,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "chinas-economic-crisis-is-tracking-japans-downturn-in-the-1990s",
@@ -1909,8 +1909,8 @@
       "date": "2025-02-15",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/02/15/chinas-economic-crisis-is-tracking-japans-downturn-in-the-1990s/",
       "word_count": 1708,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "universities-face-a-reckoning-over-federal-rd-funding-pt-1",
@@ -1919,7 +1919,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/02/26/universities-face-a--reckoning-over-federal-rd-funding-pt-1/",
       "word_count": 1825,
       "cluster_id": 2,
-      "cluster_label": "Huawei / Technology / Eu"
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "tariffs-first-consider-the-certainties",
@@ -1927,8 +1927,8 @@
       "date": "2025-04-11",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/04/11/tariffs-first-consider-the-certainties/",
       "word_count": 2147,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 7,
+      "cluster_label": "Tariff / Tariffs / Recession"
     },
     {
       "slug": "tariff-uncertainties-part-2-the-link-to-inflation",
@@ -1936,8 +1936,8 @@
       "date": "2025-04-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/04/30/tariff-uncertainties--part-2-the-link-to-inflation/",
       "word_count": 3138,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 7,
+      "cluster_label": "Tariff / Tariffs / Recession"
     },
     {
       "slug": "tariff-uncertainties-part-3-the-bond-markets",
@@ -1945,8 +1945,8 @@
       "date": "2025-05-25",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/05/25/tariff-uncertainties-part-3-the-bond-markets/",
       "word_count": 3193,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "tariff-uncertainties-part-4-a-little-qa-trump-trade-china",
@@ -1954,8 +1954,8 @@
       "date": "2025-05-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/05/31/tariff-uncertainties-part-4-a-little-qa/",
       "word_count": 1767,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 7,
+      "cluster_label": "Tariff / Tariffs / Recession"
     },
     {
       "slug": "tariff-uncertainties-pt-5-the-big-one-will-it-cause-a-recession",
@@ -1963,8 +1963,8 @@
       "date": "2025-07-17",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/07/17/tariff-uncertainties-pt-5-the-big-one--will-it-cause-a-recession/",
       "word_count": 2360,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 7,
+      "cluster_label": "Tariff / Tariffs / Recession"
     },
     {
       "slug": "the-false-promises-of-economic-forecasting-newly-exposed-by-the-tariff-whiplash",
@@ -1972,8 +1972,8 @@
       "date": "2025-07-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/07/30/the-false-promises-of-economic-forecasting-newly-exposed-by-the-tariff-whiplash/",
       "word_count": 2171,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 7,
+      "cluster_label": "Tariff / Tariffs / Recession"
     },
     {
       "slug": "a-long-overdue-reckoning-for-the-bureau-of-labor-statistics",
@@ -1981,8 +1981,8 @@
       "date": "2025-08-13",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/08/13/a-long-overdue-reckoning-for-the-bureau-of-labor-statistics/",
       "word_count": 1888,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "will-the-fed-cut-interest-rates-does-it-matter-recent-history-says-no",
@@ -1991,7 +1991,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/08/28/will-the-fed-cut-interest-rates-does-it-matter-recent-history-says-no/",
       "word_count": 1922,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-tariff-scorecard-did-we-miss-the-apocalypse-or-was-it-just-postponed",
@@ -1999,8 +1999,8 @@
       "date": "2025-09-07",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/09/07/the-tariff-scorecard-did-we-miss-the-apocalypse-or-was-it-just-postponed/",
       "word_count": 2681,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 7,
+      "cluster_label": "Tariff / Tariffs / Recession"
     },
     {
       "slug": "the-case-against-quarterly-reporting-by-public-companies-part-1-the-fundamentals",
@@ -2008,8 +2008,8 @@
       "date": "2025-11-02",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/11/02/the-case-against-quarterly-reporting-by-public-companies-part-1-the-fundamentals/",
       "word_count": 2530,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-case-against-quarterly-reporting-part-2-the-dysfunctional-earnings-game",
@@ -2017,8 +2017,8 @@
       "date": "2025-11-30",
       "url": "https://www.forbes.com/sites/georgecalhoun/2025/11/30/the-case-against-quarterly-reporting--part-2-the-earnings-game/",
       "word_count": 1823,
-      "cluster_id": 5,
-      "cluster_label": "Tesla / Shares / Price"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "make-venezuela-great-again-pt-1-what-happened-the-rise-and-fall",
@@ -2026,8 +2026,8 @@
       "date": "2026-02-02",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/02/02/make-venezuela-great-again-pt-1-what-happened--the-rise-and-fall/",
       "word_count": 1682,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "venezuela-great-again-pt-2-the-inevitability-of-a-failed-petrostate",
@@ -2035,8 +2035,8 @@
       "date": "2026-02-24",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/02/24/venezuela-great-again-pt-2-the-inevitability-of-a-failed-petrostate/",
       "word_count": 2902,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "hedge-funds-got-clipped-by-epic-fury-they-forgot-to-hedge",
@@ -2044,8 +2044,8 @@
       "date": "2026-03-20",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/03/20/hedge-funds-got-clipped-by-epic-fury-they-forgot-to-hedge/",
       "word_count": 2330,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "to-price-in-hormuz-markets-must-recognize-two-economic-risks",
@@ -2053,8 +2053,8 @@
       "date": "2026-04-01",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/04/01/to-price-in-hormuz-markets-must-recognize-two-economic-risks/",
       "word_count": 2151,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "is-there-price-gouging-in-the-gasoline-market",
@@ -2062,8 +2062,8 @@
       "date": "2026-04-23",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/04/23/is-there-price-gouging-in-the-gasoline-market/",
       "word_count": 1377,
-      "cluster_id": 1,
-      "cluster_label": "Tariff / Tariffs / Egg"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "who-won-the-xitrump-summit",
@@ -2071,8 +2071,8 @@
       "date": "2026-05-25",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/05/25/who-won-the-xitrump-summit/",
       "word_count": 2087,
-      "cluster_id": 4,
-      "cluster_label": "Ma / Ant / China"
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
     },
     {
       "slug": "the-oil-market-canceled-the-hormuz-crisis-before-the-ceasefire",
@@ -2080,8 +2080,8 @@
       "date": "2026-06-18",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/06/18/the-oil-market-canceled-the-hormuz-crisis--even-before-the-ceasefire/",
       "word_count": 1597,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "three-ways-in-which-greenspan-changed-forever-the-way-markets-work",
@@ -2090,7 +2090,7 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/06/26/three-ways-in-which-greenspan-changed-forever-the-way-markets-work/",
       "word_count": 2303,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
     },
     {
       "slug": "the-us-is-awash-in-oil-and-gasoline-so-why-are-pump-prices-so-high",
@@ -2098,8 +2098,8 @@
       "date": "2026-07-06",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/07/06/the-us-is-awash-in-oil-and-gasoline-so-why-are-pump-prices-so-high/",
       "word_count": 2003,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "is-the-us-gas-tank-running-on-empty-are-reported-shortages-real",
@@ -2107,8 +2107,8 @@
       "date": "2026-07-31",
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/07/31/is-the-us-gas-tank-running-on-empty-are-reported-shortages-real/",
       "word_count": 2107,
-      "cluster_id": 8,
-      "cluster_label": "Oil / Crude / Venezuela"
+      "cluster_id": 4,
+      "cluster_label": "Oil / Prices / Crude"
     },
     {
       "slug": "the-feds-influence-over-interest-rates-is-weakening-as-it-should",
@@ -2117,34 +2117,79 @@
       "url": "https://www.forbes.com/sites/georgecalhoun/2026/09/02/the-feds-influence-over-interest-rates-is-weakening--as-it-should/",
       "word_count": 1789,
       "cluster_id": 6,
-      "cluster_label": "Fed / Rate / Rates"
+      "cluster_label": "Fed / Rate / Bond"
+    },
+    {
+      "slug": "the-fed-is-making-another-mistake",
+      "title": "The Fed Is Making Another Mistake",
+      "date": "2026-09-19",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/09/19/the-fed-is-making-another-mistake/",
+      "word_count": 2142,
+      "cluster_id": 1,
+      "cluster_label": "Inflation / Cpi / Pce"
+    },
+    {
+      "slug": "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+      "title": "September’s Bond Market Massacre Was Caused By Monetary Policy Malpractice",
+      "date": "2026-10-22",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/10/22/septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice/",
+      "word_count": 2186,
+      "cluster_id": 6,
+      "cluster_label": "Fed / Rate / Bond"
+    },
+    {
+      "slug": "intel-is-still-too-strategic-to-fail",
+      "title": "Intel Is Still ‘Too-Strategic-To-Fail’",
+      "date": "2026-10-31",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/10/31/intel-is-still-too-strategic-to-fail/",
+      "word_count": 1273,
+      "cluster_id": 2,
+      "cluster_label": "China / Semiconductor / Industry"
+    },
+    {
+      "slug": "we-just-entered-the-financial-sweet-spot-in-the-election-cycle",
+      "title": "We Just Entered The Financial ‘Sweet Spot’ In The Election Cycle",
+      "date": "2026-11-04",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/11/04/we-just-entered-the-financial-sweet-spot-in-the-election-cycle/",
+      "word_count": 1179,
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
+    },
+    {
+      "slug": "risk-adjusted-returns-your-financial-advisors-favorite-illusion",
+      "title": "‘Risk-Adjusted Returns’ – Your Financial Advisor’s Favorite Illusion?",
+      "date": "2026-11-21",
+      "url": "https://www.forbes.com/sites/georgecalhoun/2026/11/21/risk-adjusted-returns--your-financial-advisors-favorite-illusion/",
+      "word_count": 1752,
+      "cluster_id": 3,
+      "cluster_label": "Tesla / Index / Shares"
     }
   ],
   "topic_timeline": [
     {
       "quarter": "2020-Q2",
       "counts": {
-        "0": 0,
-        "1": 0,
-        "2": 11,
+        "0": 3,
+        "1": 1,
+        "2": 6,
         "3": 1,
-        "4": 0,
+        "4": 1,
         "5": 0,
-        "6": 0,
+        "6": 1,
         "7": 0,
-        "8": 1
+        "8": 0
       },
       "total": 13
     },
     {
       "quarter": "2020-Q3",
       "counts": {
-        "0": 2,
+        "0": 6,
         "1": 0,
-        "2": 4,
-        "3": 0,
-        "4": 3,
-        "5": 5,
+        "2": 3,
+        "3": 5,
+        "4": 0,
+        "5": 0,
         "6": 1,
         "7": 0,
         "8": 0
@@ -2157,12 +2202,12 @@
         "0": 0,
         "1": 0,
         "2": 3,
-        "3": 0,
-        "4": 4,
-        "5": 5,
+        "3": 5,
+        "4": 0,
+        "5": 0,
         "6": 0,
         "7": 0,
-        "8": 0
+        "8": 4
       },
       "total": 12
     },
@@ -2170,14 +2215,14 @@
       "quarter": "2021-Q1",
       "counts": {
         "0": 0,
-        "1": 0,
-        "2": 0,
-        "3": 2,
-        "4": 4,
-        "5": 8,
-        "6": 0,
+        "1": 1,
+        "2": 1,
+        "3": 8,
+        "4": 0,
+        "5": 0,
+        "6": 1,
         "7": 0,
-        "8": 0
+        "8": 3
       },
       "total": 14
     },
@@ -2185,27 +2230,27 @@
       "quarter": "2021-Q2",
       "counts": {
         "0": 0,
-        "1": 0,
+        "1": 6,
         "2": 1,
-        "3": 8,
-        "4": 2,
+        "3": 0,
+        "4": 1,
         "5": 0,
-        "6": 1,
+        "6": 2,
         "7": 0,
-        "8": 0
+        "8": 2
       },
       "total": 12
     },
     {
       "quarter": "2021-Q3",
       "counts": {
-        "0": 4,
-        "1": 0,
-        "2": 6,
-        "3": 2,
-        "4": 2,
+        "0": 2,
+        "1": 1,
+        "2": 10,
+        "3": 0,
+        "4": 0,
         "5": 0,
-        "6": 2,
+        "6": 3,
         "7": 0,
         "8": 0
       },
@@ -2214,15 +2259,15 @@
     {
       "quarter": "2021-Q4",
       "counts": {
-        "0": 7,
+        "0": 0,
         "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 3,
-        "5": 2,
+        "2": 7,
+        "3": 1,
+        "4": 0,
+        "5": 0,
         "6": 0,
         "7": 0,
-        "8": 0
+        "8": 4
       },
       "total": 12
     },
@@ -2230,13 +2275,13 @@
       "quarter": "2022-Q1",
       "counts": {
         "0": 0,
-        "1": 0,
+        "1": 3,
         "2": 1,
-        "3": 4,
+        "3": 1,
         "4": 0,
-        "5": 0,
+        "5": 5,
         "6": 0,
-        "7": 5,
+        "7": 0,
         "8": 0
       },
       "total": 10
@@ -2248,11 +2293,11 @@
         "1": 0,
         "2": 0,
         "3": 0,
-        "4": 1,
+        "4": 0,
         "5": 0,
         "6": 0,
         "7": 0,
-        "8": 0
+        "8": 1
       },
       "total": 1
     },
@@ -2260,13 +2305,13 @@
       "quarter": "2022-Q3",
       "counts": {
         "0": 0,
-        "1": 1,
-        "2": 0,
+        "1": 2,
+        "2": 1,
         "3": 1,
         "4": 0,
-        "5": 2,
+        "5": 1,
         "6": 0,
-        "7": 1,
+        "7": 0,
         "8": 0
       },
       "total": 5
@@ -2274,15 +2319,15 @@
     {
       "quarter": "2022-Q4",
       "counts": {
-        "0": 1,
-        "1": 1,
-        "2": 2,
+        "0": 0,
+        "1": 3,
+        "2": 3,
         "3": 3,
-        "4": 0,
-        "5": 2,
+        "4": 2,
+        "5": 1,
         "6": 0,
-        "7": 1,
-        "8": 2
+        "7": 0,
+        "8": 0
       },
       "total": 12
     },
@@ -2290,13 +2335,13 @@
       "quarter": "2023-Q1",
       "counts": {
         "0": 0,
-        "1": 3,
+        "1": 5,
         "2": 0,
-        "3": 3,
-        "4": 0,
-        "5": 0,
+        "3": 0,
+        "4": 1,
+        "5": 3,
         "6": 0,
-        "7": 3,
+        "7": 0,
         "8": 0
       },
       "total": 9
@@ -2305,8 +2350,8 @@
       "quarter": "2023-Q2",
       "counts": {
         "0": 0,
-        "1": 1,
-        "2": 0,
+        "1": 0,
+        "2": 1,
         "3": 0,
         "4": 0,
         "5": 0,
@@ -2319,14 +2364,14 @@
     {
       "quarter": "2023-Q3",
       "counts": {
-        "0": 1,
-        "1": 0,
-        "2": 0,
-        "3": 4,
+        "0": 0,
+        "1": 2,
+        "2": 1,
+        "3": 0,
         "4": 0,
-        "5": 0,
-        "6": 0,
-        "7": 1,
+        "5": 1,
+        "6": 2,
+        "7": 0,
         "8": 0
       },
       "total": 6
@@ -2335,9 +2380,9 @@
       "quarter": "2023-Q4",
       "counts": {
         "0": 0,
-        "1": 0,
+        "1": 2,
         "2": 0,
-        "3": 2,
+        "3": 0,
         "4": 0,
         "5": 0,
         "6": 2,
@@ -2350,9 +2395,9 @@
       "quarter": "2024-Q1",
       "counts": {
         "0": 0,
-        "1": 0,
+        "1": 3,
         "2": 0,
-        "3": 3,
+        "3": 0,
         "4": 0,
         "5": 0,
         "6": 3,
@@ -2369,9 +2414,9 @@
         "2": 0,
         "3": 0,
         "4": 0,
-        "5": 0,
+        "5": 2,
         "6": 0,
-        "7": 2,
+        "7": 0,
         "8": 0
       },
       "total": 2
@@ -2395,11 +2440,11 @@
       "quarter": "2024-Q4",
       "counts": {
         "0": 0,
-        "1": 0,
+        "1": 1,
         "2": 0,
         "3": 1,
         "4": 0,
-        "5": 1,
+        "5": 0,
         "6": 1,
         "7": 0,
         "8": 0
@@ -2411,9 +2456,9 @@
       "counts": {
         "0": 0,
         "1": 0,
-        "2": 1,
+        "2": 4,
         "3": 0,
-        "4": 3,
+        "4": 0,
         "5": 0,
         "6": 0,
         "7": 0,
@@ -2425,13 +2470,13 @@
       "quarter": "2025-Q2",
       "counts": {
         "0": 0,
-        "1": 4,
+        "1": 0,
         "2": 0,
         "3": 0,
         "4": 0,
         "5": 0,
-        "6": 0,
-        "7": 0,
+        "6": 1,
+        "7": 3,
         "8": 0
       },
       "total": 4
@@ -2440,13 +2485,13 @@
       "quarter": "2025-Q3",
       "counts": {
         "0": 0,
-        "1": 4,
-        "2": 0,
+        "1": 0,
+        "2": 1,
         "3": 0,
         "4": 0,
         "5": 0,
         "6": 1,
-        "7": 0,
+        "7": 3,
         "8": 0
       },
       "total": 5
@@ -2455,11 +2500,11 @@
       "quarter": "2025-Q4",
       "counts": {
         "0": 0,
-        "1": 1,
-        "2": 0,
+        "1": 0,
+        "2": 2,
         "3": 0,
         "4": 0,
-        "5": 1,
+        "5": 0,
         "6": 0,
         "7": 0,
         "8": 0
@@ -2473,11 +2518,11 @@
         "1": 0,
         "2": 0,
         "3": 0,
-        "4": 0,
+        "4": 3,
         "5": 0,
         "6": 0,
         "7": 0,
-        "8": 3
+        "8": 0
       },
       "total": 3
     },
@@ -2485,14 +2530,14 @@
       "quarter": "2026-Q2",
       "counts": {
         "0": 0,
-        "1": 1,
-        "2": 0,
+        "1": 0,
+        "2": 1,
         "3": 0,
-        "4": 1,
+        "4": 3,
         "5": 0,
         "6": 1,
         "7": 0,
-        "8": 2
+        "8": 0
       },
       "total": 5
     },
@@ -2500,16 +2545,31 @@
       "quarter": "2026-Q3",
       "counts": {
         "0": 0,
-        "1": 0,
+        "1": 1,
         "2": 0,
         "3": 0,
+        "4": 2,
+        "5": 0,
+        "6": 1,
+        "7": 0,
+        "8": 0
+      },
+      "total": 4
+    },
+    {
+      "quarter": "2026-Q4",
+      "counts": {
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "3": 2,
         "4": 0,
         "5": 0,
         "6": 1,
         "7": 0,
-        "8": 2
+        "8": 0
       },
-      "total": 3
+      "total": 4
     }
   ]
 }

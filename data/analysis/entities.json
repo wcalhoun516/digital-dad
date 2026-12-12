@@ -1,10 +1,10 @@
 {
-  "total_articles_analyzed": 181,
+  "total_articles_analyzed": 186,
   "top_organizations": [
     {
       "name": "Fed",
-      "count": 538,
-      "article_count": 57,
+      "count": 581,
+      "article_count": 60,
       "articles": [
         "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
         "a-long-overdue-reckoning-for-the-bureau-of-labor-statistics",
@@ -15,7 +15,7 @@
     },
     {
       "name": "Huawei",
-      "count": 201,
+      "count": 200,
       "article_count": 16,
       "articles": [
         "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
@@ -27,8 +27,8 @@
     },
     {
       "name": "the Federal Reserve",
-      "count": 153,
-      "article_count": 72,
+      "count": 158,
+      "article_count": 74,
       "articles": [
         "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
         "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
@@ -39,8 +39,8 @@
     },
     {
       "name": "Treasury",
-      "count": 143,
-      "article_count": 39,
+      "count": 145,
+      "article_count": 42,
       "articles": [
         "beijing-embraces-moral-hazard-the-huarong-bailout-was-the-right-move",
         "collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg",
@@ -62,15 +62,15 @@
       ]
     },
     {
-      "name": "Getty Images",
-      "count": 114,
-      "article_count": 89,
+      "name": "Intel",
+      "count": 99,
+      "article_count": 13,
       "articles": [
-        "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
-        "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
-        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
-        "a-strange-new-bubble-in-chinese-a-shares-a-is-for-arbitrage",
-        "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too"
+        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
+        "in-semiconductors-china-is-in-commodity-hell-part-4",
+        "intel-is-still-too-strategic-to-fail",
+        "intel-nvidia-et-al-and-american-semiconductor-hegemony",
+        "semiconductors-more-us-leverage-more-bad-news-for-beijing-part-3"
       ]
     },
     {
@@ -158,18 +158,6 @@
       ]
     },
     {
-      "name": "Tesla",
-      "count": 83,
-      "article_count": 11,
-      "articles": [
-        "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
-        "gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed",
-        "gamestop-the-second-surge-anatomy-of-a-gamma-swarm",
-        "gamestop-were-the-short-sellers-routed-does-it-matter-beware-the-gamma",
-        "gamestopgamestonk-has-nothing-to-do-with-the-madness-of-crowds"
-      ]
-    },
-    {
       "name": "EU",
       "count": 82,
       "article_count": 24,
@@ -182,21 +170,21 @@
       ]
     },
     {
-      "name": "Intel",
-      "count": 71,
-      "article_count": 12,
+      "name": "Tesla",
+      "count": 82,
+      "article_count": 11,
       "articles": [
-        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
-        "in-semiconductors-china-is-in-commodity-hell-part-4",
-        "intel-nvidia-et-al-and-american-semiconductor-hegemony",
-        "semiconductors-more-us-leverage-more-bad-news-for-beijing-part-3",
-        "semiconductors-the-chips-act-what-it-is-part-1"
+        "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
+        "gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed",
+        "gamestop-the-second-surge-anatomy-of-a-gamma-swarm",
+        "gamestop-were-the-short-sellers-routed-does-it-matter-beware-the-gamma",
+        "gamestopgamestonk-has-nothing-to-do-with-the-madness-of-crowds"
       ]
     },
     {
       "name": "PCE",
-      "count": 70,
-      "article_count": 18,
+      "count": 73,
+      "article_count": 19,
       "articles": [
         "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
         "decoding-the-inflation-signals-how-to-read-and-correct-the-latest-cpi-figure",
@@ -207,20 +195,20 @@
     },
     {
       "name": "IPO",
-      "count": 67,
-      "article_count": 17,
+      "count": 65,
+      "article_count": 16,
       "articles": [
         "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
-        "alibaba-is-a-spring-loaded-value-play-ready-to-explode",
         "alibaba-update-its-down-75-is-it-still-a-value-play",
         "alibaba-update-whoops-is-this-stock-really-a-value-trap",
-        "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy"
+        "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
+        "beijings-jack-ma-kabuki-play-continues-is-alibaba-a-value-play"
       ]
     },
     {
       "name": "Apple",
-      "count": 51,
-      "article_count": 22,
+      "count": 54,
+      "article_count": 23,
       "articles": [
         "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
         "a-strange-new-bubble-in-chinese-a-shares-a-is-for-arbitrage",
@@ -266,8 +254,32 @@
       ]
     },
     {
+      "name": "TSMC",
+      "count": 43,
+      "article_count": 10,
+      "articles": [
+        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
+        "in-semiconductors-china-is-in-commodity-hell-part-4",
+        "intel-is-still-too-strategic-to-fail",
+        "intel-nvidia-et-al-and-american-semiconductor-hegemony",
+        "tariffs-first-consider-the-certainties"
+      ]
+    },
+    {
+      "name": "Congress",
+      "count": 42,
+      "article_count": 30,
+      "articles": [
+        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
+        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
+        "a-long-overdue-reckoning-for-the-bureau-of-labor-statistics",
+        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
+        "didi-means-war-a-financial-cold-war-with-china"
+      ]
+    },
+    {
       "name": "Treasurys",
-      "count": 41,
+      "count": 40,
       "article_count": 17,
       "articles": [
         "chinas-economic-crisis-is-tracking-japans-downturn-in-the-1990s",
@@ -278,33 +290,9 @@
       ]
     },
     {
-      "name": "Congress",
-      "count": 38,
-      "article_count": 28,
-      "articles": [
-        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
-        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
-        "a-long-overdue-reckoning-for-the-bureau-of-labor-statistics",
-        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
-        "didi-means-war-a-financial-cold-war-with-china"
-      ]
-    },
-    {
-      "name": "TSMC",
-      "count": 37,
-      "article_count": 9,
-      "articles": [
-        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
-        "in-semiconductors-china-is-in-commodity-hell-part-4",
-        "intel-nvidia-et-al-and-american-semiconductor-hegemony",
-        "tariffs-first-consider-the-certainties",
-        "the-case-for-intel-an-illustration-of-the-value-investing-mindset"
-      ]
-    },
-    {
       "name": "Amazon",
-      "count": 34,
-      "article_count": 14,
+      "count": 35,
+      "article_count": 15,
       "articles": [
         "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
         "alibaba-is-a-spring-loaded-value-play-ready-to-explode",
@@ -315,8 +303,8 @@
     },
     {
       "name": "The Federal Reserve",
-      "count": 31,
-      "article_count": 25,
+      "count": 34,
+      "article_count": 27,
       "articles": [
         "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
         "collateral-damage-from-fed-policy-part-2-a-broken-housing-market",
@@ -361,6 +349,29 @@
       ]
     },
     {
+      "name": "Fed Funds",
+      "count": 25,
+      "article_count": 13,
+      "articles": [
+        "collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg",
+        "collateral-damage-from-fed-policy-part-2-a-broken-housing-market",
+        "does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage",
+        "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+        "tariff-uncertainties-part-3-the-bond-markets"
+      ]
+    },
+    {
+      "name": "EPS",
+      "count": 22,
+      "article_count": 4,
+      "articles": [
+        "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
+        "intel-is-still-too-strategic-to-fail",
+        "the-case-against-quarterly-reporting-part-2-the-dysfunctional-earnings-game",
+        "the-case-for-intel-an-illustration-of-the-value-investing-mindset"
+      ]
+    },
+    {
       "name": "Omicron",
       "count": 22,
       "article_count": 9,
@@ -373,15 +384,15 @@
       ]
     },
     {
-      "name": "Senate",
+      "name": "QE",
       "count": 21,
-      "article_count": 15,
+      "article_count": 9,
       "articles": [
-        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
-        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
-        "how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit",
+        "collateral-damage-from-fed-policy-part-2-a-broken-housing-market",
+        "does-inflation-still-exist-does-anyone-really-know",
+        "how-covid-19-will-change-finance-ford-the-fed-and-the-bond-market",
         "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
-        "semiconductors-the-chips-act-is-it-really-necessary-part-3"
+        "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice"
       ]
     },
     {
@@ -397,13 +408,15 @@
       ]
     },
     {
-      "name": "EPS",
+      "name": "VIX",
       "count": 21,
-      "article_count": 3,
+      "article_count": 5,
       "articles": [
-        "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
-        "the-case-against-quarterly-reporting-part-2-the-dysfunctional-earnings-game",
-        "the-case-for-intel-an-illustration-of-the-value-investing-mindset"
+        "is-the-stock-market-at-risk-from-another-contested-election",
+        "risk-adjusted-returns-your-financial-advisors-favorite-illusion",
+        "tariff-uncertainties-pt-5-the-big-one-will-it-cause-a-recession",
+        "the-putcall-ratio-of-market-sentiment-went-crazy-in-november-what-can-it-mean",
+        "will-electoral-chaos-wreck-the-market"
       ]
     },
     {
@@ -426,47 +439,27 @@
       ]
     },
     {
-      "name": "QE",
+      "name": "Senate",
       "count": 20,
-      "article_count": 8,
+      "article_count": 14,
       "articles": [
-        "collateral-damage-from-fed-policy-part-2-a-broken-housing-market",
-        "does-inflation-still-exist-does-anyone-really-know",
-        "how-covid-19-will-change-finance-ford-the-fed-and-the-bond-market",
+        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
+        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
+        "how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit",
         "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
-        "the-fed-doesnt-just-print-money-it-also-prints-alpha"
+        "semiconductors-the-chips-act-is-it-really-necessary-part-3"
       ]
     },
     {
-      "name": "Federal Reserve",
-      "count": 20,
-      "article_count": 19,
-      "articles": [
-        "collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg",
-        "decoding-the-inflation-signals-how-to-read-and-correct-the-latest-cpi-figure",
-        "does-inflation-still-exist-does-anyone-really-know",
-        "does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage",
-        "inflation-the-media-screams-but-the-market-is-unfazed"
-      ]
-    },
-    {
-      "name": "SVB",
-      "count": 20,
-      "article_count": 2,
-      "articles": [
-        "the-market-fears-the-fed-more-than-hamas",
-        "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve"
-      ]
-    },
-    {
-      "name": "VIX",
+      "name": "Google",
       "count": 19,
-      "article_count": 4,
+      "article_count": 17,
       "articles": [
-        "is-the-stock-market-at-risk-from-another-contested-election",
-        "tariff-uncertainties-pt-5-the-big-one-will-it-cause-a-recession",
-        "the-putcall-ratio-of-market-sentiment-went-crazy-in-november-what-can-it-mean",
-        "will-electoral-chaos-wreck-the-market"
+        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
+        "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
+        "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
+        "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
+        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei"
       ]
     },
     {
@@ -479,6 +472,15 @@
         "part-3-anomalies-in-the-chinese-covid-data-evidence-of-manipulation",
         "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-1-the-",
         "the-missing-factor-in-explanations-of-chinas-economic-distress-covid-part-2-esti"
+      ]
+    },
+    {
+      "name": "SVB",
+      "count": 19,
+      "article_count": 2,
+      "articles": [
+        "the-market-fears-the-fed-more-than-hamas",
+        "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve"
       ]
     },
     {
@@ -502,38 +504,15 @@
       ]
     },
     {
-      "name": "Fed Funds",
-      "count": 18,
-      "article_count": 12,
-      "articles": [
-        "collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg",
-        "collateral-damage-from-fed-policy-part-2-a-broken-housing-market",
-        "does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage",
-        "tariff-uncertainties-part-3-the-bond-markets",
-        "the-egg-crisis-another-pseudo-inflation-phenomenon"
-      ]
-    },
-    {
-      "name": "ECB",
-      "count": 17,
-      "article_count": 4,
-      "articles": [
-        "how-covid-19-will-change-finance-fear-federalism-and-fixed-income",
-        "how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit",
-        "whatever-it-takes-or-whatever-germany-allows",
-        "why-a-liberal-arts-education-is-the-best-foundation-for-a-career-in-finance"
-      ]
-    },
-    {
-      "name": "Google",
+      "name": "Federal Reserve",
       "count": 17,
       "article_count": 16,
       "articles": [
-        "5g-risk-huawei-is-small-potatoes-compared-to-tsmc-who",
-        "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
-        "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
-        "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
-        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei"
+        "collateral-damage-from-fed-policy-3-money-market-funds-a-powder-keg",
+        "decoding-the-inflation-signals-how-to-read-and-correct-the-latest-cpi-figure",
+        "does-inflation-still-exist-does-anyone-really-know",
+        "does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage",
+        "inflation-the-media-screams-but-the-market-is-unfazed"
       ]
     },
     {
@@ -549,15 +528,14 @@
       ]
     },
     {
-      "name": "Nasdaq",
-      "count": 17,
-      "article_count": 7,
+      "name": "ECB",
+      "count": 16,
+      "article_count": 4,
       "articles": [
-        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
-        "the-market-fears-the-fed-more-than-hamas",
-        "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve",
-        "what-happens-if-chinese-firms-are-kicked-out-of-the-us-stock-market",
-        "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming"
+        "how-covid-19-will-change-finance-fear-federalism-and-fixed-income",
+        "how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit",
+        "whatever-it-takes-or-whatever-germany-allows",
+        "why-a-liberal-arts-education-is-the-best-foundation-for-a-career-in-finance"
       ]
     },
     {
@@ -583,13 +561,37 @@
         "gradually-then-suddenly-clarity-comes-to-the-eu",
         "how-covid-19-will-change-finance-fear-federalism-and-fixed-income"
       ]
+    },
+    {
+      "name": "SEC",
+      "count": 16,
+      "article_count": 9,
+      "articles": [
+        "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
+        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
+        "gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed",
+        "is-the-uk-ban-on-huawei-the-endgame-for-free-trade",
+        "the-case-against-quarterly-reporting-by-public-companies-part-1-the-fundamentals"
+      ]
+    },
+    {
+      "name": "Nasdaq",
+      "count": 16,
+      "article_count": 7,
+      "articles": [
+        "a-huawei-recovery-plan-step-1-playing-peekaboo-pcaob-compliance",
+        "the-market-fears-the-fed-more-than-hamas",
+        "the-markets-big-fear-is-not-geopolitics-it-is-the-federal-reserve",
+        "what-happens-if-chinese-firms-are-kicked-out-of-the-us-stock-market",
+        "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming"
+      ]
     }
   ],
   "top_people": [
     {
       "name": "Covid",
-      "count": 180,
-      "article_count": 37,
+      "count": 181,
+      "article_count": 38,
       "articles": [
         "a-check-on-market-sentiment-has-the-pandemic-changed-the-signal",
         "a-strange-new-bubble-in-chinese-a-shares-a-is-for-arbitrage",
@@ -624,7 +626,7 @@
     },
     {
       "name": "Jack Ma",
-      "count": 79,
+      "count": 71,
       "article_count": 17,
       "articles": [
         "alibaba-is-a-spring-loaded-value-play-ready-to-explode",
@@ -672,26 +674,14 @@
     },
     {
       "name": "Powell",
-      "count": 50,
-      "article_count": 17,
+      "count": 51,
+      "article_count": 18,
       "articles": [
         "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
         "commodity-price-increases-do-not-create-inflation",
         "dissecting-the-consumer-price-index-pt-1-inflation-is-over",
         "does-inflation-still-exist-does-anyone-really-know",
         "inflation-the-media-screams-but-the-market-is-unfazed"
-      ]
-    },
-    {
-      "name": "COVID",
-      "count": 38,
-      "article_count": 10,
-      "articles": [
-        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
-        "chinas-covid-catastrophe-contextual-evidence-part-1-demography-economics",
-        "chinas-covid-data-gaps-and-inaccuracies-new-reports-from-science-and-nature",
-        "how-covid-19-will-change-finance-fear-federalism-and-fixed-income",
-        "how-covid-19-will-change-finance-ford-the-fed-and-the-bond-market"
       ]
     },
     {
@@ -703,6 +693,18 @@
         "alibaba-update-whoops-is-this-stock-really-a-value-trap",
         "buffett-takes-on-japan-but-does-value-still-exist",
         "the-real-warren-buffett-anomaly-and-how-to-profit-from-it"
+      ]
+    },
+    {
+      "name": "COVID",
+      "count": 37,
+      "article_count": 9,
+      "articles": [
+        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
+        "chinas-covid-catastrophe-contextual-evidence-part-1-demography-economics",
+        "how-covid-19-will-change-finance-fear-federalism-and-fixed-income",
+        "how-covid-19-will-change-finance-ford-the-fed-and-the-bond-market",
+        "how-covid-19-will-change-finance-whatever-it-takes-vs-full-faith-and-credit"
       ]
     },
     {
@@ -730,18 +732,6 @@
       ]
     },
     {
-      "name": "Photo",
-      "count": 26,
-      "article_count": 22,
-      "articles": [
-        "a-strange-new-bubble-in-chinese-a-shares-a-is-for-arbitrage",
-        "alibaba-is-a-spring-loaded-value-play-ready-to-explode",
-        "ants-botched-ipo-part-3-the-regulators-performed-a-radical-value-ectomy",
-        "beijing-is-intentionally-underreporting-chinas-covid-death-rate-part-1",
-        "can-the-euro-survive-the-progressive-critique-joseph-stiglitz-part-1"
-      ]
-    },
-    {
       "name": "Jack",
       "count": 25,
       "article_count": 6,
@@ -763,18 +753,6 @@
         "the-oil-market-canceled-the-hormuz-crisis-before-the-ceasefire",
         "the-us-is-awash-in-oil-and-gasoline-so-why-are-pump-prices-so-high",
         "to-price-in-hormuz-markets-must-recognize-two-economic-risks"
-      ]
-    },
-    {
-      "name": "Jerome Powell",
-      "count": 23,
-      "article_count": 16,
-      "articles": [
-        "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
-        "jackson-hole-the-federal-reserve-does-shark-week-for-the-markets",
-        "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
-        "tariff-uncertainties-part-2-the-link-to-inflation",
-        "the-fed-doesnt-just-print-money-it-also-prints-alpha"
       ]
     },
     {
@@ -800,8 +778,8 @@
     },
     {
       "name": "Warren Buffett",
-      "count": 19,
-      "article_count": 10,
+      "count": 21,
+      "article_count": 11,
       "articles": [
         "after-apple-and-tesla-berkshire-and-amazon-should-split-their-shares-too",
         "alibaba-update-whoops-is-this-stock-really-a-value-trap",
@@ -822,6 +800,18 @@
       ]
     },
     {
+      "name": "Larry Summers",
+      "count": 17,
+      "article_count": 12,
+      "articles": [
+        "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
+        "inflation-is-a-fever-is-it-a-common-cold-or-economic-leukemia",
+        "inflation-is-a-fever-is-it-as-mild-as-a-common-cold-or-something-more-serious",
+        "inflation-is-over-what-comes-next",
+        "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice"
+      ]
+    },
+    {
       "name": "Xi Jinping",
       "count": 16,
       "article_count": 14,
@@ -831,6 +821,18 @@
         "beijings-jack-ma-kabuki-play-continues-is-alibaba-a-value-play",
         "chinas-covid-exit-wave-2-is-it-over",
         "didi-means-war-a-financial-cold-war-with-china"
+      ]
+    },
+    {
+      "name": "Jerome Powell",
+      "count": 16,
+      "article_count": 15,
+      "articles": [
+        "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
+        "jackson-hole-the-federal-reserve-does-shark-week-for-the-markets",
+        "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
+        "tariff-uncertainties-part-2-the-link-to-inflation",
+        "the-fed-doesnt-just-print-money-it-also-prints-alpha"
       ]
     },
     {
@@ -844,35 +846,24 @@
       ]
     },
     {
-      "name": "Larry Summers",
-      "count": 15,
-      "article_count": 11,
+      "name": "Bernanke",
+      "count": 13,
+      "article_count": 7,
       "articles": [
-        "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
-        "inflation-is-a-fever-is-it-a-common-cold-or-economic-leukemia",
-        "inflation-is-a-fever-is-it-as-mild-as-a-common-cold-or-something-more-serious",
-        "inflation-is-over-what-comes-next",
-        "shortages-gluts-deflation-the-bottlenecks-in-the-economy-are-breaking"
+        "does-inflation-still-exist-does-anyone-really-know",
+        "jackson-hole-the-federal-reserve-does-shark-week-for-the-markets",
+        "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
+        "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+        "tapering-talking-tightening-the-federal-reserves-masterful-messaging"
       ]
     },
     {
       "name": "Hamilton",
-      "count": 14,
+      "count": 13,
       "article_count": 2,
       "articles": [
         "europes-hamiltonian-moment-what-is-it-really",
         "gradually-then-suddenly-clarity-comes-to-the-eu"
-      ]
-    },
-    {
-      "name": "Alan Greenspan",
-      "count": 13,
-      "article_count": 4,
-      "articles": [
-        "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
-        "the-fed-doesnt-just-print-money-it-also-prints-alpha",
-        "three-ways-in-which-greenspan-changed-forever-the-way-markets-work",
-        "will-the-fed-cut-interest-rates-does-it-matter-recent-history-says-no"
       ]
     },
     {
@@ -899,15 +890,14 @@
       ]
     },
     {
-      "name": "Bernanke",
+      "name": "Alan Greenspan",
       "count": 12,
-      "article_count": 6,
+      "article_count": 4,
       "articles": [
-        "does-inflation-still-exist-does-anyone-really-know",
-        "jackson-hole-the-federal-reserve-does-shark-week-for-the-markets",
         "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
-        "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
-        "the-fed-doesnt-just-print-money-it-also-prints-alpha"
+        "the-fed-doesnt-just-print-money-it-also-prints-alpha",
+        "three-ways-in-which-greenspan-changed-forever-the-way-markets-work",
+        "will-the-fed-cut-interest-rates-does-it-matter-recent-history-says-no"
       ]
     },
     {
@@ -935,18 +925,6 @@
       ]
     },
     {
-      "name": "Elon Musk",
-      "count": 11,
-      "article_count": 8,
-      "articles": [
-        "gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed",
-        "gamestop-the-screenplay-5-hollywood-projects-3-competing-morality-tales",
-        "jack-mas-hostage-video-fake-news-the-old-fashioned-way",
-        "the-sad-end-of-jack-ma-inc",
-        "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming"
-      ]
-    },
-    {
       "name": "Jack Ma’s",
       "count": 11,
       "article_count": 9,
@@ -956,6 +934,18 @@
         "didi-means-war-a-financial-cold-war-with-china",
         "financial-regulation-chinese-style-and-where-is-jack-ma",
         "jack-mas-hostage-video-fake-news-the-old-fashioned-way"
+      ]
+    },
+    {
+      "name": "Core",
+      "count": 11,
+      "article_count": 9,
+      "articles": [
+        "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
+        "dissecting-the-consumer-price-index-pt-1-inflation-is-over",
+        "get-ready-for-more-inflation-panic-porn-the-may-cpi-release",
+        "more-problems-with-inflation-coping-with-volatility",
+        "the-31-flavors-of-inflation-do-we-really-understand-these-numbers"
       ]
     },
     {
@@ -971,14 +961,6 @@
       ]
     },
     {
-      "name": "George Floyd",
-      "count": 10,
-      "article_count": 1,
-      "articles": [
-        "george-floyd-robert-e-lee-blm-global-and-the-economics-of-diversity"
-      ]
-    },
-    {
       "name": "Tesla",
       "count": 10,
       "article_count": 5,
@@ -988,18 +970,6 @@
         "will-tesla-break-the-sp-500-index-part-1",
         "will-tesla-break-the-sp-500part-2-the-mechanics-of-market-turmoil",
         "will-tesla-break-the-sp500-pt-3-did-the-way-it-was-added-help-create-a-bubble"
-      ]
-    },
-    {
-      "name": "Core",
-      "count": 10,
-      "article_count": 8,
-      "articles": [
-        "a-deflation-alert-hidden-in-the-latest-consumer-price-indicators",
-        "dissecting-the-consumer-price-index-pt-1-inflation-is-over",
-        "get-ready-for-more-inflation-panic-porn-the-may-cpi-release",
-        "more-problems-with-inflation-coping-with-volatility",
-        "the-31-flavors-of-inflation-do-we-really-understand-these-numbers"
       ]
     },
     {
@@ -1020,17 +990,6 @@
       ]
     },
     {
-      "name": "Alexander Hamilton",
-      "count": 9,
-      "article_count": 4,
-      "articles": [
-        "europes-hamiltonian-moment-what-is-it-really",
-        "germanys-pearl-harbor-moment-the-wars-weightiest-consequence",
-        "gradually-then-suddenly-clarity-comes-to-the-eu",
-        "the-european-unions-next-step-a-hamiltonian-commonwealth"
-      ]
-    },
-    {
       "name": "Meng Wanzhou",
       "count": 9,
       "article_count": 4,
@@ -1039,6 +998,14 @@
         "huawei-is-happy-with-crappy-why-are-their-customers",
         "is-the-uk-ban-on-huawei-the-endgame-for-free-trade",
         "the-huawei-hostage-crisis-is-not-over-it-has-escalated"
+      ]
+    },
+    {
+      "name": "George Floyd",
+      "count": 9,
+      "article_count": 1,
+      "articles": [
+        "george-floyd-robert-e-lee-blm-global-and-the-economics-of-diversity"
       ]
     },
     {
@@ -1054,6 +1021,18 @@
       ]
     },
     {
+      "name": "Elon Musk",
+      "count": 9,
+      "article_count": 7,
+      "articles": [
+        "gamestop-tesla-do-asset-bubbles-exist-can-they-be-managed",
+        "gamestop-the-screenplay-5-hollywood-projects-3-competing-morality-tales",
+        "jack-mas-hostage-video-fake-news-the-old-fashioned-way",
+        "the-sad-end-of-jack-ma-inc",
+        "why-china-stepped-on-the-ant-group-part-1-a-bubble-looming"
+      ]
+    },
+    {
       "name": "Ant",
       "count": 9,
       "article_count": 5,
@@ -1066,6 +1045,18 @@
       ]
     },
     {
+      "name": "Ben Bernanke",
+      "count": 9,
+      "article_count": 6,
+      "articles": [
+        "jackson-hole-the-federal-reserve-does-shark-week-for-the-markets",
+        "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
+        "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+        "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
+        "three-ways-in-which-greenspan-changed-forever-the-way-markets-work"
+      ]
+    },
+    {
       "name": "Biden",
       "count": 9,
       "article_count": 6,
@@ -1075,18 +1066,6 @@
         "is-inflation-created-by-corporate-greed-evidence-from-the-current-egg-flation-ep",
         "is-the-us-gas-tank-running-on-empty-are-reported-shortages-real",
         "semiconductors-the-chips-act-what-it-is-part-1"
-      ]
-    },
-    {
-      "name": "Milton Friedman",
-      "count": 8,
-      "article_count": 7,
-      "articles": [
-        "does-inflation-still-exist-does-anyone-really-know",
-        "does-raising-the-fed-funds-rate-tame-inflation-is-there-collateral-damage",
-        "inflation-is-a-fever-is-it-a-common-cold-or-economic-leukemia",
-        "inflation-is-a-fever-is-it-as-mild-as-a-common-cold-or-something-more-serious",
-        "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl"
       ]
     },
     {
@@ -1112,18 +1091,6 @@
       ]
     },
     {
-      "name": "Joe Biden",
-      "count": 8,
-      "article_count": 6,
-      "articles": [
-        "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
-        "semiconductors-the-chips-act-what-it-is-part-1",
-        "the-american-election-calendar-drives-foreign-stock-markets-too",
-        "the-chips-act-good-questions-bad-questions-bad-bets-part-2",
-        "the-presidential-election-cycle-and-the-stock-market-a-classic-calendar-anomaly"
-      ]
-    },
-    {
       "name": "Lai Xiaomin",
       "count": 8,
       "article_count": 5,
@@ -1136,15 +1103,14 @@
       ]
     },
     {
-      "name": "Janet Yellen",
+      "name": "Kevin Warsh",
       "count": 8,
-      "article_count": 6,
+      "article_count": 4,
       "articles": [
-        "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
-        "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
-        "the-feds-two-pronged-monetary-blitzkrieg-pt-1-surveying-the-damage",
-        "the-inflation-bump-is-not-real-it-is-a-statistical-artifact",
-        "the-new-inflation-scare-is-the-economy-really-in-danger"
+        "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+        "the-fed-is-making-another-mistake",
+        "the-feds-influence-over-interest-rates-is-weakening-as-it-should",
+        "three-ways-in-which-greenspan-changed-forever-the-way-markets-work"
       ]
     },
     {
@@ -1157,6 +1123,39 @@
         "janet-yellen-forgets-how-to-do-fedspeak-or-whats-that-floating-in-the-punchbowl",
         "tapering-talking-tightening-the-federal-reserves-masterful-messaging",
         "the-chips-act-good-questions-bad-questions-bad-bets-part-2"
+      ]
+    },
+    {
+      "name": "Alexander Hamilton",
+      "count": 7,
+      "article_count": 4,
+      "articles": [
+        "europes-hamiltonian-moment-what-is-it-really",
+        "germanys-pearl-harbor-moment-the-wars-weightiest-consequence",
+        "gradually-then-suddenly-clarity-comes-to-the-eu",
+        "the-european-unions-next-step-a-hamiltonian-commonwealth"
+      ]
+    },
+    {
+      "name": "Xi Jinping’s",
+      "count": 7,
+      "article_count": 7,
+      "articles": [
+        "alibaba-is-a-spring-loaded-value-play-ready-to-explode",
+        "alibaba-update-its-down-75-is-it-still-a-value-play",
+        "carthage-must-be-destroyed-or-will-covid-19-kill-huawei",
+        "chinas-covid-catastrophe-5-the-unvaxxed-elderly-are-a-deadly-accelerant",
+        "shortages-gluts-deflation-the-bottlenecks-in-the-economy-are-breaking"
+      ]
+    },
+    {
+      "name": "Trump",
+      "count": 7,
+      "article_count": 3,
+      "articles": [
+        "a-long-overdue-reckoning-for-the-bureau-of-labor-statistics",
+        "is-the-uk-ban-on-huawei-the-endgame-for-free-trade",
+        "tariff-uncertainties-part-4-a-little-qa-trump-trade-china"
       ]
     }
   ],
@@ -1215,7 +1214,7 @@
         ],
         [
           "ECB",
-          5
+          4
         ],
         [
           "the U.S. Treasury",
@@ -1234,19 +1233,19 @@
           2
         ],
         [
-          "GERMANY - MARCH",
-          1
-        ],
-        [
-          "the European Central Bank",
-          1
-        ],
-        [
           "Financial",
           1
         ],
         [
           "the “State of New York",
+          1
+        ],
+        [
+          "The Federal Government",
+          1
+        ],
+        [
+          "IRS",
           1
         ]
       ],
@@ -1256,23 +1255,11 @@
           4
         ],
         [
-          "Christine Lagarde",
-          2
-        ],
-        [
           "Lo Spread",
           2
         ],
         [
-          "Luis de Guindos",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Thomas Lohnes",
+          "Christine Lagarde",
           1
         ],
         [
@@ -1289,6 +1276,10 @@
         ],
         [
           "George Calhoun",
+          1
+        ],
+        [
+          "Stevens",
           1
         ]
       ]
@@ -1330,11 +1321,11 @@
           1
         ],
         [
-          "Getty Images",
+          "COVID-19",
           1
         ],
         [
-          "COVID-19",
+          "Financial",
           1
         ]
       ],
@@ -1345,7 +1336,7 @@
         ],
         [
           "Oliver Berg",
-          2
+          1
         ],
         [
           "J.P Morgan",
@@ -1512,15 +1503,15 @@
           2
         ],
         [
-          "Britta Pedersen",
-          2
-        ],
-        [
           "Angela Merkel",
           1
         ],
         [
           "Steinmeier",
+          1
+        ],
+        [
+          "Britta Pedersen",
           1
         ],
         [
@@ -1662,10 +1653,6 @@
           1
         ],
         [
-          "Anthony Potter Collection/Getty Images",
-          1
-        ],
-        [
           "The German Court’s",
           1
         ],
@@ -1679,6 +1666,10 @@
         ],
         [
           "TheFinancial Timesmade",
+          1
+        ],
+        [
+          "ofBerlin’s",
           1
         ]
       ],
@@ -1754,10 +1745,6 @@
           2
         ],
         [
-          "The Richard Rodgers Theatre",
-          1
-        ],
-        [
           "the Richard Rodgers Theatre",
           1
         ],
@@ -1768,16 +1755,16 @@
         [
           "State",
           1
+        ],
+        [
+          "the House of Representatives",
+          1
         ]
       ],
       "people": [
         [
           "Hamilton",
-          10
-        ],
-        [
-          "Alexander Hamilton",
-          3
+          9
         ],
         [
           "Jefferson",
@@ -1788,11 +1775,11 @@
           3
         ],
         [
-          "Lin-Manuel Miranda",
-          1
+          "Alexander Hamilton",
+          2
         ],
         [
-          "Robert Alexander",
+          "Lin-Manuel Miranda",
           1
         ],
         [
@@ -1809,6 +1796,10 @@
         ],
         [
           "George Calhoun",
+          1
+        ],
+        [
+          "Calhoun",
           1
         ]
       ]
@@ -1842,19 +1833,19 @@
           1
         ],
         [
-          "Photo by Stefano Bianchetti/Corbis",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "Financial",
           1
         ],
         [
           "the Senate Intelligence Committee",
+          1
+        ],
+        [
+          "Congress",
+          1
+        ],
+        [
+          "FBI",
           1
         ]
       ],
@@ -1910,10 +1901,6 @@
           2
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "the Congress of the United States",
           1
         ],
@@ -1936,6 +1923,10 @@
         [
           "OPEC",
           1
+        ],
+        [
+          "theSupply Shock",
+          1
         ]
       ],
       "people": [
@@ -1949,6 +1940,10 @@
         ],
         [
           "Ras al-Khair",
+          1
+        ],
+        [
+          "kilometres north",
           1
         ],
         [
@@ -1974,10 +1969,6 @@
         [
           "George Calhoun",
           1
-        ],
-        [
-          "Calhoun",
-          1
         ]
       ]
     },
@@ -2002,10 +1993,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Huawei Cyber Security Evaluation Centre Oversight Board",
           1
         ],
@@ -2024,16 +2011,16 @@
         [
           "Huawei’s Inadequate Response Deployment Risk",
           1
+        ],
+        [
+          "The Board’s Report",
+          1
         ]
       ],
       "people": [
         [
           "Meng Wanzhou",
           2
-        ],
-        [
-          "Don MacKinnon",
-          1
         ],
         [
           "Theimageof Huawei’s",
@@ -2124,10 +2111,6 @@
           1
         ],
         [
-          "MATTHEW LLOYD/AFP/Getty Images",
-          1
-        ],
-        [
           "Ericsson",
           1
         ],
@@ -2158,20 +2141,12 @@
           4
         ],
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Copenhagen",
           2
         ],
         [
           "EU",
           2
-        ],
-        [
-          "The Washington Post",
-          1
         ],
         [
           "Confederate",
@@ -2192,16 +2167,20 @@
         [
           "Piazza del Popolo",
           1
+        ],
+        [
+          "the White House",
+          1
+        ],
+        [
+          "Harvard Business School",
+          1
         ]
       ],
       "people": [
         [
           "George Floyd",
-          10
-        ],
-        [
-          "Photo",
-          2
+          9
         ],
         [
           "Lee",
@@ -2212,11 +2191,7 @@
           2
         ],
         [
-          "Robert E. Lee Statue",
-          1
-        ],
-        [
-          "John McDonnell",
+          "Lee Statue",
           1
         ],
         [
@@ -2233,6 +2208,14 @@
         ],
         [
           "Abraham Lincoln",
+          1
+        ],
+        [
+          "George Floyd’s",
+          1
+        ],
+        [
+          "The George Floyd",
           1
         ]
       ]
@@ -2376,10 +2359,6 @@
           4
         ],
         [
-          "Jerome Powell",
-          2
-        ],
-        [
           "Ruchir Sharma",
           2
         ],
@@ -2396,7 +2375,7 @@
           1
         ],
         [
-          "Brendan Smialowski / AFP",
+          "Jerome Powell",
           1
         ],
         [
@@ -2409,6 +2388,10 @@
         ],
         [
           "Avg FOMC-Day",
+          1
+        ],
+        [
+          "Avg FOMC-Day Return",
           1
         ]
       ]
@@ -2450,11 +2433,11 @@
           2
         ],
         [
-          "Semiconductor Manufacturing Co.",
+          "Timesop",
           1
         ],
         [
-          "Timesop",
+          "Taiwan Semiconductor Manufacturing Company",
           1
         ]
       ],
@@ -2476,10 +2459,6 @@
           2
         ],
         [
-          "Morris Chang",
-          1
-        ],
-        [
           "John Sawers",
           1
         ],
@@ -2497,6 +2476,10 @@
         ],
         [
           "byGordon Moore",
+          1
+        ],
+        [
+          "Moore’s Second Law",
           1
         ]
       ]
@@ -2568,10 +2551,6 @@
           1
         ],
         [
-          "Anthony Kwan/Getty Images",
-          1
-        ],
-        [
           "Citi",
           1
         ],
@@ -2586,6 +2565,10 @@
         [
           "Calhoun",
           1
+        ],
+        [
+          "Rafael",
+          1
         ]
       ]
     },
@@ -2595,7 +2578,7 @@
       "orgs": [
         [
           "Huawei",
-          42
+          41
         ],
         [
           "KPMG",
@@ -2604,10 +2587,6 @@
         [
           "CCP",
           3
-        ],
-        [
-          "Getty Images",
-          2
         ],
         [
           "KPMG Huazhen",
@@ -2632,23 +2611,19 @@
         [
           "Luckin",
           1
+        ],
+        [
+          "thePublic Company Accounting",
+          1
         ]
       ],
       "people": [
-        [
-          "Photo",
-          2
-        ],
         [
           "Ericsson",
           2
         ],
         [
           "Gran Vía",
-          1
-        ],
-        [
-          "John MIlner",
           1
         ],
         [
@@ -2674,6 +2649,14 @@
         [
           "Owns Huawei",
           1
+        ],
+        [
+          "George Calhoun",
+          1
+        ],
+        [
+          "Calhoun",
+          1
         ]
       ]
     },
@@ -2692,10 +2675,6 @@
         [
           "Nokia",
           2
-        ],
-        [
-          "Getty Images",
-          1
         ],
         [
           "Without Trust",
@@ -2719,6 +2698,10 @@
         ],
         [
           "SEC",
+          1
+        ],
+        [
+          "FDIC",
           1
         ]
       ],
@@ -2870,14 +2853,6 @@
           2
         ],
         [
-          "WANG",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "CFO",
           1
         ],
@@ -2887,6 +2862,14 @@
         ],
         [
           "Big Re-Think",
+          1
+        ],
+        [
+          "the Public Company Accounting Oversight Board",
+          1
+        ],
+        [
+          "the Securities & Exchange Commission",
           1
         ]
       ],
@@ -2954,23 +2937,19 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "the New York Stock Exchange",
           1
         ],
         [
           "CCP",
           1
+        ],
+        [
+          "the Public Company Accounting Oversight Board",
+          1
         ]
       ],
       "people": [
-        [
-          "Jie Zhao/Corbis",
-          1
-        ],
         [
           "Cassandras",
           1
@@ -3011,18 +2990,10 @@
       "orgs": [
         [
           "Nasdaq",
-          4
+          3
         ],
         [
-          "IPO",
-          2
-        ],
-        [
-          "NY - MARCH",
-          1
-        ],
-        [
-          "Nasdaq MarketSite",
+          "iQiyi",
           1
         ],
         [
@@ -3038,6 +3009,10 @@
           1
         ],
         [
+          "IPO",
+          1
+        ],
+        [
           "SEC",
           1
         ],
@@ -3048,21 +3023,13 @@
         [
           "Chinese Domestic Stock Markets",
           1
+        ],
+        [
+          "NY",
+          1
         ]
       ],
       "people": [
-        [
-          "Yu Gong",
-          1
-        ],
-        [
-          "Adena Friedman",
-          1
-        ],
-        [
-          "Spencer Platt/Getty Images",
-          1
-        ],
         [
           "Banks",
           1
@@ -3114,15 +3081,7 @@
           2
         ],
         [
-          "China Railway Construction Corp",
-          1
-        ],
-        [
           "China Railway Corp",
-          1
-        ],
-        [
-          "Getty Images",
           1
         ],
         [
@@ -3136,24 +3095,20 @@
         [
           "Hong Kong Dollars",
           1
+        ],
+        [
+          "The Major Chinese Stock Markets",
+          1
+        ],
+        [
+          "NY Cross",
+          1
         ]
       ],
       "people": [
         [
           "Bid",
           2
-        ],
-        [
-          "Li Guorui",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Tian Ye/Visual",
-          1
         ],
         [
           "Size",
@@ -3177,6 +3132,14 @@
         ],
         [
           "Calhoun",
+          1
+        ],
+        [
+          "Rafael",
+          1
+        ],
+        [
+          "Stevens",
           1
         ]
       ]
@@ -3233,23 +3196,15 @@
         ],
         [
           "Warren Buffett",
-          7
+          6
         ],
         [
           "Berkshire",
           4
         ],
         [
-          "Marubeni",
-          3
-        ],
-        [
           "Berkshire Hathaway",
           2
-        ],
-        [
-          "Paul Morigi",
-          1
         ],
         [
           "like“Buffett Shows",
@@ -3260,11 +3215,19 @@
           1
         ],
         [
+          "Marubeni",
+          1
+        ],
+        [
           "Paul Samuelson",
           1
         ],
         [
           "Warren Buffett’s",
+          1
+        ],
+        [
+          "Samuelson",
           1
         ]
       ]
@@ -3275,7 +3238,7 @@
       "orgs": [
         [
           "Apple",
-          14
+          13
         ],
         [
           "Tesla",
@@ -3284,14 +3247,6 @@
         [
           "Exxon",
           2
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
-          "Eduardo MunozAlvarez",
-          1
         ],
         [
           "Tesla Share Price",
@@ -3312,17 +3267,17 @@
         [
           "BlackRock",
           1
+        ],
+        [
+          "Frequency of Stock Splits",
+          1
+        ],
+        [
+          "al,Ikenberry & Ramnath",
+          1
         ]
       ],
       "people": [
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Alex Tai",
-          1
-        ],
         [
           "Split Apple",
           1
@@ -3354,6 +3309,14 @@
         [
           "George Calhoun",
           1
+        ],
+        [
+          "Calhoun",
+          1
+        ],
+        [
+          "Rafael",
+          1
         ]
       ]
     },
@@ -3378,14 +3341,6 @@
           2
         ],
         [
-          "Getty Images",
-          2
-        ],
-        [
-          "Getty Images)",
-          1
-        ],
-        [
           "Apple Share Prices Before",
           1
         ],
@@ -3399,6 +3354,14 @@
         ],
         [
           "Photo Illustration",
+          1
+        ],
+        [
+          "Todaya",
+          1
+        ],
+        [
+          "Burlington Northern railroad",
           1
         ]
       ],
@@ -3414,10 +3377,6 @@
         [
           "Berkshire",
           3
-        ],
-        [
-          "Alexander Pohl/NurPhoto",
-          1
         ],
         [
           "Split Tesla",
@@ -3440,6 +3399,10 @@
           1
         ],
         [
+          "Rafael Henrique",
+          1
+        ],
+        [
           "Warren Buffetthatesstock",
           1
         ]
@@ -3456,10 +3419,6 @@
         [
           "Haves",
           2
-        ],
-        [
-          "Getty Images",
-          1
         ],
         [
           "Union",
@@ -3488,12 +3447,16 @@
         [
           "medicare",
           1
+        ],
+        [
+          "the State of New York",
+          1
         ]
       ],
       "people": [
         [
           "Alexander Hamilton",
-          3
+          2
         ],
         [
           "mirrors”we",
@@ -3714,15 +3677,7 @@
           1
         ],
         [
-          "AFP / BAY ISMOYO",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Getty Images",
+          "AFP / BAY",
           1
         ],
         [
@@ -3739,6 +3694,14 @@
         ],
         [
           "House",
+          1
+        ],
+        [
+          "Harmony Outperforms Gridlock",
+          1
+        ],
+        [
+          "The Bank of Americaexamined",
           1
         ]
       ],
@@ -3848,10 +3811,6 @@
           2
         ],
         [
-          "Chris Hondros",
-          2
-        ],
-        [
           "Rudolph Giuliani",
           1
         ],
@@ -3882,10 +3841,6 @@
           3
         ],
         [
-          "NGAN",
-          2
-        ],
-        [
           "the Presidential Cycle",
           2
         ],
@@ -3898,7 +3853,7 @@
           1
         ],
         [
-          "Getty Images",
+          "NGAN",
           1
         ],
         [
@@ -3915,6 +3870,10 @@
         ],
         [
           "Termfar",
+          1
+        ],
+        [
+          "the Presidential Cycle Since",
           1
         ]
       ],
@@ -3974,10 +3933,6 @@
           1
         ],
         [
-          "Getty Images) Returns",
-          1
-        ],
-        [
           "Termfar",
           1
         ],
@@ -4004,16 +3959,20 @@
         [
           "Presidential",
           1
+        ],
+        [
+          "Illinois Superconductor Corporation",
+          1
         ]
       ],
       "people": [
         [
           "Donald Trump",
-          2
+          1
         ],
         [
           "Joe Biden",
-          2
+          1
         ],
         [
           "Pavlo Conchar",
@@ -4058,10 +4017,6 @@
           2
         ],
         [
-          "STR",
-          2
-        ],
-        [
           "Jack Ma Inc.",
           2
         ],
@@ -4074,15 +4029,19 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Ant Financial Services",
           1
         ],
         [
           "Views",
+          1
+        ],
+        [
+          "Ant’s",
+          1
+        ],
+        [
+          "Ant, Visa",
           1
         ]
       ],
@@ -4158,19 +4117,19 @@
           2
         ],
         [
-          "Costfoto / Barcroft Studios / Future Publishing",
-          1
-        ],
-        [
-          "Costfoto/Barcroft Media",
-          1
-        ],
-        [
-          "Getty Images",
+          "Costfoto / Barcroft Studios / Future",
           1
         ],
         [
           "the Ant Group’s",
+          1
+        ],
+        [
+          "The Ant Group",
+          1
+        ],
+        [
+          "Ant Financial Services",
           1
         ]
       ],
@@ -4238,10 +4197,6 @@
           3
         ],
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Bank",
           2
         ],
@@ -4254,30 +4209,26 @@
           2
         ],
         [
-          "HAIKOU",
+          "Financial Serviceschanged",
           1
         ],
         [
-          "Alibaba Group",
+          "becameThe Ant Group",
+          1
+        ],
+        [
+          "Ant's Valuation (Projected",
           1
         ]
       ],
       "people": [
         [
           "Jack Ma",
-          4
+          3
         ],
         [
           "Ant",
           2
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Liu Yang/VCG",
-          1
         ],
         [
           "Xi Jinping",
@@ -4301,6 +4252,14 @@
         ],
         [
           "Jeff Bezos",
+          1
+        ],
+        [
+          "Ji Shaofeng",
+          1
+        ],
+        [
+          "Alipay",
           1
         ]
       ]
@@ -4330,31 +4289,27 @@
           2
         ],
         [
-          "Costfoto / Barcroft Studios / Future Publishing",
-          1
-        ],
-        [
-          "Costfoto/Barcroft Media",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
-          "The Ant Groupisthe",
+          "The Ant Groupisthe world’s",
           1
         ],
         [
           "The Ant Group",
           1
+        ],
+        [
+          "FinTech",
+          1
+        ],
+        [
+          "VisaVand MastercardMAare",
+          1
+        ],
+        [
+          "Capitalization - Banks vs Fintech",
+          1
         ]
       ],
       "people": [
-        [
-          "Tom Kelley/Getty Images",
-          1
-        ],
         [
           "Ant’s",
           1
@@ -4418,29 +4373,21 @@
           1
         ],
         [
-          "Photo",
+          "Exxon Mobil",
           1
         ],
         [
-          "Getty Images",
+          "PetroChina Share Price Post-IPO",
           1
         ],
         [
-          "Tazhong",
+          "Enron",
           1
         ]
       ],
       "people": [
         [
           "Jiang Jiemin",
-          1
-        ],
-        [
-          "Mark RALSTON",
-          1
-        ],
-        [
-          "MARK RALSTON/AFP",
           1
         ],
         [
@@ -4479,11 +4426,11 @@
       "orgs": [
         [
           "Slack",
-          11
+          10
         ],
         [
           "Salesforce",
-          5
+          4
         ],
         [
           "IBM",
@@ -4498,31 +4445,27 @@
           1
         ],
         [
-          "POLAND",
-          1
-        ],
-        [
           "Photo Illustration",
           1
         ],
         [
-          "Omar Marques/SOPA Images/LightRocket",
+          "Omar Marques/SOPA",
           1
         ],
         [
-          "Getty Images) Slack’s",
+          "Slack’s",
           1
         ],
         [
           "Linked In",
           1
+        ],
+        [
+          "Salesforce & Slack Nov 25-Dec 4 2020",
+          1
         ]
       ],
       "people": [
-        [
-          "Stephen Lam/Getty Images",
-          1
-        ],
         [
           "Buy Slack",
           1
@@ -4558,6 +4501,10 @@
         [
           "Twitter @GeoCalhoun520",
           1
+        ],
+        [
+          "Rafael",
+          1
         ]
       ]
     },
@@ -4575,14 +4522,6 @@
         ],
         [
           "IPO",
-          1
-        ],
-        [
-          "DUNAND",
-          1
-        ],
-        [
-          "Getty Images",
           1
         ],
         [
@@ -4604,13 +4543,17 @@
         [
           "Sell",
           1
+        ],
+        [
+          "buyCalloptions",
+          1
+        ],
+        [
+          "Puts to Calls",
+          1
         ]
       ],
       "people": [
-        [
-          "Emmanuel Dunand",
-          1
-        ],
         [
           "Buy",
           1
@@ -4644,7 +4587,11 @@
           1
         ],
         [
-          "Alfred Eisenstadt",
+          "George Calhoun",
+          1
+        ],
+        [
+          "Calhoun",
           1
         ]
       ]
@@ -4670,27 +4617,27 @@
           2
         ],
         [
-          "the Tesla Motors",
-          1
-        ],
-        [
           "Autopilot",
           1
         ],
         [
-          "Visual China Group",
-          1
-        ],
-        [
-          "Getty Images/Visual China Group",
-          1
-        ],
-        [
-          "Getty Images",
+          "Teslais",
           1
         ],
         [
           "Vanguard",
+          1
+        ],
+        [
+          "Goldman Sachsestimated",
+          1
+        ],
+        [
+          "Goldman",
+          1
+        ],
+        [
+          "the Announcement Date (AD",
           1
         ]
       ],
@@ -4700,15 +4647,7 @@
           3
         ],
         [
-          "Elon Musk",
-          1
-        ],
-        [
           "the Model S",
-          1
-        ],
-        [
-          "Teslais",
           1
         ],
         [
@@ -4734,6 +4673,14 @@
         [
           "Calhoun",
           1
+        ],
+        [
+          "Twitter @GeoCalhoun520",
+          1
+        ],
+        [
+          "Rafael",
+          1
         ]
       ]
     },
@@ -4752,10 +4699,6 @@
         [
           "ED",
           2
-        ],
-        [
-          "Capitol Hill",
-          1
         ],
         [
           "Congress",
@@ -4779,6 +4722,10 @@
         ],
         [
           "the Bell System",
+          1
+        ],
+        [
+          "Goldman Sachs",
           1
         ]
       ],
@@ -4830,11 +4777,11 @@
       "date": "2021-01-19",
       "orgs": [
         [
-          "STR",
-          2
+          "China Huarong Asset...",
+          1
         ],
         [
-          "Getty Images",
+          "Management Co.",
           1
         ],
         [
@@ -4922,10 +4869,6 @@
           3
         ],
         [
-          "Ant Group",
-          1
-        ],
-        [
           "the Shanghai Stock Exchange",
           1
         ],
@@ -4938,30 +4881,34 @@
           1
         ],
         [
-          "Costfoto / Barcroft Studios / Future Publishing",
-          1
-        ],
-        [
-          "Costfoto/Barcroft Media",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "giantAlibabaBABA",
           1
         ],
         [
           "ofThe Ant Group",
           1
+        ],
+        [
+          "The Ant Group",
+          1
+        ],
+        [
+          "IPO",
+          1
+        ],
+        [
+          "Ma.",
+          1
+        ],
+        [
+          "Ma’s",
+          1
         ]
       ],
       "people": [
         [
           "Jack Ma",
-          11
+          10
         ],
         [
           "Ma",
@@ -5010,10 +4957,6 @@
           3
         ],
         [
-          "Ant Group",
-          1
-        ],
-        [
           "the Shanghai Stock Exchange",
           1
         ],
@@ -5026,30 +4969,34 @@
           1
         ],
         [
-          "Costfoto / Barcroft Studios / Future Publishing",
-          1
-        ],
-        [
-          "Costfoto/Barcroft Media",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "ofThe Ant Group",
           1
         ],
         [
           "The Ant Group",
           1
+        ],
+        [
+          "IPO",
+          1
+        ],
+        [
+          "Alibaba Share",
+          1
+        ],
+        [
+          "Reality",
+          1
+        ],
+        [
+          "Illinois Superconductor Corporation",
+          1
         ]
       ],
       "people": [
         [
           "Jack Ma",
-          10
+          9
         ],
         [
           "Ma",
@@ -5122,15 +5069,15 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Market Capitalization Compared",
           1
         ],
         [
           "is40",
+          1
+        ],
+        [
+          "SPY",
           1
         ]
       ],
@@ -5138,10 +5085,6 @@
         [
           "Quad Witch - Trading Volume",
           2
-        ],
-        [
-          "Alexander Pohl/NurPhoto",
-          1
         ],
         [
           "Elon Musk",
@@ -5174,10 +5117,6 @@
           2
         ],
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Gamestop",
           2
         ],
@@ -5207,6 +5146,10 @@
         ],
         [
           "Google",
+          1
+        ],
+        [
+          "Illinois Superconductor Corporation",
           1
         ]
       ],
@@ -5259,19 +5202,11 @@
       "orgs": [
         [
           "Tesla",
-          5
+          4
         ],
         [
           "EMH",
           3
-        ],
-        [
-          "Getty Images",
-          2
-        ],
-        [
-          "Congress/Corbis/VCG",
-          1
         ],
         [
           "S&P Global",
@@ -5296,20 +5231,24 @@
         [
           "EvenHollywood",
           1
+        ],
+        [
+          "the “Efficient Market Hypothesis",
+          1
+        ],
+        [
+          "the American Finance Association",
+          1
         ]
       ],
       "people": [
         [
           "Elon Musk",
-          4
+          3
         ],
         [
           "Tesla",
           2
-        ],
-        [
-          "Justin Sullivan/Getty Images",
-          1
         ],
         [
           "Pavlo Gonchar",
@@ -5338,6 +5277,10 @@
         [
           "Kashkari",
           1
+        ],
+        [
+          "George Calhoun",
+          1
         ]
       ]
     },
@@ -5346,27 +5289,11 @@
       "date": "2021-02-22",
       "orgs": [
         [
-          "Getty Images",
-          5
-        ],
-        [
-          "Hanergy",
-          2
-        ],
-        [
-          "CALC",
-          2
-        ],
-        [
           "The Ant Group",
           2
         ],
         [
           "the Shree Pashupatinath Temple",
-          1
-        ],
-        [
-          "Waller/Loop",
           1
         ],
         [
@@ -5384,6 +5311,22 @@
         [
           "the Chinese Communist party",
           1
+        ],
+        [
+          "ACNN",
+          1
+        ],
+        [
+          "CNN",
+          1
+        ],
+        [
+          "Hanergy",
+          1
+        ],
+        [
+          "theMIT Technology Reviewin 2014",
+          1
         ]
       ],
       "people": [
@@ -5393,10 +5336,6 @@
         ],
         [
           "Huarong",
-          2
-        ],
-        [
-          "Li Hejun",
           2
         ],
         [
@@ -5425,6 +5364,10 @@
         ],
         [
           "Bill Gates",
+          1
+        ],
+        [
+          "Steve Jobs",
           1
         ]
       ]
@@ -5488,10 +5431,6 @@
           2
         ],
         [
-          "Alexander Pohl/NurPhoto",
-          1
-        ],
-        [
           "Charlie Munger’s",
           1
         ],
@@ -5513,6 +5452,10 @@
         ],
         [
           "George Calhoun",
+          1
+        ],
+        [
+          "Calhoun",
           1
         ]
       ]
@@ -5538,14 +5481,6 @@
           1
         ],
         [
-          "Rafael Henrique/SOPA Images/LightRocket",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "the Madness of Crowds",
           1
         ],
@@ -5560,12 +5495,24 @@
         [
           "GME Call Option Volume Feb",
           1
+        ],
+        [
+          "Volkwagen",
+          1
+        ],
+        [
+          "Illinois Superconductor Corporation",
+          1
         ]
       ],
       "people": [
         [
           "GME",
           4
+        ],
+        [
+          "Rafael Henrique",
+          1
         ],
         [
           "GME traded4",
@@ -5597,10 +5544,6 @@
         ],
         [
           "Rafael",
-          1
-        ],
-        [
-          "Stevens",
           1
         ]
       ]
@@ -5702,10 +5645,6 @@
           2
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Dartmouth",
           1
         ],
@@ -5724,16 +5663,16 @@
         [
           "NBC",
           1
+        ],
+        [
+          "Media Negative Skew on Covid",
+          1
         ]
       ],
       "people": [
         [
           "Covid",
           3
-        ],
-        [
-          "James Matsumoto",
-          1
         ],
         [
           "Butour",
@@ -5766,6 +5705,10 @@
         [
           "Twitter @GeoCalhoun520",
           1
+        ],
+        [
+          "Rafael",
+          1
         ]
       ]
     },
@@ -5790,10 +5733,6 @@
           2
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Food & Energy",
           1
         ],
@@ -5811,6 +5750,10 @@
         ],
         [
           "Bond Yields",
+          1
+        ],
+        [
+          "Phillips Curve",
           1
         ]
       ],
@@ -5938,10 +5881,6 @@
           5
         ],
         [
-          "Universal History Archive/Universal Images Group",
-          1
-        ],
-        [
           "Fake News",
           1
         ],
@@ -5967,6 +5906,10 @@
         ],
         [
           "Brookings Institute",
+          1
+        ],
+        [
+          "Schroders",
           1
         ]
       ],
@@ -6091,7 +6034,7 @@
         ],
         [
           "Treasury",
-          6
+          5
         ],
         [
           "the Federal Reserve",
@@ -6106,16 +6049,8 @@
           2
         ],
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Dow",
           2
-        ],
-        [
-          "Federal Reserve Board",
-          1
         ],
         [
           "The Institute for New Economic Thinking",
@@ -6123,6 +6058,14 @@
         ],
         [
           "Finance & Society",
+          1
+        ],
+        [
+          "IMF",
+          1
+        ],
+        [
+          "Central Bank",
           1
         ]
       ],
@@ -6137,11 +6080,7 @@
         ],
         [
           "Alan Greenspan",
-          5
-        ],
-        [
-          "Janet Yellen",
-          2
+          4
         ],
         [
           "McChesney Martin",
@@ -6152,19 +6091,23 @@
           2
         ],
         [
-          "Photo",
-          2
-        ],
-        [
           "Ben Bernanke",
           2
         ],
         [
-          "Mark Wilson",
+          "William McChesney Martin",
           1
         ],
         [
-          "William McChesney Martin",
+          "William",
+          1
+        ],
+        [
+          "Martin’s",
+          1
+        ],
+        [
+          "Norman Montagu",
           1
         ]
       ]
@@ -6176,18 +6119,6 @@
         [
           "Fed",
           2
-        ],
-        [
-          "Banknotes of US Dollar",
-          1
-        ],
-        [
-          "US Dollar",
-          1
-        ],
-        [
-          "Getty Images",
-          1
         ],
         [
           "Social Security",
@@ -6212,13 +6143,21 @@
         [
           "Elliott Associates",
           1
+        ],
+        [
+          "Stevens Institute of Technology",
+          1
+        ],
+        [
+          "the Hanlon Financial Systems Research Center",
+          1
+        ],
+        [
+          "the National Science Foundation",
+          1
         ]
       ],
       "people": [
-        [
-          "Zhang Peng/LightRocket",
-          1
-        ],
         [
           "Headline",
           1
@@ -6254,6 +6193,10 @@
         [
           "George Calhoun",
           1
+        ],
+        [
+          "Calhoun",
+          1
         ]
       ]
     },
@@ -6274,14 +6217,6 @@
           3
         ],
         [
-          "Senate",
-          1
-        ],
-        [
-          "the Russell Senate Office Building",
-          1
-        ],
-        [
           "Scott",
           1
         ],
@@ -6300,24 +6235,20 @@
         [
           "the Personal Consumption Expenditures Index",
           1
+        ],
+        [
+          "the Department of Commerce",
+          1
+        ],
+        [
+          "Global Price of Crude Oil - April",
+          1
         ]
       ],
       "people": [
         [
           "Headline",
           2
-        ],
-        [
-          "Rick Scott",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Kevin Dietsch",
-          1
         ],
         [
           "Core",
@@ -6340,10 +6271,6 @@
         [
           "Motor Vehicle Insurance Index",
           2
-        ],
-        [
-          "the Bureau of Engraving",
-          1
         ],
         [
           "The Bureau of Engraving",
@@ -6376,13 +6303,13 @@
         [
           "the Motor Vehicle Insurance Index",
           1
+        ],
+        [
+          "Motor Vehicle Insurance Cost Per Mile Driven",
+          1
         ]
       ],
       "people": [
-        [
-          "Mark Wilson",
-          1
-        ],
         [
           "Miles Driven",
           1
@@ -6434,10 +6361,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "IRS",
           1
         ],
@@ -6456,6 +6379,10 @@
         [
           "Covid-19 Diagnostic Testing Prices",
           1
+        ],
+        [
+          "Medicare",
+          1
         ]
       ],
       "people": [
@@ -6469,10 +6396,6 @@
         ],
         [
           "Covid 19",
-          1
-        ],
-        [
-          "Lindsey Nicholson/",
           1
         ],
         [
@@ -6602,10 +6525,6 @@
           2
         ],
         [
-          "Warner",
-          1
-        ],
-        [
           "The Bureau of Labor Statistics",
           1
         ],
@@ -6627,6 +6546,10 @@
         ],
         [
           "Fed",
+          1
+        ],
+        [
+          "thePersonal Consumption Expenditure Index",
           1
         ]
       ],
@@ -6682,14 +6605,6 @@
           1
         ],
         [
-          "Universal History Archive/Universal Images Group",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "the Bureau of Labor Statistics",
           1
         ],
@@ -6707,6 +6622,14 @@
         ],
         [
           "White/US National Archives",
+          1
+        ],
+        [
+          "Smith Collection/Gado/",
+          1
+        ],
+        [
+          "US Treasuries",
           1
         ]
       ],
@@ -6732,7 +6655,7 @@
           1
         ],
         [
-          "John",
+          "John...",
           1
         ],
         [
@@ -6758,19 +6681,11 @@
       "date": "2021-06-24",
       "orgs": [
         [
-          "Getty Images",
-          3
-        ],
-        [
           "Bloomberg",
           3
         ],
         [
           "Softbank",
-          3
-        ],
-        [
-          "Alibaba Group",
           2
         ],
         [
@@ -6796,6 +6711,14 @@
         [
           "Ma",
           1
+        ],
+        [
+          "TheSpeech",
+          1
+        ],
+        [
+          "Easing China Detention Fears",
+          1
         ]
       ],
       "people": [
@@ -6805,7 +6728,7 @@
         ],
         [
           "Jack Ma",
-          11
+          9
         ],
         [
           "Jack",
@@ -6862,18 +6785,6 @@
           2
         ],
         [
-          "the New York Stock Exchange",
-          1
-        ],
-        [
-          "NYSE",
-          1
-        ],
-        [
-          "fed",
-          1
-        ],
-        [
           "The Federal Reserve",
           1
         ],
@@ -6884,15 +6795,23 @@
         [
           "Bond",
           1
+        ],
+        [
+          "the Federal Reserve",
+          1
+        ],
+        [
+          "fromBarron",
+          1
+        ],
+        [
+          "Correlation of Stock Market Gains",
+          1
         ]
       ],
       "people": [
         [
           "Ben Bernanke",
-          1
-        ],
-        [
-          "Spencer Platt/Getty Images",
           1
         ],
         [
@@ -6934,10 +6853,6 @@
           4
         ],
         [
-          "Capitol Hill",
-          1
-        ],
-        [
           "The Bureau of Labor Statistics",
           1
         ],
@@ -6968,17 +6883,13 @@
         [
           "BLS",
           1
+        ],
+        [
+          "theCongressional Budget Officedecided toexcludeUsed Cars",
+          1
         ]
       ],
       "people": [
-        [
-          "Ron Johnson",
-          1
-        ],
-        [
-          "Drew Angerer",
-          1
-        ],
         [
           "Core",
           1
@@ -7034,10 +6945,6 @@
           2
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "the “Uber of China",
           1
         ],
@@ -7047,6 +6954,10 @@
         ],
         [
           "the Ant Group",
+          1
+        ],
+        [
+          "the Chinese Uber",
           1
         ]
       ],
@@ -7068,7 +6979,7 @@
           1
         ],
         [
-          "Paul Yeung/South",
+          "Yeung Beijing’s",
           1
         ],
         [
@@ -7178,10 +7089,6 @@
           1
         ],
         [
-          "Keystone/Hulton Archive/Getty Images",
-          1
-        ],
-        [
           "Great Extinction",
           1
         ],
@@ -7211,6 +7118,10 @@
         ],
         [
           "DMV",
+          1
+        ],
+        [
+          "the Department of Motor Vehicles",
           1
         ]
       ],
@@ -7254,14 +7165,6 @@
           2
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "No-Change/Non-Event",
           1
         ],
@@ -7276,20 +7179,20 @@
         [
           "the Greater Good",
           1
+        ],
+        [
+          "Society",
+          1
+        ],
+        [
+          "Social Security",
+          1
         ]
       ],
       "people": [
         [
           "Huarong",
           19
-        ],
-        [
-          "Mark RALSTON",
-          1
-        ],
-        [
-          "MARK RALSTON/AFP",
-          1
         ],
         [
           "GSE",
@@ -7317,6 +7220,14 @@
         ],
         [
           "Xi Jinping",
+          1
+        ],
+        [
+          "Herbert Hoover’s",
+          1
+        ],
+        [
+          "Rafael",
           1
         ]
       ]
@@ -7376,14 +7287,6 @@
           3
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "Jim Dyson/Getty Images",
-          1
-        ],
-        [
           "Bill Clinton’s",
           1
         ],
@@ -7414,10 +7317,6 @@
           4
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Greece True",
           1
         ],
@@ -7443,6 +7342,10 @@
         ],
         [
           "Stevens Institute of Technology",
+          1
+        ],
+        [
+          "the Hanlon Financial Systems Research Center",
           1
         ]
       ],
@@ -7494,15 +7397,15 @@
           3
         ],
         [
+          "Siena",
+          3
+        ],
+        [
           "Stevens Institute of Technology",
           2
         ],
         [
           "Ford Motor",
-          2
-        ],
-        [
-          "Siena",
           2
         ],
         [
@@ -7578,14 +7481,6 @@
           1
         ],
         [
-          "VCG Wilson/Corbis",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "Finance",
           1
         ],
@@ -7608,6 +7503,14 @@
         [
           "the Federal Reserve",
           1
+        ],
+        [
+          "Treasury",
+          1
+        ],
+        [
+          "Taper Tantrum",
+          1
         ]
       ],
       "people": [
@@ -7616,15 +7519,15 @@
           6
         ],
         [
-          "Jerome Powell",
-          2
-        ],
-        [
           "Phenomenon",
           1
         ],
         [
           "Covid",
+          1
+        ],
+        [
+          "Jerome Powell",
           1
         ],
         [
@@ -7640,15 +7543,15 @@
           1
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "Alex Wong",
-          1
-        ],
-        [
           "John Maynard Keynes",
+          1
+        ],
+        [
+          "Carlo Alberto De Casa",
+          1
+        ],
+        [
+          "Greenspan-ian",
           1
         ]
       ]
@@ -7674,10 +7577,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "country’soil",
           1
         ],
@@ -7695,6 +7594,10 @@
         ],
         [
           "Semiconductor Manufacturing International Corp.",
+          1
+        ],
+        [
+          "TMSC",
           1
         ]
       ],
@@ -7726,22 +7629,6 @@
           17
         ],
         [
-          "ILLINOIS - JUNE",
-          1
-        ],
-        [
-          "Chair, Board of Governors",
-          1
-        ],
-        [
-          "Federal Reserve",
-          1
-        ],
-        [
-          "the Federal Reserve Bank of Chicago",
-          1
-        ],
-        [
           "the Federal Reserve",
           1
         ],
@@ -7760,16 +7647,28 @@
         [
           "Treasurys",
           1
+        ],
+        [
+          "Treasury",
+          1
+        ],
+        [
+          "The Ngram of \"Messaging",
+          1
+        ],
+        [
+          "ABC",
+          1
+        ],
+        [
+          "NBC",
+          1
         ]
       ],
       "people": [
         [
           "Jerome Powell",
-          3
-        ],
-        [
-          "Scott Olson",
-          1
+          2
         ],
         [
           "Tapering Powell",
@@ -7802,6 +7701,10 @@
         [
           "Claude Shannon",
           1
+        ],
+        [
+          "John Maynard Keynes",
+          1
         ]
       ]
     },
@@ -7815,11 +7718,7 @@
         ],
         [
           "CCTV",
-          8
-        ],
-        [
-          "Getty Images",
-          3
+          4
         ],
         [
           "Ch’in",
@@ -7847,6 +7746,10 @@
         ],
         [
           "theWashington Post",
+          1
+        ],
+        [
+          "Prada Red",
           1
         ]
       ],
@@ -7888,7 +7791,7 @@
           1
         ],
         [
-          "Jason Redmond / AFP",
+          "Jack Ma",
           1
         ]
       ]
@@ -7897,10 +7800,6 @@
       "slug": "why-china-probably-wont-go-to-war-over-taiwans-semiconductor-riches",
       "date": "2021-09-29",
       "orgs": [
-        [
-          "Getty Images",
-          2
-        ],
         [
           "the X-Fab",
           1
@@ -7911,10 +7810,6 @@
         ],
         [
           "The X-Fab Semiconductor Foundries AG",
-          1
-        ],
-        [
-          "Martin Schutt",
           1
         ],
         [
@@ -7936,6 +7831,14 @@
         [
           "BCG/SIA",
           1
+        ],
+        [
+          "Intel",
+          1
+        ],
+        [
+          "Taiwan Semiconductor Mftg Corp.",
+          1
         ]
       ],
       "people": [
@@ -7948,6 +7851,10 @@
           2
         ],
         [
+          "Ina",
+          1
+        ],
+        [
           "IC’s",
           1
         ],
@@ -7957,10 +7864,6 @@
         ],
         [
           "Donald Trump",
-          1
-        ],
-        [
-          "Sergio LIMA / AFP",
           1
         ],
         [
@@ -7978,16 +7881,8 @@
       "date": "2021-09-30",
       "orgs": [
         [
-          "IBM",
-          2
-        ],
-        [
           "Foundry",
           2
-        ],
-        [
-          "FISHKILL",
-          1
         ],
         [
           "Lexus",
@@ -8016,13 +7911,17 @@
         [
           "the Boston Consulting Group",
           1
+        ],
+        [
+          "the Semiconductor Industry Association",
+          1
+        ],
+        [
+          "the Semiconductor Industry",
+          1
         ]
       ],
       "people": [
-        [
-          "Mario Tama",
-          1
-        ],
         [
           "Packager",
           1
@@ -8102,10 +8001,6 @@
           2
         ],
         [
-          "CARDIFF",
-          1
-        ],
-        [
           "the Semiconductor Industry Association",
           1
         ],
@@ -8124,13 +8019,13 @@
         [
           "Business Model",
           1
+        ],
+        [
+          "Fabless IC",
+          1
         ]
       ],
       "people": [
-        [
-          "Matthew Horwood/Getty Images",
-          1
-        ],
         [
           "Y.",
           1
@@ -8166,27 +8061,7 @@
       "date": "2021-10-18",
       "orgs": [
         [
-          "Getty Images",
-          2
-        ],
-        [
-          "Zhejiang Print Centennial Art Exhibition",
-          1
-        ],
-        [
-          "Zhejiang Art Museum",
-          1
-        ],
-        [
           "CCP",
-          1
-        ],
-        [
-          "Visual China Group",
-          1
-        ],
-        [
-          "Getty Images/Visual China Group",
           1
         ],
         [
@@ -8204,16 +8079,36 @@
         [
           "Illinois Superconductor Corporation",
           1
+        ],
+        [
+          "Elliott Associates",
+          1
+        ],
+        [
+          "Stevens Institute of Technology",
+          1
+        ],
+        [
+          "the Hanlon Financial Systems Research Center",
+          1
+        ],
+        [
+          "the National Science Foundation",
+          1
+        ],
+        [
+          "Industry/University Cooperative Research Center",
+          1
         ]
       ],
       "people": [
         [
-          "Jack Ma",
-          9
-        ],
-        [
           "Jack",
           8
+        ],
+        [
+          "Jack Ma",
+          7
         ],
         [
           "Ma",
@@ -8282,23 +8177,19 @@
           2
         ],
         [
-          "Xu Congjun/VCG",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "Design, Fabrication",
+          1
+        ],
+        [
+          "Semiconductor Manufacturing Equipment",
+          1
+        ],
+        [
+          "Expanded Industry Landscap",
           1
         ]
       ],
       "people": [
-        [
-          "Photo",
-          1
-        ],
         [
           "Qualcomm",
           1
@@ -8376,10 +8267,6 @@
           2
         ],
         [
-          "Oliver Morris",
-          1
-        ],
-        [
           "Jinjia",
           1
         ],
@@ -8442,22 +8329,22 @@
           2
         ],
         [
-          "the Alibaba Group",
-          1
-        ],
-        [
           "the Jack Ma Foundation",
           1
         ],
         [
           "the Ant Group",
           1
+        ],
+        [
+          "Party A",
+          1
         ]
       ],
       "people": [
         [
           "Jack Ma",
-          8
+          7
         ],
         [
           "Jack",
@@ -8480,10 +8367,6 @@
           2
         ],
         [
-          "Wang He/Getty Images",
-          1
-        ],
-        [
           "Warren Buffet’s Berkshire Hathaway",
           1
         ],
@@ -8493,6 +8376,10 @@
         ],
         [
           "Vladimir Putin",
+          1
+        ],
+        [
+          "Value Destroyed",
           1
         ]
       ]
@@ -8510,18 +8397,6 @@
           2
         ],
         [
-          "the New York Stock Exchange",
-          1
-        ],
-        [
-          "Alibaba Group",
-          1
-        ],
-        [
-          "IPO",
-          1
-        ],
-        [
           "The New York Times",
           1
         ],
@@ -8534,11 +8409,23 @@
           1
         ],
         [
-          "Getty Images",
+          "Next Question",
           1
         ],
         [
-          "Next Question",
+          "theAlibabastock",
+          1
+        ],
+        [
+          "Ma’s",
+          1
+        ],
+        [
+          "Jack Ma Inc.",
+          1
+        ],
+        [
+          "Ant Group",
           1
         ]
       ],
@@ -8560,14 +8447,6 @@
           2
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "Andrew Burton",
-          1
-        ],
-        [
           "Gamestop",
           1
         ],
@@ -8581,6 +8460,14 @@
         ],
         [
           "Elvis",
+          1
+        ],
+        [
+          "Orwellian",
+          1
+        ],
+        [
+          "Jack Maisbeing",
           1
         ]
       ]
@@ -8602,18 +8489,6 @@
           2
         ],
         [
-          "the State Dining Room of",
-          1
-        ],
-        [
-          "the White House",
-          1
-        ],
-        [
-          "Photo by Doug Mills/Pool/Getty Images",
-          1
-        ],
-        [
           "the Federal Government",
           1
         ],
@@ -8628,27 +8503,27 @@
         [
           "theWall Street Journal",
           1
+        ],
+        [
+          "the Semiconductor Industry Association",
+          1
+        ],
+        [
+          "Congress",
+          1
+        ],
+        [
+          "Commerce",
+          1
         ]
       ],
       "people": [
-        [
-          "Joe Biden",
-          2
-        ],
         [
           "Biden",
           2
         ],
         [
           "Andy Grove",
-          1
-        ],
-        [
-          "Jake Sullivan",
-          1
-        ],
-        [
-          "Amr Alfiky-Pool",
           1
         ],
         [
@@ -8678,20 +8553,8 @@
           2
         ],
         [
-          "House",
-          2
-        ],
-        [
-          "Raimondo",
-          2
-        ],
-        [
           "Huawei",
           2
-        ],
-        [
-          "CARDIFF",
-          1
         ],
         [
           "Senate",
@@ -8700,13 +8563,21 @@
         [
           "EU",
           1
+        ],
+        [
+          "House",
+          1
+        ],
+        [
+          "Commerce",
+          1
+        ],
+        [
+          "Raimondo",
+          1
         ]
       ],
       "people": [
-        [
-          "Matthew Horwood/Getty Images",
-          1
-        ],
         [
           "Mario Draghi",
           1
@@ -8742,6 +8613,10 @@
         [
           "Raimondo",
           1
+        ],
+        [
+          "IC",
+          1
         ]
       ]
     },
@@ -8750,16 +8625,8 @@
       "date": "2021-11-29",
       "orgs": [
         [
-          "IBM",
-          2
-        ],
-        [
           "CHIPS",
           2
-        ],
-        [
-          "FISHKILL",
-          1
         ],
         [
           "the U.S. Senate",
@@ -8788,13 +8655,13 @@
         [
           "SIA",
           1
+        ],
+        [
+          "Investment Programs",
+          1
         ]
       ],
       "people": [
-        [
-          "Mario Tama",
-          1
-        ],
         [
           "Non-U.S.",
           1
@@ -8826,14 +8693,6 @@
           3
         ],
         [
-          "Commerce Gina Raimondo",
-          1
-        ],
-        [
-          "House",
-          1
-        ],
-        [
           "Raimondo",
           1
         ],
@@ -8855,6 +8714,14 @@
         ],
         [
           "Success",
+          1
+        ],
+        [
+          "The U.S. Semiconductor Industry Association",
+          1
+        ],
+        [
+          "SIA",
           1
         ]
       ],
@@ -8894,10 +8761,6 @@
           2
         ],
         [
-          "Andia/Universal Images Group",
-          1
-        ],
-        [
           "the Ant Group’s",
           1
         ],
@@ -8915,6 +8778,10 @@
         ],
         [
           "Exxon’s",
+          1
+        ],
+        [
+          "Citigroup",
           1
         ]
       ],
@@ -8978,10 +8845,6 @@
           1
         ],
         [
-          "Smith Collection/Gado/Getty Images",
-          1
-        ],
-        [
           "MSCI’s Emerging Markets Index",
           1
         ],
@@ -8990,19 +8853,23 @@
           1
         ],
         [
-          "Photo by Stefano Bianchetti/Corbis",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "Incumbents",
           1
         ],
         [
           "Zoom Video Communications, Inc.",
+          1
+        ],
+        [
+          "Businessreporter",
+          1
+        ],
+        [
+          "treasury",
+          1
+        ],
+        [
+          "TheTesla Float",
           1
         ]
       ],
@@ -9058,19 +8925,11 @@
           2
         ],
         [
-          "WUHAN",
-          1
-        ],
-        [
           "The Palace Museum",
           1
         ],
         [
           "The Beijing Municipal Education Commission",
-          1
-        ],
-        [
-          "Getty Images",
           1
         ],
         [
@@ -9092,28 +8951,20 @@
         [
           "Reuters",
           1
+        ],
+        [
+          "theFinancial Times",
+          1
+        ],
+        [
+          "TheEconomistestimates",
+          1
         ]
       ],
       "people": [
         [
           "Covid",
           21
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
-          "Tiananmen",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Betsy Joles",
-          1
         ],
         [
           "theCovid",
@@ -9142,10 +8993,6 @@
           5
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Comparison of Stock Market Performance Jul 1-Dec 31",
           1
         ],
@@ -9158,10 +9005,6 @@
           1
         ],
         [
-          "Parliament",
-          1
-        ],
-        [
           "a State of National Emergency",
           1
         ],
@@ -9170,11 +9013,11 @@
           1
         ],
         [
-          "Hagen Hopkins/Getty Images",
+          "Omicron",
           1
         ],
         [
-          "Omicron",
+          "Wuhan/Hubei’s Covid",
           1
         ]
       ],
@@ -9189,18 +9032,10 @@
         ],
         [
           "Jacinda Ardern",
-          3
-        ],
-        [
-          "Shang Hongtao/VCG",
-          1
+          2
         ],
         [
           "Covid Mortality",
-          1
-        ],
-        [
-          "Woohae Cho/Getty Images",
           1
         ],
         [
@@ -9230,16 +9065,8 @@
           3
         ],
         [
-          "STR",
-          2
-        ],
-        [
           "NHC",
           2
-        ],
-        [
-          "Getty Images",
-          1
         ],
         [
           "Chinese Tech",
@@ -9251,6 +9078,14 @@
         ],
         [
           "Chinese Equities Markets",
+          1
+        ],
+        [
+          "Johns Hopkins University",
+          1
+        ],
+        [
+          "The New York Times",
           1
         ]
       ],
@@ -9310,10 +9145,6 @@
           2
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Wuhan/Hubei",
           1
         ],
@@ -9340,10 +9171,6 @@
           1
         ],
         [
-          "Photo",
-          1
-        ],
-        [
           "Covid Deaths",
           1
         ]
@@ -9354,19 +9181,11 @@
       "date": "2022-01-25",
       "orgs": [
         [
-          "Getty Images",
-          2
-        ],
-        [
-          "COVID-19",
-          2
-        ],
-        [
           "theSciencearticle",
           2
         ],
         [
-          "the American Association for the Advancement of",
+          "the American Association for the Advancement of... Science",
           1
         ],
         [
@@ -9374,11 +9193,7 @@
           1
         ],
         [
-          "BENGALURU",
-          1
-        ],
-        [
-          "PPE",
+          "COVID-19",
           1
         ],
         [
@@ -9392,6 +9207,18 @@
         [
           "Naturemagazine",
           1
+        ],
+        [
+          "The World Health Organization (WHO",
+          1
+        ],
+        [
+          "TheNaturearticle",
+          1
+        ],
+        [
+          "the Institute for Health Metrics and Evaluation (IMHE",
+          1
         ]
       ],
       "people": [
@@ -9400,27 +9227,11 @@
           25
         ],
         [
-          "COVID-19",
-          2
-        ],
-        [
-          "Abhishek Chinnappa/Getty Images",
-          1
-        ],
-        [
           "Covid Deaths",
           1
         ],
         [
-          "Chris Duncan",
-          1
-        ],
-        [
-          "Constance",
-          1
-        ],
-        [
-          "COVID",
+          "COVID-19",
           1
         ],
         [
@@ -9462,15 +9273,15 @@
           2
         ],
         [
-          "Federal Reserve Board",
+          "theFinancial Timescalls “Team Transitory",
           1
         ],
         [
-          "the Senate Banking,",
+          "Volckerism",
           1
         ],
         [
-          "Housing and Urban Affairs Committee",
+          "the Personal Consumption Expediters Index",
           1
         ]
       ],
@@ -9481,18 +9292,6 @@
         ],
         [
           "Jerome Powell",
-          2
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Alex Wong",
-          1
-        ],
-        [
-          "Justin Sullivan/Getty Images",
           1
         ],
         [
@@ -9513,6 +9312,14 @@
         ],
         [
           "Merriam Webster",
+          1
+        ],
+        [
+          "M2",
+          1
+        ],
+        [
+          "Steve Jobs",
           1
         ]
       ]
@@ -9566,14 +9373,6 @@
         [
           "Core",
           2
-        ],
-        [
-          "Ron Johnson",
-          1
-        ],
-        [
-          "Drew Angerer",
-          1
         ],
         [
           "Outlier",
@@ -9650,10 +9449,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Congress",
           1
         ],
@@ -9675,6 +9470,10 @@
         ],
         [
           "SocGen",
+          1
+        ],
+        [
+          "FDR.(Well",
           1
         ]
       ],
@@ -9758,11 +9557,11 @@
           1
         ],
         [
-          "Getty Images",
+          "the European Central Bank",
           1
         ],
         [
-          "the European Central Bank",
+          "the Bureau of Economic Analysis",
           1
         ]
       ],
@@ -9874,14 +9673,6 @@
           4
         ],
         [
-          "PALM SPRINGS",
-          1
-        ],
-        [
-          "Shell",
-          1
-        ],
-        [
           "Congressional Commission",
           1
         ],
@@ -9908,16 +9699,20 @@
         [
           "YouTubes",
           1
+        ],
+        [
+          "Response",
+          1
+        ],
+        [
+          "the Bureau of Labor Statistics",
+          1
         ]
       ],
       "people": [
         [
           "Covid",
           3
-        ],
-        [
-          "George Rose/Getty Images",
-          1
         ],
         [
           "theBoskin",
@@ -9949,10 +9744,6 @@
       "slug": "chinas-covid-catastrophe-contextual-evidence-part-1-demography-economics",
       "date": "2022-09-12",
       "orgs": [
-        [
-          "COVID-19",
-          1
-        ],
         [
           "The Chinese Stock Market",
           1
@@ -9988,6 +9779,10 @@
         [
           "RUMW",
           1
+        ],
+        [
+          "the U.S.",
+          1
         ]
       ],
       "people": [
@@ -10001,14 +9796,6 @@
         ],
         [
           "COVID",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Kevin Frayer/Getty Images",
           1
         ],
         [
@@ -10046,14 +9833,6 @@
           2
         ],
         [
-          "Eduardo Parra/Europa Press",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "Ethereum’s",
           1
         ],
@@ -10067,6 +9846,14 @@
         ],
         [
           "Fiat",
+          1
+        ],
+        [
+          "DeFi",
+          1
+        ],
+        [
+          "Apple",
           1
         ]
       ],
@@ -10082,10 +9869,6 @@
         [
           "Ethereum",
           2
-        ],
-        [
-          "Ethereum Merge'",
-          1
         ],
         [
           "Bernie Madoff",
@@ -10130,14 +9913,6 @@
           2
         ],
         [
-          "the Cboe Global Markets",
-          1
-        ],
-        [
-          "CBOE Holdings, Inc.",
-          1
-        ],
-        [
           "Comparison of Market Values Destroyed 2008",
           1
         ],
@@ -10148,16 +9923,16 @@
         [
           "the Put/Call Ratio",
           1
+        ],
+        [
+          "White Paper",
+          1
         ]
       ],
       "people": [
         [
           "Koch",
           3
-        ],
-        [
-          "Scott Olson",
-          1
         ],
         [
           "Robert Koch",
@@ -10180,14 +9955,6 @@
         [
           "Fed",
           4
-        ],
-        [
-          "Exxon",
-          1
-        ],
-        [
-          "Capitol Hill",
-          1
         ],
         [
           "the Federal Reserve",
@@ -10215,6 +9982,14 @@
         ],
         [
           "supply(which",
+          1
+        ],
+        [
+          "Expectations",
+          1
+        ],
+        [
+          "The Good News",
           1
         ]
       ],
@@ -10288,10 +10063,6 @@
       ],
       "people": [
         [
-          "Scott Olson",
-          2
-        ],
-        [
           "Covid",
           1
         ],
@@ -10304,19 +10075,7 @@
           1
         ],
         [
-          "Denis Charlet / AFP",
-          1
-        ],
-        [
-          "DENIS CHARLET/AFP",
-          1
-        ],
-        [
           "Roundup Ready",
-          1
-        ],
-        [
-          "David McNew/Getty Images",
           1
         ],
         [
@@ -10330,15 +10089,7 @@
       "date": "2022-10-11",
       "orgs": [
         [
-          "Getty Images",
-          3
-        ],
-        [
           "Neo & Bee",
-          2
-        ],
-        [
-          "NICOSIA",
           1
         ],
         [
@@ -10354,10 +10105,6 @@
           1
         ],
         [
-          "Benoit PEYRUCQ / AFP",
-          1
-        ],
-        [
           "Thomson Reuters",
           1
         ],
@@ -10367,6 +10114,18 @@
         ],
         [
           "Quebecon March 19, 2018",
+          1
+        ],
+        [
+          "Visa",
+          1
+        ],
+        [
+          "Bitcoin Electricity Consumption Against",
+          1
+        ],
+        [
+          "The U.S Treasury",
           1
         ]
       ],
@@ -10380,10 +10139,6 @@
           6
         ],
         [
-          "Photo",
-          2
-        ],
-        [
           "Alexander Vinnik",
           2
         ],
@@ -10392,15 +10147,7 @@
           1
         ],
         [
-          "Andrew Caballero-Reynolds",
-          1
-        ],
-        [
           "Blockchain",
-          1
-        ],
-        [
-          "Lars Hagberg / AFP",
           1
         ],
         [
@@ -10409,6 +10156,10 @@
         ],
         [
           "Koichiro Wada",
+          1
+        ],
+        [
+          "Wired Magazinetells",
           1
         ]
       ]
@@ -10438,10 +10189,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Pimco",
           1
         ],
@@ -10455,6 +10202,10 @@
         ],
         [
           "Wikipedia’s Current Events",
+          1
+        ],
+        [
+          "Antarctic",
           1
         ]
       ],
@@ -10490,10 +10241,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "POV",
           1
         ],
@@ -10512,17 +10259,13 @@
         [
           "Economistattributes",
           1
+        ],
+        [
+          "the Mercatus Institute of George Mason University",
+          1
         ]
       ],
       "people": [
-        [
-          "Carrie Shaltz",
-          1
-        ],
-        [
-          "Patrick McMullan",
-          1
-        ],
         [
           "Chris Miller",
           1
@@ -10542,31 +10285,11 @@
           6
         ],
         [
-          "TX - FEBRUARY",
-          1
-        ],
-        [
-          "Apache Corporations",
-          1
-        ],
-        [
           "Apache",
           1
         ],
         [
           "EU",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "STR",
-          1
-        ],
-        [
-          "Getty Images",
           1
         ],
         [
@@ -10576,17 +10299,29 @@
         [
           "CNN",
           1
+        ],
+        [
+          "Liquid Natural Gas",
+          1
+        ],
+        [
+          "Producer Price Index",
+          1
+        ],
+        [
+          "Retail Inventory Surge Inventory-to-Sales",
+          1
+        ],
+        [
+          "Walmart",
+          1
+        ],
+        [
+          "Target",
+          1
         ]
       ],
       "people": [
-        [
-          "Deadwood",
-          1
-        ],
-        [
-          "Spencer Platt/Getty Images",
-          1
-        ],
         [
           "Putin",
           1
@@ -10622,14 +10357,6 @@
           2
         ],
         [
-          "Chicago Board Options Exchange",
-          1
-        ],
-        [
-          "CBOE",
-          1
-        ],
-        [
           "the Federal Reserve",
           1
         ],
@@ -10640,16 +10367,20 @@
         [
           "Great Truth",
           1
+        ],
+        [
+          "the Wisdom of Crowds",
+          1
+        ],
+        [
+          "Efficient Market Theory",
+          1
         ]
       ],
       "people": [
         [
           "Surowiecki",
           4
-        ],
-        [
-          "Scott Olson",
-          1
         ],
         [
           "James Surowiecki’s",
@@ -10682,6 +10413,10 @@
         [
           "Kalshi",
           1
+        ],
+        [
+          "USD Stablecoins",
+          1
         ]
       ]
     },
@@ -10700,10 +10435,6 @@
         [
           "Antigua & Barbuda",
           2
-        ],
-        [
-          "the Chicago Mercantile Exchange",
-          1
         ],
         [
           "Bankman-Fried",
@@ -10728,20 +10459,16 @@
         [
           "New Clearinghouse Models",
           1
+        ],
+        [
+          "Amazon",
+          1
         ]
       ],
       "people": [
         [
           "Bankman-Fried",
           3
-        ],
-        [
-          "Terrence A. Duffy",
-          1
-        ],
-        [
-          "Sam",
-          1
         ],
         [
           "Christopher Edmonds",
@@ -10770,6 +10497,10 @@
         [
           "Refinitiv",
           1
+        ],
+        [
+          "Jonathan Cheesman",
+          1
         ]
       ]
     },
@@ -10786,19 +10517,7 @@
           2
         ],
         [
-          "Designated Market Maker IMC",
-          1
-        ],
-        [
-          "the New York Stock Exchange",
-          1
-        ],
-        [
           "GMT",
-          1
-        ],
-        [
-          "Getty Images",
           1
         ],
         [
@@ -10815,6 +10534,18 @@
         ],
         [
           "CBOE",
+          1
+        ],
+        [
+          "buyPutoptions",
+          1
+        ],
+        [
+          "the Put/Call Ratio (PCR",
+          1
+        ],
+        [
+          "Put/Call Ratio",
           1
         ]
       ],
@@ -10844,10 +10575,6 @@
         [
           "the Federal Reserve",
           3
-        ],
-        [
-          "Scott Barbour/Getty Images",
-          1
         ],
         [
           "The Federal Reserve",
@@ -10966,14 +10693,6 @@
           6
         ],
         [
-          "Federal Reserve Board",
-          1
-        ],
-        [
-          "Federal Open Market Committee",
-          1
-        ],
-        [
           "the Bureau of Labor Statistics",
           1
         ],
@@ -10988,6 +10707,14 @@
         [
           "theBureau of Economic Analysis",
           1
+        ],
+        [
+          "MoM",
+          1
+        ],
+        [
+          "the Brookings Institute",
+          1
         ]
       ],
       "people": [
@@ -10998,18 +10725,6 @@
         [
           "MoM",
           5
-        ],
-        [
-          "Jerome Powell",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Samuel Corum",
-          1
         ]
       ]
     },
@@ -11017,14 +10732,6 @@
       "slug": "the-impact-of-chinas-zero-covid-exit-is-china-really-vaccinated",
       "date": "2022-12-31",
       "orgs": [
-        [
-          "STR",
-          2
-        ],
-        [
-          "PPE",
-          1
-        ],
         [
           "Chinas",
           1
@@ -11050,11 +10757,15 @@
           1
         ],
         [
-          "Getty Images",
+          "the Chinese Medical Association",
           1
         ],
         [
-          "the Chinese Medical Association",
+          "Chinareallyvaccinated",
+          1
+        ],
+        [
+          "the World Health Organization",
           1
         ]
       ],
@@ -11069,14 +10780,6 @@
         ],
         [
           "COVID",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Kevin Frayer/Getty Images",
           1
         ],
         [
@@ -11106,11 +10809,7 @@
           2
         ],
         [
-          "Labor Statistics BERLIN",
-          1
-        ],
-        [
-          "GERMANY - JANUARY",
+          "Labor Statistics",
           1
         ],
         [
@@ -11136,6 +10835,10 @@
         [
           "WhenGeneral",
           1
+        ],
+        [
+          "The Dallas Fed",
+          1
         ]
       ],
       "people": [
@@ -11148,7 +10851,7 @@
           1
         ],
         [
-          "Andreas Rentz/Getty Images",
+          "Andreas Rentz/",
           1
         ],
         [
@@ -11182,19 +10885,11 @@
           2
         ],
         [
-          "Kara/Getty Images",
-          1
-        ],
-        [
           "USDA",
           1
         ],
         [
           "The Washington Post",
-          1
-        ],
-        [
-          "HOLIT",
           1
         ],
         [
@@ -11208,6 +10903,14 @@
         [
           "Capitalism Theory",
           1
+        ],
+        [
+          "the United Egg Producers Association",
+          1
+        ],
+        [
+          "a Scientific Advisory Committee",
+          1
         ]
       ],
       "people": [
@@ -11216,19 +10919,11 @@
           1
         ],
         [
-          "Paula Bronstein/Getty Images",
-          1
-        ],
-        [
           "Seller",
           1
         ],
         [
           "Buyer",
-          1
-        ],
-        [
-          "Getty Images",
           1
         ],
         [
@@ -11262,14 +10957,6 @@
           2
         ],
         [
-          "Keystone-France/Gamma-Keystone",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "the Personal Consumption Expenditure Price Index",
           1
         ],
@@ -11283,6 +10970,14 @@
         ],
         [
           "Labor",
+          1
+        ],
+        [
+          "theConsumer Price",
+          1
+        ],
+        [
+          "the Bureau of Economic Analysis",
           1
         ]
       ],
@@ -11338,14 +11033,6 @@
           2
         ],
         [
-          "Becky's Diner",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "The US Dept of Agriculture",
           1
         ],
@@ -11368,20 +11055,20 @@
         [
           "The Federal Reserve",
           1
+        ],
+        [
+          "Fed Funds",
+          1
+        ],
+        [
+          "the Personal Consumption Expenditure Index",
+          1
         ]
       ],
       "people": [
         [
           "Bias",
           5
-        ],
-        [
-          "Mike Sajecki",
-          1
-        ],
-        [
-          "Gabe Souza",
-          1
         ],
         [
           "Cortez Masto",
@@ -11456,19 +11143,11 @@
           4
         ],
         [
-          "David McNew/Getty Images",
-          1
-        ],
-        [
           "Covid",
           1
         ],
         [
           "Univ",
-          1
-        ],
-        [
-          "Jerome Powell",
           1
         ],
         [
@@ -11490,18 +11169,6 @@
           2
         ],
         [
-          "Federal Reserve Board",
-          1
-        ],
-        [
-          "the Senate Banking,",
-          1
-        ],
-        [
-          "Urban Affairs Committee",
-          1
-        ],
-        [
           "the Semiannual Monetary Policy Report",
           1
         ],
@@ -11518,7 +11185,19 @@
           1
         ],
         [
-          "the Pacific Investment",
+          "the Pacific Investment...",
+          1
+        ],
+        [
+          "the International Monetary Fund",
+          1
+        ],
+        [
+          "Postin",
+          1
+        ],
+        [
+          "TheBrooking Institutestudied",
           1
         ]
       ],
@@ -11528,12 +11207,12 @@
           11
         ],
         [
-          "Jerome Powell",
+          "Larry Summers",
           2
         ],
         [
-          "Larry Summers",
-          2
+          "Jerome Powell",
+          1
         ],
         [
           "Mohammed El-Erian",
@@ -11541,10 +11220,6 @@
         ],
         [
           "Mohamed Aly El-Erian",
-          1
-        ],
-        [
-          "Felix Hörhager/dpa",
           1
         ],
         [
@@ -11556,11 +11231,15 @@
           1
         ],
         [
-          "Lawrence Summers",
+          "Obama",
           1
         ],
         [
-          "Barack Obama",
+          "Summers",
+          1
+        ],
+        [
+          "Inflation Turns",
           1
         ]
       ]
@@ -11569,10 +11248,6 @@
       "slug": "chinas-covid-exit-wave-2-is-it-over",
       "date": "2023-03-19",
       "orgs": [
-        [
-          "Getty Images",
-          2
-        ],
         [
           "Omicron",
           2
@@ -11608,6 +11283,10 @@
         [
           "British Medical Journal",
           1
+        ],
+        [
+          "XBB",
+          1
         ]
       ],
       "people": [
@@ -11621,14 +11300,6 @@
         ],
         [
           "Xi Jinping",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "Noel CELIS / AFP",
           1
         ],
         [
@@ -11658,20 +11329,8 @@
       "date": "2023-03-27",
       "orgs": [
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Omicron",
           2
-        ],
-        [
-          "PPE",
-          1
-        ],
-        [
-          "STR",
-          1
         ],
         [
           "Politburo",
@@ -11695,6 +11354,18 @@
         ],
         [
           "inLancetin",
+          1
+        ],
+        [
+          "Comparison of Elimination vs Mitigation Covid Containment Strategies However",
+          1
+        ],
+        [
+          "theLancetstudy",
+          1
+        ],
+        [
+          "theLancetauthors",
           1
         ]
       ],
@@ -11726,16 +11397,8 @@
       "date": "2023-03-31",
       "orgs": [
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Omicron",
           2
-        ],
-        [
-          "Geography Photos/Education Images/Universal Images Group",
-          1
         ],
         [
           "Imperial College",
@@ -11750,19 +11413,11 @@
           1
         ],
         [
-          "WI - AUGUST",
+          "The Unflattening of the Curve",
           1
         ],
         [
-          "the National Bobblehead Hall",
-          1
-        ],
-        [
-          "Museum",
-          1
-        ],
-        [
-          "the Protect the Heroes Fund",
+          "toWikipedia",
           1
         ]
       ],
@@ -11776,14 +11431,6 @@
           1
         ],
         [
-          "Anthony Fauci",
-          1
-        ],
-        [
-          "Nyia Sissac",
-          1
-        ],
-        [
           "Exit Mode",
           1
         ],
@@ -11793,10 +11440,6 @@
         ],
         [
           "Demography",
-          1
-        ],
-        [
-          "Kevin Frayer/Getty Images",
           1
         ]
       ]
@@ -11808,10 +11451,6 @@
         [
           "GISAID",
           2
-        ],
-        [
-          "Getty Images",
-          1
         ],
         [
           "the Wuhan Virology Institute",
@@ -11843,6 +11482,10 @@
         ],
         [
           "Edward Snowden",
+          1
+        ],
+        [
+          "NatureandSciencewill",
           1
         ]
       ],
@@ -11886,10 +11529,6 @@
           2
         ],
         [
-          "CA - 1986",
-          1
-        ],
-        [
           "the Federal Funds Rate",
           1
         ],
@@ -11908,6 +11547,10 @@
         [
           "theConsumer Price",
           1
+        ],
+        [
+          "Lagged and Leading The Fed",
+          1
         ]
       ],
       "people": [
@@ -11916,16 +11559,8 @@
           3
         ],
         [
-          "Milton Friedman",
-          2
-        ],
-        [
           "Friedman",
           2
-        ],
-        [
-          "George Rose/Getty Images",
-          1
         ],
         [
           "Milton Friedman’s",
@@ -11941,6 +11576,10 @@
         ],
         [
           "Lisa Cook",
+          1
+        ],
+        [
+          "Milton Friedman",
           1
         ]
       ]
@@ -11974,10 +11613,6 @@
           1
         ],
         [
-          "CA - 1986",
-          1
-        ],
-        [
           "Federal Reserve",
           1
         ],
@@ -11988,21 +11623,13 @@
         [
           "Rate Increase Episodes",
           1
+        ],
+        [
+          "Rate of Increase",
+          1
         ]
       ],
       "people": [
-        [
-          "Julia Nikhinson",
-          1
-        ],
-        [
-          "Milton Friedman",
-          1
-        ],
-        [
-          "George Rose/Getty Images",
-          1
-        ],
         [
           "theJournallooked",
           1
@@ -12020,14 +11647,6 @@
         [
           "Omicron",
           6
-        ],
-        [
-          "Los Angeles Times",
-          1
-        ],
-        [
-          "Getty Images",
-          1
         ],
         [
           "Mainland",
@@ -12056,16 +11675,20 @@
         [
           "China Halts Vaccination",
           1
+        ],
+        [
+          "the U.S. Center for Disease Control’s International Task Force",
+          1
+        ],
+        [
+          "Mao’s Great Leap Forward",
+          1
         ]
       ],
       "people": [
         [
           "Covid",
           11
-        ],
-        [
-          "Don Kelsen",
-          1
         ],
         [
           "Xi Jinping’s",
@@ -12079,7 +11702,7 @@
       "orgs": [
         [
           "Intel",
-          44
+          43
         ],
         [
           "AMD",
@@ -12106,26 +11729,22 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "lost$176 Bnoverall",
           1
         ],
         [
           "Quarterly Revenue Intel",
           1
+        ],
+        [
+          "Quarterly Operating Profit Intel",
+          1
         ]
       ],
       "people": [
         [
           "Pat Gelsinger",
-          3
-        ],
-        [
-          "Leon Neal",
-          1
+          2
         ],
         [
           "Benjamin Graham’s",
@@ -12140,14 +11759,6 @@
           1
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "Alex Wong",
-          1
-        ],
-        [
           "Gelsinger",
           1
         ],
@@ -12156,7 +11767,11 @@
           1
         ],
         [
-          "Ann E. Yow-Dyson",
+          "Qualcomm",
+          1
+        ],
+        [
+          "genie",
           1
         ]
       ]
@@ -12234,18 +11849,6 @@
       "date": "2023-09-24",
       "orgs": [
         [
-          "UCLA",
-          2
-        ],
-        [
-          "University of California Los Angeles",
-          1
-        ],
-        [
-          "the UC Board of Regents",
-          1
-        ],
-        [
           "the Federal Reserve",
           1
         ],
@@ -12266,11 +11869,23 @@
           1
         ],
         [
-          "Carl Court/Getty Images) College",
+          "Fed",
           1
         ],
         [
-          "Fed",
+          "Fall",
+          1
+        ],
+        [
+          "the Federal Government",
+          1
+        ],
+        [
+          "reached$1.75 Trillion",
+          1
+        ],
+        [
+          "Loans &",
           1
         ]
       ],
@@ -12278,18 +11893,6 @@
         [
           "Covid",
           2
-        ],
-        [
-          "Andrea Flores",
-          1
-        ],
-        [
-          "Kendall Brown",
-          1
-        ],
-        [
-          "David McNew/Getty Images",
-          1
         ],
         [
           "Summers",
@@ -12322,10 +11925,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "the Personal Consumption Expenditure Index",
           1
         ],
@@ -12343,6 +11942,10 @@
         ],
         [
           "theTrimmed Mean PCE",
+          1
+        ],
+        [
+          "Demand-Driven",
           1
         ]
       ],
@@ -12426,12 +12029,7 @@
           1
         ]
       ],
-      "people": [
-        [
-          "Kevin Dietsch",
-          1
-        ]
-      ]
+      "people": []
     },
     {
       "slug": "the-market-fears-the-fed-more-than-hamas",
@@ -12462,31 +12060,23 @@
           3
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "The Federal Reserve",
           1
         ],
         [
           "BlackRock’s CIO",
           1
+        ],
+        [
+          "the Federal Reserve’s Open Market Committee",
+          1
+        ],
+        [
+          "Fed Funds",
+          1
         ]
       ],
       "people": [
-        [
-          "Chris McGrath",
-          1
-        ],
-        [
-          "STAN HONDA/AFP",
-          1
-        ],
         [
           "Rick Rieder",
           1
@@ -12515,27 +12105,27 @@
         ],
         [
           "SVB",
-          14
+          13
         ],
         [
           "FOMC",
           5
         ],
         [
-          "Treasurys",
-          4
-        ],
-        [
-          "Treasury",
+          "Nasdaq",
           3
         ],
         [
-          "Nasdaq",
+          "Treasurys",
           3
         ],
         [
           "Silicon Valley Bank",
           3
+        ],
+        [
+          "Treasury",
+          2
         ],
         [
           "the Federal Reserve",
@@ -12556,15 +12146,7 @@
           2
         ],
         [
-          "Kevin Dietsch",
-          1
-        ],
-        [
           "perBloomberg",
-          1
-        ],
-        [
-          "STAN HONDA/AFP",
           1
         ],
         [
@@ -12573,10 +12155,6 @@
         ],
         [
           "Rate Increases",
-          1
-        ],
-        [
-          "Justin Sullivan/Getty Images",
           1
         ],
         [
@@ -12892,10 +12470,6 @@
           5
         ],
         [
-          "Mark Wilson",
-          1
-        ],
-        [
           "Quantitative Tightening",
           1
         ],
@@ -12956,10 +12530,6 @@
       ],
       "people": [
         [
-          "Mark Wilson",
-          1
-        ],
-        [
           "Surge",
           1
         ]
@@ -12990,14 +12560,6 @@
           2
         ],
         [
-          "WUHAN",
-          1
-        ],
-        [
-          "Stringer/Getty Images",
-          1
-        ],
-        [
           "The International Monetary Fund",
           1
         ],
@@ -13007,6 +12569,14 @@
         ],
         [
           "the Federal Reserve",
+          1
+        ],
+        [
+          "the Official Chinese Version The",
+          1
+        ],
+        [
+          "the Communist Party’s",
           1
         ]
       ],
@@ -13050,10 +12620,6 @@
           4
         ],
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Omicron",
           2
         ],
@@ -13066,14 +12632,6 @@
           2
         ],
         [
-          "Coronavirus",
-          1
-        ],
-        [
-          "UCLA",
-          1
-        ],
-        [
           "Ultra-Fast Economic Recovery",
           1
         ],
@@ -13084,24 +12642,24 @@
         [
           "the Federal Reserve",
           1
+        ],
+        [
+          "BusinessWeek",
+          1
+        ],
+        [
+          "Party",
+          1
+        ],
+        [
+          "Keynes",
+          1
         ]
       ],
       "people": [
         [
           "COVID",
           10
-        ],
-        [
-          "Li Wenliang",
-          1
-        ],
-        [
-          "Mark RALSTON / AFP",
-          1
-        ],
-        [
-          "MARK RALSTON",
-          1
         ],
         [
           "”It",
@@ -13164,10 +12722,6 @@
           4
         ],
         [
-          "Jerome Powell",
-          2
-        ],
-        [
           "AChick-Fil-Asign",
           1
         ],
@@ -13184,15 +12738,11 @@
           1
         ],
         [
+          "Jerome Powell",
+          1
+        ],
+        [
           "theWashington Postwrote",
-          1
-        ],
-        [
-          "McChesney Martin Jr.",
-          1
-        ],
-        [
-          "Anna Moneymaker/Getty Images",
           1
         ],
         [
@@ -13230,19 +12780,19 @@
           2
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "CARL DE SOUZA/AFP",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "The Federal Funds Rate",
+          1
+        ],
+        [
+          "Federal Reserve",
+          1
+        ],
+        [
+          "the Federal Open Market Committee",
+          1
+        ],
+        [
+          "Fed Funds",
           1
         ]
       ],
@@ -13362,10 +12912,6 @@
           2
         ],
         [
-          "Keystone/Hulton Archive/Getty Images",
-          1
-        ],
-        [
           "The Crucial Window for Accelarating Inflation",
           1
         ],
@@ -13383,6 +12929,10 @@
         ],
         [
           "Kroger and Walmart (Gross",
+          1
+        ],
+        [
+          "Kroger's Net Profit Margin",
           1
         ]
       ],
@@ -13506,18 +13056,6 @@
           2
         ],
         [
-          "Photo",
-          1
-        ],
-        [
-          "STR",
-          1
-        ],
-        [
-          "Getty Images",
-          1
-        ],
-        [
           "the World Bank",
           1
         ],
@@ -13535,6 +13073,14 @@
         ],
         [
           "the Yen reached91%",
+          1
+        ],
+        [
+          "the Supreme Court",
+          1
+        ],
+        [
+          "The Devaluation of the Dollar",
           1
         ]
       ],
@@ -13582,10 +13128,6 @@
           1
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "CSI",
           1
         ],
@@ -13612,19 +13154,15 @@
         [
           "The Market Dismisses the Government's Stimulus Plans",
           1
+        ],
+        [
+          "EU",
+          1
         ]
       ],
       "people": [
         [
           "Greg Baker",
-          1
-        ],
-        [
-          "Photo",
-          1
-        ],
-        [
-          "BAKER",
           1
         ],
         [
@@ -13726,10 +13264,6 @@
           2
         ],
         [
-          "Getty Images",
-          1
-        ],
-        [
           "Amtrak",
           1
         ],
@@ -13748,13 +13282,13 @@
         [
           "Congress",
           1
+        ],
+        [
+          "the “Nullification Crisis”",
+          1
         ]
       ],
       "people": [
-        [
-          "MARK RALSTON",
-          1
-        ],
         [
           "George Washington",
           1
@@ -13840,10 +13374,6 @@
       ],
       "people": [
         [
-          "Nano Calvo",
-          1
-        ],
-        [
           "Powell",
           1
         ],
@@ -13886,11 +13416,7 @@
           4
         ],
         [
-          "Xinhua/Wang Ying",
-          1
-        ],
-        [
-          "Getty Images",
+          "Xinhua/Wang",
           1
         ],
         [
@@ -13907,6 +13433,10 @@
         ],
         [
           "Bond",
+          1
+        ],
+        [
+          "WSJheadline",
           1
         ]
       ],
@@ -13950,10 +13480,6 @@
           3
         ],
         [
-          "Getty Images",
-          2
-        ],
-        [
           "Smoot-Hawley",
           2
         ],
@@ -13980,6 +13506,10 @@
         [
           "QED",
           1
+        ],
+        [
+          "Q&A",
+          1
         ]
       ],
       "people": [
@@ -13992,19 +13522,7 @@
           2
         ],
         [
-          "BAKER",
-          1
-        ],
-        [
           "Marshall",
-          1
-        ],
-        [
-          "Mark RALSTON / AFP",
-          1
-        ],
-        [
-          "MARK RALSTON/AFP",
           1
         ],
         [
@@ -14020,10 +13538,6 @@
         [
           "Recession Forecasts - Bluechip Forecasts vs Atlantic",
           2
-        ],
-        [
-          "Congress/Interim Archives/Getty Images",
-          1
         ],
         [
           "Time",
@@ -14050,11 +13564,15 @@
           1
         ],
         [
-          "Photo",
+          "the New York Fed’s",
           1
         ],
         [
-          "Getty Images",
+          "Global Supply Chain Pressure",
+          1
+        ],
+        [
+          "Supply Chain Stress",
           1
         ]
       ],
@@ -15217,6 +14735,354 @@
         ],
         [
           "Kevin Warsh",
+          1
+        ]
+      ]
+    },
+    {
+      "slug": "the-fed-is-making-another-mistake",
+      "date": "2026-09-19",
+      "orgs": [
+        [
+          "Fed",
+          16
+        ],
+        [
+          "PCE",
+          3
+        ],
+        [
+          "The Federal Reserve",
+          2
+        ],
+        [
+          "The Federal Reserve Open Market Committee",
+          1
+        ],
+        [
+          "Fed Funds Target Rate",
+          1
+        ],
+        [
+          "CME’s FedWatch",
+          1
+        ],
+        [
+          "FedWatch",
+          1
+        ],
+        [
+          "Fed Funds Rate",
+          1
+        ],
+        [
+          "FOMC",
+          1
+        ],
+        [
+          "The Wall Street Journalwrote",
+          1
+        ]
+      ],
+      "people": [
+        [
+          "Warsh",
+          4
+        ],
+        [
+          "Kevin Warsh",
+          2
+        ],
+        [
+          "¼ percent",
+          1
+        ],
+        [
+          "Paul Volcker",
+          1
+        ],
+        [
+          "Powell",
+          1
+        ],
+        [
+          "Paul Krugman",
+          1
+        ],
+        [
+          "Jason Furman",
+          1
+        ],
+        [
+          "Jerome Powell",
+          1
+        ],
+        [
+          "Core",
+          1
+        ]
+      ]
+    },
+    {
+      "slug": "septembers-bond-market-massacre-was-caused-by-monetary-policy-malpractice",
+      "date": "2026-10-22",
+      "orgs": [
+        [
+          "Fed",
+          26
+        ],
+        [
+          "Fed Funds",
+          7
+        ],
+        [
+          "the Federal Reserve",
+          4
+        ],
+        [
+          "Treasury",
+          2
+        ],
+        [
+          "U.S. Treasury",
+          1
+        ],
+        [
+          "Congress",
+          1
+        ],
+        [
+          "Federal Funds",
+          1
+        ],
+        [
+          "QE",
+          1
+        ],
+        [
+          "Warsh",
+          1
+        ],
+        [
+          "the Taper Tantrum",
+          1
+        ]
+      ],
+      "people": [
+        [
+          "Kevin Warsh",
+          4
+        ],
+        [
+          "Ben Bernanke",
+          2
+        ],
+        [
+          "Larry Summers",
+          2
+        ],
+        [
+          "Bernanke",
+          1
+        ],
+        [
+          "Paul Volcker",
+          1
+        ]
+      ]
+    },
+    {
+      "slug": "intel-is-still-too-strategic-to-fail",
+      "date": "2026-10-31",
+      "orgs": [
+        [
+          "Intel",
+          29
+        ],
+        [
+          "TSMC",
+          6
+        ],
+        [
+          "Apple",
+          4
+        ],
+        [
+          "Nvidia",
+          3
+        ],
+        [
+          "AI",
+          2
+        ],
+        [
+          "Foundry",
+          2
+        ],
+        [
+          "Google",
+          2
+        ],
+        [
+          "AMD",
+          2
+        ],
+        [
+          "Microsoft",
+          2
+        ],
+        [
+          "Q3",
+          1
+        ]
+      ],
+      "people": [
+        [
+          "Nvidia",
+          1
+        ],
+        [
+          "Samsung’s",
+          1
+        ]
+      ]
+    },
+    {
+      "slug": "we-just-entered-the-financial-sweet-spot-in-the-election-cycle",
+      "date": "2026-11-04",
+      "orgs": [
+        [
+          "Congress",
+          3
+        ],
+        [
+          "The American Presidential Election Cycle",
+          2
+        ],
+        [
+          "the Federal Reserve",
+          1
+        ],
+        [
+          "Presidential",
+          1
+        ],
+        [
+          "VVIX",
+          1
+        ],
+        [
+          "Value or Momentum",
+          1
+        ],
+        [
+          "Fed",
+          1
+        ],
+        [
+          "Cycle",
+          1
+        ],
+        [
+          "the Supreme Court",
+          1
+        ],
+        [
+          "the U.S. Presidential Election",
+          1
+        ]
+      ],
+      "people": [
+        [
+          "Covid",
+          1
+        ],
+        [
+          "John Connally",
+          1
+        ],
+        [
+          "Nixon",
+          1
+        ],
+        [
+          "Problem",
+          1
+        ]
+      ]
+    },
+    {
+      "slug": "risk-adjusted-returns-your-financial-advisors-favorite-illusion",
+      "date": "2026-11-21",
+      "orgs": [
+        [
+          "VIX",
+          2
+        ],
+        [
+          "Treasury",
+          1
+        ],
+        [
+          "the Sharpe Ratio",
+          1
+        ],
+        [
+          "the University of Washington",
+          1
+        ],
+        [
+          "Long Term Capital Management",
+          1
+        ],
+        [
+          "the First Commandment of Finance",
+          1
+        ],
+        [
+          "Better Returns Mean Accepting Higher Risk",
+          1
+        ],
+        [
+          "Fear",
+          1
+        ],
+        [
+          "S&P500",
+          1
+        ]
+      ],
+      "people": [
+        [
+          "Sharpe",
+          6
+        ],
+        [
+          "Warren Buffett",
+          3
+        ],
+        [
+          "William Sharpe",
+          2
+        ],
+        [
+          "Portfolio B",
+          1
+        ],
+        [
+          "Portfolio A",
+          1
+        ],
+        [
+          "byWilliam Sharpe",
+          1
+        ],
+        [
+          "Portfolio 2",
+          1
+        ],
+        [
+          "Sharpe Ratios",
           1
         ]
       ]

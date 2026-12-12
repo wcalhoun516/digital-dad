@@ -1,11 +1,11 @@
 {
   "total": {
-    "items": 181,
-    "words": 340720
+    "items": 186,
+    "words": 349252
   },
   "readable": {
-    "items": 181,
-    "words": 340720
+    "items": 186,
+    "words": 349252
   },
   "unreadable": {
     "items": 0,
@@ -14,16 +14,16 @@
   "by_modality": [
     {
       "name": "article",
-      "items": 181,
-      "words": 340720,
+      "items": 186,
+      "words": 349252,
       "share": 1.0
     }
   ],
   "by_authorship": [
     {
       "name": "george",
-      "items": 181,
-      "words": 340720,
+      "items": 186,
+      "words": 349252,
       "share": 1.0
     }
   ]
