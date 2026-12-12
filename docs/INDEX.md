@@ -29,7 +29,8 @@ This directory is the durable context for any Claude (or human) session working 
 
 - **[`daily-log.md`](daily-log.md)** — the daily product-dev agent's working memory:
   how to add ideas, your pinned tasks (`## User pins`), and the run history.
-- **[`changelog.md`](changelog.md)** — human-curated record of notable shipped changes.
+- **[`changelog.md`](changelog.md)** — record of notable shipped changes; the agent may only
+  add a new entry, humans curate existing entries.
 - **[`plans/ready/`](plans/ready/)** — pre-baked implementation plans the daily agent
   executes first (the "hot path"). Drop a plan here to make it tomorrow's top priority.
 - **[`plans/done/`](plans/done/)** — completed plans, moved here after execution.

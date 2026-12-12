@@ -1,7 +1,8 @@
 # Changelog
 
-Human-curated record of notable shipped changes. **The daily product-dev agent never edits
-this file** — maintainers update it when work merges. Newest on top.
+Record of notable shipped changes. **The agent may only add a new entry; humans curate
+existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
+and never edits or removes existing ones. Newest on top.
 
 ## 2026-05-29
 
