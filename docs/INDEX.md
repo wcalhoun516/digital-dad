@@ -44,4 +44,4 @@ This directory is the durable context for any Claude (or human) session working 
 | Training | `training/prepare.py`, `notebooks/` | fine-tune data prep + QLoRA notebook |
 | Data | `data/` | `raw/`, `analysis/`, `manifest.json`, `cron/` |
 | Weekly cron | `bin/` | `com.calhoun.digitaldad-weekly` (Sun 03:00) |
-| Daily agent | `scripts/` | `com.calhoun.digitaldad-daily` (01:00) + prompt + launchd |
+| Agents | `scripts/` | prompts for the fleet v2 builder/reviewer/roadmap (v1 `digitaldad-daily` retired) |

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Uninstaller for the digital-dad DAILY product-dev launchd agent.
+# Uninstaller for the RETIRED v1 digital-dad daily agent (com.calhoun.digitaldad-daily).
 # Boots out the agent, removes the installed plist, and removes the staged
 # trampoline. Safe to re-run (each step is best-effort).
 #

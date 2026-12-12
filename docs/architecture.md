@@ -699,9 +699,10 @@ data/
 - **Weekly** — `bin/com.calhoun.digitaldad-weekly.plist` → `bin/weekly_run.sh`, Sundays
   03:00. Conductor health check (clears stale WAL, restarts daemon), then `make scrape /
   analyze / dashboard / on-this-day`. Records worst exit code; never aborts the chain.
-- **Daily product-dev agent** — `scripts/launchd/com.calhoun.digitaldad-daily.plist` →
-  staged trampoline → headless Claude (opus-4.8/high) running
-  `scripts/daily_routine_prompt.md`, 01:00 daily. Produces one draft PR; never merges.
+- **Agents (fleet v2)** — `com.calhoun.agent-digital-dad-builder` (01:00) runs
+  `scripts/daily_routine_prompt.md`; a reviewer merges via fleet-merge; a monthly roadmap job
+  plans. Installed by the fleet repo's `install_fleet.sh`. The v1
+  `com.calhoun.digitaldad-daily` plist and trampoline are retired.
 
 Because the repo lives on an **external volume**, the daily agent uses a trampoline staged
 on the system disk and requires a one-time **Full Disk Access** grant for `/bin/bash`.

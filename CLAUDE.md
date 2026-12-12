@@ -52,10 +52,10 @@ All three "headline" features are complete and shipping:
 
 - **Weekly** (`bin/`): `com.calhoun.digitaldad-weekly`, Sun 03:00 — refreshes the corpus
   and dashboard. **Do not modify this from automated runs.**
-- **Daily product-dev agent** (`scripts/`): `com.calhoun.digitaldad-daily`, 01:00 — runs
-  Claude headlessly to produce one small reviewable **draft** PR per day. Its playbook is
-  [`scripts/daily_routine_prompt.md`](scripts/daily_routine_prompt.md). It never merges
-  and never pushes to `main`.
+- **Agents (fleet v2)**: `com.calhoun.agent-digital-dad-{builder,reviewer,roadmap}`,
+  installed by the fleet repo (not here). The builder (01:00) follows
+  [`scripts/daily_routine_prompt.md`](scripts/daily_routine_prompt.md) and never merges;
+  the reviewer merges only via fleet-merge. The v1 `com.calhoun.digitaldad-daily` is retired.
 
 See [`docs/architecture.md`](docs/architecture.md) for the full map and
 [`docs/decisions.md`](docs/decisions.md) for *why* things are the way they are.

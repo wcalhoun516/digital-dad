@@ -634,27 +634,17 @@ on the next wake, so the Mac mini being asleep at 3am is fine.
 
 ## Daily product-dev agent
 
-Separate from the weekly *data* refresh above, a second launchd job improves the
-*product* itself. Every day at **01:00** it runs Claude headlessly against a
-strict playbook ([`scripts/daily_routine_prompt.md`](scripts/daily_routine_prompt.md))
-and opens **one small, reviewable draft PR** on a `daily/*` branch. It never
-merges and never pushes to `main` — you review during the day and merge what you
-like. It picks work in priority order: pre-baked plans in
-[`docs/plans/ready/`](docs/plans/ready/) → pins in
-[`docs/daily-log.md`](docs/daily-log.md) → the [roadmap](docs/roadmap.md).
+Separate from the weekly *data* refresh above, the fleet v2 agents improve the
+*product* itself: a nightly builder (01:00) runs Claude headlessly against
+[`scripts/daily_routine_prompt.md`](scripts/daily_routine_prompt.md) and opens small,
+reviewable PRs; a reviewer merges them only through the fleet's `fleet-merge.sh`,
+escalating risky ones to the owner. They are installed by the fleet repo's
+`scripts/install_fleet.sh`, not by this repo. The v1 `com.calhoun.digitaldad-daily` job is
+retired (`scripts/launchd/uninstall_launchd.sh` removes a leftover copy);
+`scripts/launchd/install_launchd.sh` installs only the locked weekly job.
 
 ```bash
-# Install (idempotent). Repo is on an external volume, so this also prints the
-# one-time Full Disk Access grant you must give /bin/bash.
-scripts/launchd/install_launchd.sh
-
-# Safe verification — runs all preflight but opens NO PR
-DAILY_ROUTINE_DRY_RUN=1 bash "$HOME/digital-dad-launchers/daily_routine.sh"
-
-# Check next scheduled run / fire a real run now (opens a draft PR) / uninstall
-launchctl print     "gui/$(id -u)/com.calhoun.digitaldad-daily" | grep -E "next|state"
-launchctl kickstart -k "gui/$(id -u)/com.calhoun.digitaldad-daily"
-scripts/launchd/uninstall_launchd.sh
+AGENT_RUN_DRY=1 ~/var/fleet/bin/agent-run.sh digital-dad builder   # print the command line
 ```
 
 **How it chooses work**, each run, in strict order:
