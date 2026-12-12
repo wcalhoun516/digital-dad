@@ -90,6 +90,12 @@ Read the whole diff, and the surrounding code where needed. Check:
   Roadmap pruning (removing shipped items from `docs/roadmap.md`) is done by the
   monthly roadmap job: never request roadmap edits from the builder.
 - **Body first line `ESCALATION: <reason>`** → the builder flagged it: escalate (7.3), no tests.
+- **Monthly roadmap PR** (head branch `roadmap-YYYY-MM` and title `roadmap: YYYY-MM`): the
+  docs-only PR of the monthly roadmap job (`docs/roadmap.md` and the plan queue). It needs no
+  new tests and no changelog entry, and its queued plans are not "agent instructions" for the
+  judgment rule in step 6. **Never request changes on it** (nobody would fix it): if the
+  guard and the suite are clean (apart from `main already red`), merge it (7.1);
+  otherwise, including a merge conflict in step 5, escalate (7.3).
 
 ## 5. Test the merged result
 
@@ -102,7 +108,7 @@ git -C WT -c user.name=fleet-reviewer -c user.email=fleet-reviewer@localhost mer
 ```
 
 Merge conflict → `git -C WT merge --abort`, then **request changes** (7.2): merge `origin/main`
-into the branch and resolve conflicts.
+into the branch and resolve conflicts (a monthly roadmap PR is escalated instead, step 4).
 
 Suite inside WT (`.venv` is symlinked in; `data/raw` is gitignored, so tests must not need it):
 
