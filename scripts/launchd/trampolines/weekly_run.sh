@@ -48,7 +48,8 @@ cd "$PROJECT_ROOT" || { echo "ERROR: cannot cd to $PROJECT_ROOT" >&2; exit 1; }
 # deploy or fast-forward never lands mid-run. No `exec`: this shell must hold the lock
 # until the runner returns. If the lock is not free within 7200 s the run is NOT done
 # unlocked: it logs "lock timeout" and exits 75. If the fleet lock library is not
-# installed, the runner runs unlocked as before, with a WARN.
+# installed yet (install order), the runner runs unlocked as before, with a WARN and
+# one deduped fleet ALERT (lock-lib-missing-digital-dad).
 FLEET_LOCK_LIB="$HOME/var/fleet/lib/fleet-lock.sh"
 LOCK_TIMEOUT=7200
 WEEKLY_LOG="$PROJECT_ROOT/data/cron/weekly.log"
@@ -69,6 +70,11 @@ if [ -r "$FLEET_LOCK_LIB" ] && . "$FLEET_LOCK_LIB"; then
   fi
 else
   echo "WARN: $FLEET_LOCK_LIB missing — running without the fleet lock" >&2
+  FLEET_ALERT_SH="$HOME/var/fleet/bin/fleet-alert.sh"
+  if [ -f "$FLEET_ALERT_SH" ]; then
+    echo "weekly_run.sh: $FLEET_LOCK_LIB is missing, so the digital-dad weekly job runs without the fleet project lock. Re-run the fleet installer (scripts/install_fleet.sh)." \
+      | /bin/bash "$FLEET_ALERT_SH" --kind ALERT --dedup lock-lib-missing-digital-dad "digital-dad: fleet lock library missing" >/dev/null 2>&1 || true
+  fi
   run_weekly || STATUS=$?
 fi
 exit "$STATUS"
