@@ -18,7 +18,7 @@ Repo facts you can rely on:
   literal worktree path (`WT` below) into every command (`git -C WT ...`, `cd WT && ...`, and
   absolute paths under WT for Edit/Write). Every git, make and test command below runs in WT.
 - Long commands (the full test suite, make verify): use Bash timeout 600000 ms.
-- **Time budget.** You are killed at 90 minutes. Any compute expected over ~45 min goes to the heavy lane or a detached run. Wrap up, commit and push by ~75 min.
+- **Time budget.** You are killed at 90 minutes. Heavy jobs run in the foreground within this budget (agent-run kills your whole process group at exit, so nothing detached survives); anything needing more than ~60 min becomes a plan item escalated to the owner for scheduling. Wrap up, commit and push by ~75 min.
 - Never put PR titles, bodies or comment text on a shell command line: write them to a file
   (Write tool, or a quoted heredoc `cat > FILE <<'EOF'`) and pass `--body-file FILE`. Keep
   such files in a scratch dir from `mktemp -d "${TMPDIR:-/private/var/tmp}/fleet-build.XXXXXX"`,
@@ -147,9 +147,13 @@ If that marker comment already exists from an earlier night (newer than the newe
 comment), this is the second failed night: set `**Status:** blocked` in the PR body, post a
 comment whose first line is `ESCALATION: fix failed on 2 nights` (via `--body-file`) with the
 details, leave the label on, and stop retrying it. Never add or remove `needs-owner` (the owner's
-label). A PR the reviewer closed after 3 bounces stays closed: never reopen it; start fresh on
-a new branch only if the plan still calls for that work. This runs whatever §2 finds: fixing a
-bounced PR is how the backlog shrinks.
+label). A PR the reviewer closed after 3 bounces stays closed: never reopen it, and never
+restart its work. If its `**Source:**` was a plan in `docs/plans/ready/`, retire that plan: on a
+fresh `daily/<date>-retire-<slug>` branch, `git -C WT mv` it to `docs/plans/done/`, add the line
+`Retired: closed after 3 bounces (#N)` directly under its title, commit, push and open a ready
+(non-draft) PR with label agent whose body says which PR bounced. This retire PR is allowed even
+under the backlog gate. This runs whatever §2 finds: fixing a bounced PR is how the backlog
+shrinks.
 
 ## §2 — Backlog check (don't pile up unreviewed work)
 
@@ -305,9 +309,12 @@ commits at the end of a step.
 
 **Budgets:** soft targets ~75 min wall-clock (you are killed at 90), ~300 lines changed,
 ~5 files. Treat these as a signal to wrap up the current slice. **Hard cap: ~45 minutes on any
-single long-running compute sub-step** (e.g. an analysis re-run) — run longer ones detached
-(`cd WT && nohup ... > logs/<job>.log 2>&1 &`, keep that WT, record log path + PID in the PR
-body) or stop it, record where you are, and flip to `in-progress` (§9).
+single long-running compute sub-step** (e.g. an analysis re-run), run in the foreground. Never
+background or detach a job: agent-run kills your whole process group when the run ends. If it
+needs more than ~60 min, do not start it: add a plan item for it, flip to `blocked` (§9), write a
+short body file (job, estimated wall-clock, PR number) and send
+`"$FLEET_HOME/bin/fleet-alert.sh" --kind ALERT --dedup digital-dad-heavy-<slug> "digital-dad builder: heavy job needs scheduling" BODY_FILE`
+so the owner can schedule it. Otherwise stop at a clean point, record where you are, and flip to `in-progress` (§9).
 
 ## §8 — Machine-readable PR body template
 
