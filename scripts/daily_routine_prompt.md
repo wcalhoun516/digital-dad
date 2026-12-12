@@ -224,7 +224,7 @@ red no open PR can land, so the backlog cannot drain until it is fixed.
 ## §4 — Hot path: pre-baked plans (highest priority)
 
 Look in `docs/plans/ready/*.md`. If any exist, pick the **oldest by filename** (lowest
-`NNNN` prefix) that no open agent PR already covers (§1.2 step 4). Invoke `superpowers:executing-plans` on it. That plan governs your work for
+filename; legacy `NNNN-` plans sort first) that no open agent PR already covers (§1.2 step 4). Invoke `superpowers:executing-plans` on it. That plan governs your work for
 the day. When complete, move the plan file to `docs/plans/done/` as part of your PR.
 
 This is the **preferred** source of work. If none remains (empty, or all covered by open agent
