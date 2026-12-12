@@ -42,4 +42,33 @@ cd "$PROJECT_ROOT" || { echo "ERROR: cannot cd to $PROJECT_ROOT" >&2; exit 1; }
 
 # Hand off to the real on-volume runner, which owns its own logging into
 # data/cron/weekly.log.
-exec /bin/bash "$PROJECT_ROOT/bin/weekly_run.sh"
+#
+# It runs under the fleet per-project lock ($HOME/var/fleet/state/digital-dad.lock,
+# shared with the daily routine's fleet merges/deploys and the nightly backup), so a
+# deploy or fast-forward never lands mid-run. No `exec`: this shell must hold the lock
+# until the runner returns. If the lock is not free within 7200 s the run is NOT done
+# unlocked: it logs "lock timeout" and exits 75. If the fleet lock library is not
+# installed, the runner runs unlocked as before, with a WARN.
+FLEET_LOCK_LIB="$HOME/var/fleet/lib/fleet-lock.sh"
+LOCK_TIMEOUT=7200
+WEEKLY_LOG="$PROJECT_ROOT/data/cron/weekly.log"
+RAN=0
+run_weekly() {
+  RAN=1
+  /bin/bash "$PROJECT_ROOT/bin/weekly_run.sh"
+}
+
+STATUS=0
+if [ -r "$FLEET_LOCK_LIB" ] && . "$FLEET_LOCK_LIB"; then
+  with_project_lock digital-dad "$LOCK_TIMEOUT" run_weekly || STATUS=$?
+  if [ "$STATUS" = 75 ] && [ "$RAN" = 0 ]; then
+    msg="lock timeout: digital-dad lock not acquired within ${LOCK_TIMEOUT}s — weekly run skipped $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    echo "$msg" >&2
+    mkdir -p "$(dirname "$WEEKLY_LOG")" && echo "$msg" >> "$WEEKLY_LOG"
+    exit 75
+  fi
+else
+  echo "WARN: $FLEET_LOCK_LIB missing — running without the fleet lock" >&2
+  run_weekly || STATUS=$?
+fi
+exit "$STATUS"
