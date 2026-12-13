@@ -79,6 +79,18 @@ than crashing.
   dates the file, not the writing. The modality is flagged as a guess on every PDF. A
   permissions-only PDF (empty user password) opens normally; one that needs a password is
   refused, never guessed at.
+- `handlers/docx.py` — `.docx` via stdlib `zipfile` + `xml.etree`, no dependency (the
+  roadmap's `ingest` extra turned out unnecessary, as with `.epub`). The main part is the one
+  `_rels/.rels` names; only `<w:t>` runs are prose. Runs are joined with **no** separator,
+  because Word splits them mid-word wherever formatting changes; tabs and line breaks become
+  spaces. Tracked changes resolve as if accepted (`<w:del>`/`<w:moveFrom>` dropped, a warning
+  says so), field codes (`<w:instrText>`) are never read, and a text box's legacy
+  `<mc:Fallback>` copy is skipped so it is not read twice. One document per file. Title comes
+  from `docProps/core.xml`, then the first `Title`/`Heading1` paragraph, then the filename.
+  Author and date follow the PDF rules: not Calhoun or absent means `authorship: other`, the
+  creation date is **approximate**, and the modality is flagged as a guess. A file that is
+  an OLE container (a password-protected `.docx`, or a legacy `.doc` renamed) is refused at
+  zero confidence, never cracked.
 
 `upload.py` is the single gate for material arriving over the network rather than being
 copied into `data/inbox/` by hand. `sanitize_filename` **rejects** any name that is not a

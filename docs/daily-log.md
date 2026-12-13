@@ -1952,3 +1952,16 @@ Format:
   `plans/ready/0011-operator-console.md`. **Housekeeping:** thirteen skip branches
   (`daily/2026-10-05`…`10-17-skipped`) each hold one log entry that `main` doesn't have. Fold them
   in after 10-04 in date order, keeping both sides, then delete the branches.
+
+### 2026-12-13 — ingest — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/134
+- Source: roadmap:#33
+- Summary: Stdlib `.docx` ingest handler (`ingest/handlers/docx.py`, 32 tests). Runs are rejoined
+  without separators, tracked changes resolve as accepted, field codes and the duplicate
+  text-box fallback are skipped, `docProps/core.xml` supplies title/author/date, and OLE
+  (password-protected or legacy `.doc`) files are refused at zero confidence. Also tried on a
+  real `textutil`-written `.docx`. **Cold-path note:** the bottom 7 entries are all `docs`
+  skips (10-11 → 10-17), and the log has no entries from 10-18 to 12-12 (no builder runs
+  while #119–#126 waited). The tally was therefore taken over real work: ingest was the least
+  recent category (09-30) with an actionable item. Scraper and docs had none on `main`'s
+  roadmap. #66 is covered by #132's plan.
