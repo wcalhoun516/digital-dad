@@ -129,6 +129,19 @@ def _batch_articles(articles: list[dict], batch_size: int = 5) -> list[list[dict
     return [articles[i : i + batch_size] for i in range(0, len(articles), batch_size)]
 
 
+PROMPT_TOKEN_BUDGET = 6000
+
+
+def _map_batches(articles: list[dict]) -> list[list[dict]]:
+    """Group articles into map batches."""
+    return _batch_articles(articles)
+
+
+def _map_prompt(batch: list[dict]) -> str:
+    """The full map prompt for one batch."""
+    return MAP_PROMPT.format(articles=_format_batch(batch))
+
+
 def _format_batch(batch: list[dict]) -> str:
     """Format a batch of articles for the map prompt."""
     parts = []
