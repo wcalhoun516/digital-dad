@@ -170,9 +170,9 @@ Their `make <name>` targets remain for non-default `ARGS` (e.g. `make entity-gra
 | `linguistic.py` | `linguistics.json` | Readability (Flesch-Kincaid, Gunning Fog), VADER sentiment, type-token + hapax ratios, distinctive words, sentence-length histogram. |
 | `themes.py` | `themes.json` | TF-IDF + KMeans (k=4..10, silhouette-selected) clusters; quarter-binned topic timeline. |
 | `entities.py` | `entities.json` | spaCy `en_core_web_sm` NER → top organizations & people by frequency + article spread. |
-| `psychoprofile.py` | `psychoprofile.json` + `.md` | Map-reduce LLM analysis → narrative profile + 8 personality dimension scores. Logs cost to `runs.jsonl`. |
+| `psychoprofile.py` | `psychoprofile.json` + `.md` | Map-reduce LLM analysis → narrative profile + 8 personality dimension scores. Map batches are packed under `PROMPT_TOKEN_BUDGET` (long articles trimmed) with the task after the articles. A reply that can't be parsed is retried once at half size, then goes to `failed_batches`, never to `per_article_analyses` or the reduce phase (see *Context-safe batches*, §3). Logs cost to `runs.jsonl`. |
 | `semantic_search.py` | `embeddings.npy`, `embeddings_meta.json`, `embeddings.json` | sbert-mpnet-v2 (384-dim) embedding index; cached + corpus-hash busted; flattened export with snippets for the dashboard. |
-| `predictions.py` | `predictions.json` | Two-pass: extract falsifiable claims per article, then optional batched LLM verdict (pending/vindicated/wrong/mixed/unfalsifiable). Saves incrementally every 10 articles; resumable. |
+| `predictions.py` | `predictions.json` | Two-pass: extract falsifiable claims per article, then optional batched LLM verdict (pending/vindicated/wrong/mixed/unfalsifiable). Both prompts put the task after the material. Replies are read with `extract_json`; one that still fails is logged at WARNING with its `finish_reason` and head/tail. Saves incrementally every 10 articles; resumable. |
 | `corpus_composition.py` | `corpus_composition.json` | What the corpus is made of: items **and words** per `provenance.modality` and per `authorship`, plus how much of it the pipeline can actually read. Reads the *manifest*, not article bodies. Committed and text-free. |
 
 **`corpus_composition.py` is the one module in the chain deliberately *not* fingerprint-skipped.**

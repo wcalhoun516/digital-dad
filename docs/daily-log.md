@@ -1965,3 +1965,18 @@ Format:
   while #119–#126 waited). The tally was therefore taken over real work: ingest was the least
   recent category (09-30) with an actionable item. Scraper and docs had none on `main`'s
   roadmap. #66 is covered by #132's plan.
+
+### 2026-12-14 — infra — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/135
+- Source: plan:ready/2026-12-01-context-safe-llm-batches
+- Summary: Context-safe local-LLM batches (roadmap #64), both nights of the plan in one run.
+  A live probe confirmed both hypotheses. (A) A 5-article psychoprofile batch (~12.5k est.
+  tokens) is served by the T2 fallback `gemma4:e4b`, which keeps only ~2,048 tokens, so the
+  model never saw the instructions. `gemma4:12b-it-qat` serves ≤~3.4k real tokens. (B) A
+  15-claim verdict batch stops at `finish_reason=length`. New `analysis/llm_batching.py`
+  (`pack`, `extract_json`). Psychoprofile batches fit 3,000 est. tokens (not the plan's
+  6,000, which the probe showed still overflows), with the task after the articles, a
+  half-size retry and `failed_batches`. Predictions use the same layout and parser and log
+  `finish_reason`. After the change, 3/3 real map batches parse on 12b. Follow-ups: the
+  reduce prompt (~150k chars) overflows the same way, and verdict cut-offs need plan
+  2026-12-02's split-and-retry.
