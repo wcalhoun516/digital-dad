@@ -560,6 +560,18 @@ callers run `apply_in_process` before importing `mlx_lm` (it also patches an alr
 hub); `retrain_watch` passes the env to its `mlx_lm.lora` subprocess, keyed on the config's
 `model:` line.
 
+**Context-safe batches** (`analysis/llm_batching.py`, roadmap #64, plan 2026-12-01) — Ollama
+does not reject an oversize prompt. A live probe on 2026-12-14 showed what actually happens.
+`gemma4:12b-it-qat` served prompts up to ~3.4k real tokens. Longer ones ended up on the T2
+fallback `gemma4:e4b`, which kept only ~2,048 tokens and dropped the oldest. In a prompt that
+opens with its instructions, those were the instructions. The old 5-article psychoprofile map
+batches (~12.5k estimated tokens) came back as prose summaries for 37 of 38 batches.
+`estimate_tokens` is the repo's 4-chars-per-token heuristic, which runs ~15–20% high on this
+corpus (the safe side). `pack(items, budget, size_of)` packs batches greedily, in order, under a
+budget. `extract_json(text, kind)` reads fenced, preambled and (for arrays) cut-off replies,
+and returns `None` instead of raising. Callers restate the task **after** the material, so
+truncation would cut material rather than instructions.
+
 > Full reference (exact signatures, return shapes, error/retry behavior, health check):
 > [`conductor-contract.md`](conductor-contract.md).
 
