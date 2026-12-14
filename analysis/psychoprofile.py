@@ -15,27 +15,35 @@ import json
 import time
 from datetime import datetime, timezone
 
+from .llm_batching import estimate_tokens, extract_json, pack
 from .utils import ANALYSIS_DIR, DATA_DIR, clean_text, load_articles, log, save_analysis
 
 CONDUCTOR_URL = "http://127.0.0.1:8080/v1"
 RUNS_LOG = DATA_DIR / "analysis" / "runs.jsonl"
 
-MAP_PROMPT = """You are analyzing the writing of Dr. George Calhoun, a prolific Forbes contributor who writes about telecommunications, technology policy, ESG/sustainability, nuclear energy, and economic forces.
-
-Read the following batch of articles and analyze each one. For each article, extract:
-
-1. **Core intellectual concerns**: What is this article fundamentally about? What problem or question drives it?
-2. **Argumentative style**: How does he build his case? (data-driven, historical analogy, contrarian takedown, policy critique, etc.)
-3. **Rhetorical devices**: Notable patterns in how he writes (rhetorical questions, use of irony, appeals to authority, marshaling of evidence)
-4. **Values expressed**: What does this article reveal about what he thinks matters?
-5. **Emotional register**: What's the emotional tone? (passionate advocacy, cool analysis, frustrated critique, celebratory, concerned warning, etc.)
-
-Respond as a JSON array with one object per article. Each object should have keys: "title", "concerns", "argumentative_style", "rhetorical_devices", "values", "emotional_register".
+# subject: see roadmap #67 — the subject's name is hard-coded in MAP_HEADER and REDUCE_PROMPT.
+# The map prompt is header → articles → task. The task comes *last* so that if a window
+# truncates (Ollama drops the oldest tokens), it cuts material, never the instructions.
+MAP_HEADER = """You are analyzing the writing of Dr. George Calhoun, a prolific Forbes contributor who writes about telecommunications, technology policy, ESG/sustainability, nuclear energy, and economic forces. The articles come first; your instructions follow them.
 
 ---
 ARTICLES:
-{articles}"""
+"""
 
+MAP_TASK = """
+
+---
+TASK: Analyze each of the {count} article(s) above. For each article, extract:
+
+1. **Core intellectual concerns**: What is this article fundamentally about? What problem or question drives it?
+2. **Argumentative style**: How does the author build the case? (data-driven, historical analogy, contrarian takedown, policy critique, etc.)
+3. **Rhetorical devices**: Notable patterns in how the author writes (rhetorical questions, use of irony, appeals to authority, marshaling of evidence)
+4. **Values expressed**: What does this article reveal about what the author thinks matters?
+5. **Emotional register**: What's the emotional tone? (passionate advocacy, cool analysis, frustrated critique, celebratory, concerned warning, etc.)
+
+Respond with ONLY a JSON array containing exactly {count} object(s), one per article, in order. Each object has the keys "title", "concerns", "argumentative_style", "rhetorical_devices", "values", "emotional_register". Do not summarize the articles, and write no prose before or after the array."""
+
+# subject: see roadmap #67
 REDUCE_PROMPT = """You are synthesizing a comprehensive intellectual and psychological profile of Dr. George Calhoun, based on detailed analyses of {count} Forbes articles he wrote between {date_range}.
 
 Below are per-article analyses. Synthesize them into a rich, nuanced profile covering:
@@ -124,44 +132,90 @@ def _log_run(entry: dict) -> None:
 # Core helpers
 # ---------------------------------------------------------------------------
 
-def _batch_articles(articles: list[dict], batch_size: int = 5) -> list[list[dict]]:
-    """Group articles into batches for API calls."""
-    return [articles[i : i + batch_size] for i in range(0, len(articles), batch_size)]
+# Measured 2026-12-14 (plan 2026-12-01): the conductor's T2 `gemma4:12b-it-qat` served
+# prompts up to ~3.4k real tokens. Longer ones came back from the fallback `gemma4:e4b`,
+# whose ~2,048-token window kept only the tail. The plan's suggested 6,000 *estimated* tokens is
+# ~5.1k real, which would still land there. 3,000 estimated (≈2.5k real; estimate_tokens
+# runs ~15–20% high) leaves room for the reply in a 4k window. Raise it if the conductor
+# gets a bigger num_ctx.
+PROMPT_TOKEN_BUDGET = 3000
+
+# Article separator in the formatted batch.
+_SEPARATOR = "\n\n---\n\n"
+# Reply-head/tail length kept for a failed batch.
+_SNIPPET = 120
 
 
-PROMPT_TOKEN_BUDGET = 6000
+def _overhead_tokens(count: int) -> int:
+    """Tokens the prompt spends on everything except article text."""
+    return estimate_tokens(MAP_HEADER + MAP_TASK.format(count=count))
+
+
+def _article_block(article: dict, max_tokens: int | None = None) -> str:
+    """One article as it appears in the map prompt, trimmed to ``max_tokens`` if given."""
+    head = f"### {article.get('title', 'Untitled')} ({article.get('date', 'unknown date')})\n\n"
+    text = clean_text(article.get("body", ""))
+    if max_tokens is not None:
+        max_chars = max(max_tokens * 4 - len(head) - len(_SEPARATOR), 0)
+        if len(text) > max_chars:
+            cut = text.rfind(" ", 0, max_chars - 3)
+            text = text[: cut if cut > 0 else max(max_chars - 3, 0)] + "..."
+    return head + text
+
+
+def _article_cap() -> int:
+    """Tokens available for article text in one batch, and so the most one article may take.
+
+    The count-dependent part of the task text grows by a few characters with the batch
+    size, so a 10-token slack covers batches of any size.
+    """
+    return PROMPT_TOKEN_BUDGET - _overhead_tokens(1) - 10
 
 
 def _map_batches(articles: list[dict]) -> list[list[dict]]:
-    """Group articles into map batches."""
-    return _batch_articles(articles)
+    """Group articles into map batches whose prompts fit ``PROMPT_TOKEN_BUDGET``.
 
-
-def _map_prompt(batch: list[dict]) -> str:
-    """The full map prompt for one batch."""
-    return MAP_PROMPT.format(articles=_format_batch(batch))
+    Each article is costed at its trimmed block plus separator, and trimming already
+    caps that at the batch room, so a long article goes alone without a warning.
+    """
+    cap = _article_cap()
+    return pack(
+        articles,
+        budget=cap,
+        size_of=lambda a: estimate_tokens(_article_block(a, cap) + _SEPARATOR),
+    )
 
 
 def _format_batch(batch: list[dict]) -> str:
     """Format a batch of articles for the map prompt."""
-    parts = []
-    for article in batch:
-        text = clean_text(article.get("body", ""))
-        words = text.split()
-        if len(words) > 3000:
-            text = " ".join(words[:3000]) + "..."
-        parts.append(
-            f"### {article.get('title', 'Untitled')} ({article.get('date', 'unknown date')})\n\n{text}"
-        )
-    return "\n\n---\n\n".join(parts)
+    cap = _article_cap()
+    return _SEPARATOR.join(_article_block(a, cap) for a in batch)
+
+
+def _map_prompt(batch: list[dict]) -> str:
+    """The full map prompt for one batch: header, articles, then the task."""
+    return MAP_HEADER + _format_batch(batch) + MAP_TASK.format(count=len(batch))
+
+
+def _parse_map_reply(text: str) -> list[dict] | None:
+    """The per-article analyses in a map reply, or ``None`` if there are none."""
+    parsed = extract_json(text, kind="array")
+    analyses = [a for a in parsed or [] if isinstance(a, dict)]
+    return analyses or None
+
+
+def _failure_record(batch: list[dict], reply: str) -> dict:
+    return {
+        "slugs": [a.get("slug", a.get("title", "?")) for a in batch],
+        "reply_head": reply[:_SNIPPET],
+        "reply_tail": reply[-_SNIPPET:] if len(reply) > _SNIPPET else "",
+    }
 
 
 def estimate_cost(articles: list[dict]) -> dict:
     """Estimate API cost without making calls."""
-    batches = _batch_articles(articles)
-    total_input_chars = sum(
-        len(MAP_PROMPT) + len(_format_batch(b)) for b in batches
-    )
+    batches = _map_batches(articles)
+    total_input_chars = sum(len(_map_prompt(b)) for b in batches)
     input_tokens = total_input_chars / 4
     output_tokens = len(batches) * 2000
     reduce_input = output_tokens + len(REDUCE_PROMPT)
@@ -235,37 +289,49 @@ def run(
         return text, in_tok, out_tok
 
     run_start = time.time()
-    batches = _batch_articles(articles)
+    batches = _map_batches(articles)
     total_input_tokens = 0
     total_output_tokens = 0
     all_analyses = []
+    failed_batches = []
 
-    # Map phase
-    for i, batch in enumerate(batches, 1):
-        log.debug("  Map phase: batch %d/%d (%d articles)...", i, len(batches), len(batch))
-        formatted = _format_batch(batch)
-        prompt = MAP_PROMPT.format(articles=formatted)
-
-        response_text, in_tok, out_tok = call(prompt, 4096)
+    def map_call(batch: list[dict]) -> tuple[list[dict] | None, str]:
+        nonlocal total_input_tokens, total_output_tokens
+        response_text, in_tok, out_tok = call(_map_prompt(batch), 4096)
         total_input_tokens += in_tok
         total_output_tokens += out_tok
+        log.debug("    tokens: %s in / %s out", f"{in_tok:,}", f"{out_tok:,}")
+        return _parse_map_reply(response_text), response_text
 
-        batch_cost = (in_tok * 3 + out_tok * 15) / 1_000_000
-        running_cost = (total_input_tokens * 3 + total_output_tokens * 15) / 1_000_000
-        log.debug(
-            "    tokens: %s in / %s out  batch: $%.4f  running: $%.4f",
-            f"{in_tok:,}", f"{out_tok:,}", batch_cost, running_cost,
-        )
+    # Map phase. A batch whose reply can't be parsed is retried once at half size (a
+    # single-article batch is retried as-is). What still fails is recorded in
+    # failed_batches and never passed to the reduce phase as an "analysis".
+    parsed_batches = 0
+    for i, batch in enumerate(batches, 1):
+        log.debug("  Map phase: batch %d/%d (%d articles)...", i, len(batches), len(batch))
+        analyses, reply = map_call(batch)
+        if analyses is not None:
+            all_analyses.extend(analyses)
+            parsed_batches += 1
+            continue
+        log.warning("    batch %d reply not parseable; retrying at half size", i)
+        mid = (len(batch) + 1) // 2
+        halves = [batch[:mid], batch[mid:]] if len(batch) > 1 else [batch]
+        rescued = True
+        for half in halves:
+            analyses, reply = map_call(half)
+            if analyses is not None:
+                all_analyses.extend(analyses)
+            else:
+                rescued = False
+                failed_batches.append({"batch": i, **_failure_record(half, reply)})
+                log.warning(
+                    "    batch %d: %d article(s) failed after retry; reply head: %r",
+                    i, len(half), reply[:_SNIPPET],
+                )
+        parsed_batches += rescued
 
-        try:
-            start = response_text.index("[")
-            end = response_text.rindex("]") + 1
-            batch_analyses = json.loads(response_text[start:end])
-            all_analyses.extend(batch_analyses)
-        except (ValueError, json.JSONDecodeError):
-            all_analyses.append({"raw": response_text, "batch": i})
-            log.warning("    batch %d response not valid JSON, stored as raw text", i)
-
+    log.info("  Map phase: parsed %d/%d batches", parsed_batches, len(batches))
     log.info(
         "  Map phase complete: %s in / %s out tokens",
         f"{total_input_tokens:,}", f"{total_output_tokens:,}",
@@ -318,6 +384,7 @@ def run(
         "profile_narrative": profile_text,
         "dimensions": dimensions,
         "per_article_analyses": all_analyses,
+        "failed_batches": failed_batches,
         "cost_estimate": cost,
         "actual_cost_usd": round(total_cost, 4),
     }
