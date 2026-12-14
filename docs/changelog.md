@@ -4,6 +4,19 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-14
+
+- **Context-safe local-LLM batches** (roadmap #64, plan 2026-12-01). A live probe showed why
+  the Psychoprofile map replies were prose. A 5-article batch (~12.5k estimated tokens) was
+  served by the T2 fallback `gemma4:e4b`, which kept only its last ~2,048 tokens, and the
+  instructions sat at the start. Map batches are now packed under a 3,000-token budget (one
+  article per batch on this corpus, long articles trimmed), with the task restated after the
+  material. Replies are parsed tolerantly (`analysis/llm_batching.py`), and unparsed batches
+  are retried at half size, then recorded in `failed_batches` instead of being passed to the
+  reduce phase as "analysis". Prediction extraction and verdict prompts use the same layout
+  and parser. An unparsed reply now logs its `finish_reason` and head/tail instead of being
+  silently dropped.
+
 ## 2026-12-13
 
 - **`.docx` ingest handler** (roadmap #33): Word documents dropped in `data/inbox/` or uploaded

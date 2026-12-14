@@ -17,6 +17,7 @@ import time
 from datetime import datetime, timezone
 
 from .conductor import assert_remote_allowed
+from .llm_batching import extract_json
 from .utils import (
     DATA_DIR,
     clean_text,
@@ -28,7 +29,19 @@ from .utils import (
 
 CONDUCTOR_URL = "http://127.0.0.1:8080/v1"
 
-EXTRACT_PROMPT = """You are analyzing Forbes articles by Dr. George Calhoun to extract every falsifiable prediction or forward-looking claim.
+# subject: see roadmap #67 — the name is hard-coded in EXTRACT_PROMPT and VERDICT_PROMPT.
+# Material first, task last (plan 2026-12-01): if a window truncates, it drops the oldest
+# tokens, and those should be article text, not the instructions.
+EXTRACT_PROMPT = """You are analyzing a Forbes article by Dr. George Calhoun. The article comes first; your instructions follow it.
+
+---
+ARTICLE TITLE: {title}
+ARTICLE DATE: {date}
+
+{body}
+
+---
+TASK: Extract every falsifiable prediction or forward-looking claim from the article above.
 
 IMPORTANT: The article was published on **{date}**. Only extract claims that are about the future RELATIVE TO THAT DATE. A statement like "inflation will rise" written in April 2021 is a prediction about what happens after April 2021.
 
@@ -49,15 +62,18 @@ Be thorough. Look for:
 
 If an article contains NO falsifiable predictions, return an empty array [].
 
-Return ONLY a JSON array. No commentary, no markdown fences.
+Return ONLY a JSON array. No commentary, no markdown fences."""
+
+VERDICT_PROMPT = """You are auditing predictions made by Dr. George Calhoun in Forbes articles. The predictions come first; your instructions follow them.
+
+Current date: {current_date}
 
 ---
-ARTICLE TITLE: {title}
-ARTICLE DATE: {date}
+PREDICTIONS TO AUDIT:
+{predictions}
 
-{body}"""
-
-VERDICT_PROMPT = """You are auditing predictions made by Dr. George Calhoun in Forbes articles. Your job is to determine whether each prediction turned out to be RIGHT, WRONG, or remains unresolved.
+---
+TASK: Your job is to determine whether each prediction turned out to be RIGHT, WRONG, or remains unresolved.
 
 IMPORTANT INSTRUCTIONS:
 - Use your knowledge of what actually happened in the world to verify each prediction.
@@ -74,11 +90,7 @@ For each prediction, output a JSON object with:
 - "verdict_reasoning": 2-4 sentences explaining what actually happened and why the prediction was right/wrong. Cite specific real-world events, data, or outcomes.
 - "verdict_confidence": "low", "medium", or "high" — how confident you are in this assessment
 
-Current date: {current_date}
-
----
-PREDICTIONS TO AUDIT:
-{predictions}"""
+Return ONLY a JSON array with one object per prediction, in order. No prose before or after it."""
 
 
 def _get_client():
@@ -89,6 +101,22 @@ def _get_client():
     return OpenAI(base_url=CONDUCTOR_URL, api_key="local")
 
 
+class Reply(str):
+    """Reply text that also carries the completion's ``finish_reason``.
+
+    A ``str`` to every existing caller of ``_call``. ``_call`` stays the single seam that
+    tests and the T3 guard hook. ``finish_reason`` ("stop", "length", or ``None`` when unknown)
+    is only read when a reply can't be parsed, to tell a cut-off reply from an ignored prompt.
+    """
+
+    finish_reason: str | None = None
+
+    def __new__(cls, text: str, finish_reason: str | None = None):
+        obj = super().__new__(cls, text)
+        obj.finish_reason = finish_reason
+        return obj
+
+
 def _call(
     client,
     prompt: str,
@@ -96,7 +124,9 @@ def _call(
     tier: int = 2,
     sources: list[dict] | None = None,
 ) -> str:
-    """Call the conductor. ``sources`` declares the corpus material inside ``prompt``.
+    """Call the conductor and return the reply as a ``Reply``.
+
+    ``sources`` declares the corpus material inside ``prompt``.
 
     Tier 3 is the only tier that leaves this machine, so it is the only one that has to
     know what it is carrying: the guard runs before the retry loop and refuses outright
@@ -114,7 +144,8 @@ def _call(
                 messages=[{"role": "user", "content": prompt}],
                 extra_body=extra,
             )
-            return response.choices[0].message.content or ""
+            choice = response.choices[0]
+            return Reply(choice.message.content or "", getattr(choice, "finish_reason", None))
         except Exception as exc:
             if attempt < 2:
                 log.warning("    Retry %d/3 after error: %s", attempt + 1, exc)
@@ -138,12 +169,11 @@ def _extract_predictions(client, article: dict, tier: int = 2) -> list[dict]:
 
     text = _call(client, prompt, max_tokens=2048, tier=tier, sources=[article])
 
-    try:
-        start = text.index("[")
-        end = text.rindex("]") + 1
-        predictions = json.loads(text[start:end])
-    except (ValueError, json.JSONDecodeError):
+    parsed = extract_json(text, kind="array")
+    if parsed is None:
+        _log_unparsed(f"extraction for {article.get('slug', '?')}", text)
         return []
+    predictions = [p for p in parsed if isinstance(p, dict) and p.get("claim")]
 
     # Tag each prediction with source article metadata
     for p in predictions:
@@ -159,6 +189,15 @@ def _extract_predictions(client, article: dict, tier: int = 2) -> list[dict]:
         p["verdict_reasoning"] = None
 
     return predictions
+
+
+def _log_unparsed(what: str, text: str) -> None:
+    """Leave enough of an unparseable reply to diagnose it: cut off, fenced, or ignored?"""
+    log.warning(
+        "    %s: reply not valid JSON (finish_reason=%s, %d chars); head=%r tail=%r",
+        what, getattr(text, "finish_reason", None), len(text), text[:120],
+        text[-120:] if len(text) > 120 else "",
+    )
 
 
 def _run_verdicts(client, predictions: list[dict], tier: int = 2) -> list[dict]:
@@ -200,16 +239,13 @@ def _run_verdicts(client, predictions: list[dict], tier: int = 2) -> list[dict]:
             sources=provenance_for_slugs(p.get("article_slug", "") for p in batch),
         )
 
-        try:
-            arr_start = text.index("[")
-            arr_end = text.rindex("]") + 1
-            verdicts = json.loads(text[arr_start:arr_end])
-        except (ValueError, json.JSONDecodeError):
-            log.warning("    verdict batch %d response not valid JSON", batch_num)
+        verdicts = extract_json(text, kind="array")
+        if verdicts is None:
+            _log_unparsed(f"verdict batch {batch_num}", text)
             continue
 
         # Match verdicts back to predictions by claim text
-        verdict_map = {v.get("claim", ""): v for v in verdicts}
+        verdict_map = {v.get("claim", ""): v for v in verdicts if isinstance(v, dict)}
         for p in batch:
             v = verdict_map.get(p["claim"])
             if v and v.get("verdict") in ("pending", "vindicated", "wrong", "mixed", "unfalsifiable"):

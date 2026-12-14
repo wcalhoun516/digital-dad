@@ -170,9 +170,9 @@ Their `make <name>` targets remain for non-default `ARGS` (e.g. `make entity-gra
 | `linguistic.py` | `linguistics.json` | Readability (Flesch-Kincaid, Gunning Fog), VADER sentiment, type-token + hapax ratios, distinctive words, sentence-length histogram. |
 | `themes.py` | `themes.json` | TF-IDF + KMeans (k=4..10, silhouette-selected) clusters; quarter-binned topic timeline. |
 | `entities.py` | `entities.json` | spaCy `en_core_web_sm` NER → top organizations & people by frequency + article spread. |
-| `psychoprofile.py` | `psychoprofile.json` + `.md` | Map-reduce LLM analysis → narrative profile + 8 personality dimension scores. Logs cost to `runs.jsonl`. |
+| `psychoprofile.py` | `psychoprofile.json` + `.md` | Map-reduce LLM analysis → narrative profile + 8 personality dimension scores. Map batches are packed under `PROMPT_TOKEN_BUDGET` (long articles trimmed) with the task after the articles. A reply that can't be parsed is retried once at half size, then goes to `failed_batches`, never to `per_article_analyses` or the reduce phase (see *Context-safe batches*, §3). Logs cost to `runs.jsonl`. |
 | `semantic_search.py` | `embeddings.npy`, `embeddings_meta.json`, `embeddings.json` | sbert-mpnet-v2 (384-dim) embedding index; cached + corpus-hash busted; flattened export with snippets for the dashboard. |
-| `predictions.py` | `predictions.json` | Two-pass: extract falsifiable claims per article, then optional batched LLM verdict (pending/vindicated/wrong/mixed/unfalsifiable). Saves incrementally every 10 articles; resumable. |
+| `predictions.py` | `predictions.json` | Two-pass: extract falsifiable claims per article, then optional batched LLM verdict (pending/vindicated/wrong/mixed/unfalsifiable). Both prompts put the task after the material. Replies are read with `extract_json`; one that still fails is logged at WARNING with its `finish_reason` and head/tail. Saves incrementally every 10 articles; resumable. |
 | `corpus_composition.py` | `corpus_composition.json` | What the corpus is made of: items **and words** per `provenance.modality` and per `authorship`, plus how much of it the pipeline can actually read. Reads the *manifest*, not article bodies. Committed and text-free. |
 
 **`corpus_composition.py` is the one module in the chain deliberately *not* fingerprint-skipped.**
@@ -559,6 +559,18 @@ the hub timeouts otherwise. `huggingface_hub` reads the flag **once, at import**
 callers run `apply_in_process` before importing `mlx_lm` (it also patches an already-imported
 hub); `retrain_watch` passes the env to its `mlx_lm.lora` subprocess, keyed on the config's
 `model:` line.
+
+**Context-safe batches** (`analysis/llm_batching.py`, roadmap #64, plan 2026-12-01) — Ollama
+does not reject an oversize prompt. A live probe on 2026-12-14 showed what actually happens.
+`gemma4:12b-it-qat` served prompts up to ~3.4k real tokens. Longer ones ended up on the T2
+fallback `gemma4:e4b`, which kept only ~2,048 tokens and dropped the oldest. In a prompt that
+opens with its instructions, those were the instructions. The old 5-article psychoprofile map
+batches (~12.5k estimated tokens) came back as prose summaries for 37 of 38 batches.
+`estimate_tokens` is the repo's 4-chars-per-token heuristic, which runs ~15–20% high on this
+corpus (the safe side). `pack(items, budget, size_of)` packs batches greedily, in order, under a
+budget. `extract_json(text, kind)` reads fenced, preambled and (for arrays) cut-off replies,
+and returns `None` instead of raising. Callers restate the task **after** the material, so
+truncation would cut material rather than instructions.
 
 > Full reference (exact signatures, return shapes, error/retry behavior, health check):
 > [`conductor-contract.md`](conductor-contract.md).
