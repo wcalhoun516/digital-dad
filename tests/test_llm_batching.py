@@ -62,6 +62,21 @@ class TestExtractJsonArray:
         reply = 'Note [1]: [{"a": 1}, {"a": 2, "b": "trun'
         assert extract_json(reply) == [{"a": 1}]
 
+    def test_cut_off_outer_array_beats_a_complete_nested_one(self):
+        # Cut off by max_tokens: element A's nested list is complete, the outer array is
+        # not. The answer is the outer array's complete elements, not A's devices.
+        a = '{"title": "A", "rhetorical_devices": [{"d": 1}, {"d": 2}, {"d": 3}]}'
+        b = '{"title": "B", "rhetorical_devices": []}'
+        reply = f'[{a}, {b}, {{"title": "C", "rhetorical_devices": [{{"d": 4'
+        assert [e["title"] for e in extract_json(reply)] == ["A", "B"]
+
+    def test_cut_off_outer_array_of_verdicts_with_nested_list(self):
+        first = '{"claim": "x", "verdict": "wrong", "events": [{"y": 1}, {"y": 2}]}'
+        reply = f'[{first}, {{"claim": "z", "ver'
+        assert extract_json(reply) == [
+            {"claim": "x", "verdict": "wrong", "events": [{"y": 1}, {"y": 2}]}
+        ]
+
     def test_cut_off_before_any_element_is_none(self):
         assert extract_json('[{"a": 1, "b": "trun') is None
 

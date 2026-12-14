@@ -70,13 +70,13 @@ def _candidates(text: str) -> list[str]:
     return [m.group(1) for m in _FENCE.finditer(text)] + [text]
 
 
-def _largest_complete(text: str, opener: str, kind: type) -> tuple[Any, int] | None:
-    """The longest-span value of ``kind`` that decodes from some ``opener`` in ``text``.
+def _largest_complete(text: str, opener: str, kind: type) -> tuple[Any, int, int] | None:
+    """``(value, span, start)`` of the longest-span ``kind`` that decodes from an ``opener``.
 
     Longest span wins so a "[1]" footnote in a preamble loses to the real array, and a
     nested list inside the real array never displaces it.
     """
-    best: tuple[Any, int] | None = None
+    best: tuple[Any, int, int] | None = None
     skip_until = -1
     for match in re.finditer(re.escape(opener), text):
         start = match.start()
@@ -89,14 +89,24 @@ def _largest_complete(text: str, opener: str, kind: type) -> tuple[Any, int] | N
         if isinstance(value, kind):
             skip_until = end
             if best is None or end - start > best[1]:
-                best = (value, end - start)
+                best = (value, end - start, start)
     return best
 
 
-def _salvage_array(text: str) -> list | None:
-    """Complete leading elements of an array cut off before its closing ``]``."""
-    best: list | None = None
+def _salvage_array(text: str) -> tuple[list, int] | None:
+    """``(elements, start)``: the complete leading objects of the first array cut off
+    before its closing ``]``.
+
+    Only a ``[`` that never closes is a salvage candidate; complete arrays are
+    ``_largest_complete``'s job. The *first* such ``[`` wins, because a later one is
+    usually a list nested inside an earlier element.
+    """
     for match in re.finditer(r"\[", text):
+        try:
+            _DECODER.raw_decode(text, match.start())
+            continue  # closes: not a cut-off array
+        except json.JSONDecodeError:
+            pass
         pos = match.end()
         elements: list = []
         while True:
@@ -113,11 +123,10 @@ def _salvage_array(text: str) -> list | None:
                 pos += 1
                 continue
             break
-        # A salvage of bare scalars ("[1]" in prose) is not an analysis.
+        # A salvage of bare scalars ("[1, 2" in prose) is not an analysis.
         if elements and all(isinstance(e, dict) for e in elements):
-            if best is None or len(elements) > len(best):
-                best = elements
-    return best
+            return elements, match.start()
+    return None
 
 
 def extract_json(text: str | None, kind: str = "array") -> Any | None:
@@ -134,13 +143,17 @@ def extract_json(text: str | None, kind: str = "array") -> Any | None:
     opener, want = ("[", list) if kind == "array" else ("{", dict)
     for candidate in _candidates(text):
         found = _largest_complete(candidate, opener, want)
+        if kind == "array":
+            salvaged = _salvage_array(candidate)
+            if salvaged is not None and (
+                found is None
+                # The complete array starts inside a cut-off outer one: it is nested
+                # in an element (e.g. a "rhetorical_devices" list), not the answer.
+                or salvaged[1] < found[2]
+                # A complete array with no objects ("[1]") is likelier a footnote.
+                or not any(isinstance(e, dict) for e in found[0])
+            ):
+                return salvaged[0]
         if found is not None:
-            value = found[0]
-            # A complete array with no objects in it ("[1]") is likelier a footnote
-            # than an answer; a cut-off array of objects after it is the answer.
-            if kind == "array" and not any(isinstance(e, dict) for e in value):
-                return _salvage_array(text) or value
-            return value
-    if kind == "array":
-        return _salvage_array(text)
+            return found[0]
     return None
