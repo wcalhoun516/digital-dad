@@ -10,6 +10,14 @@ JSON directly — the ``verdict_source`` field distinguishes ``"llm"`` from
 ``"manual"``.
 
 Fits the existing fingerprint-skip pattern used by all analysis modules.
+
+Both passes are incremental. Extraction skips articles already in ``predictions.json``.
+The verdict pass (plan 2026-12-02) judges only claims with no ``llm_verdict`` and
+``pending`` ones last judged ``REJUDGE_PENDING_DAYS`` ago or more (``llm_verdict_at``);
+settled verdicts are carried. A batch reply that can't be parsed is split in half and
+retried down to single claims. For a full re-audit::
+
+    python -m analysis.predictions --rejudge-all
 """
 
 import json

@@ -4,6 +4,18 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-15
+
+- **Incremental prediction verdicts** (roadmap #65, plan 2026-12-02). The Track Record
+  verdict pass re-judged all ~640 claims in 43 batches whenever the corpus changed, which
+  made the 11-15, 11-22 and 12-06 weekly runs last 29–35 h. It now judges only new claims
+  and `pending` ones last asked 28+ days ago, and carries every settled verdict. Over a copy
+  of today's `predictions.json` the next run makes 2 calls (the 30 claims that never got a
+  verdict) instead of 43, and the run after that makes none. A batch reply that can't be
+  parsed is split and retried down to single claims instead of losing 15 verdicts, and
+  `python -m analysis.predictions --rejudge-all` forces a full re-audit. Human and evidence
+  verdicts are never touched.
+
 ## 2026-12-14
 
 - **Context-safe local-LLM batches** (roadmap #64, plan 2026-12-01). A live probe showed why
