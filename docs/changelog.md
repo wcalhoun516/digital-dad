@@ -14,7 +14,10 @@ and never edits or removes existing ones. Newest on top.
   verdict) instead of 43, and the run after that makes none. A batch reply that can't be
   parsed is split and retried down to single claims instead of losing 15 verdicts, and
   `python -m analysis.predictions --rejudge-all` forces a full re-audit. Human and evidence
-  verdicts are never touched.
+  verdicts are never touched. Replies are now matched to claims ignoring case, spacing and
+  punctuation. 14 of the 30 never-judged claims contain curly quotes or dashes, which the
+  model straightens when it echoes them back. A conductor error now fails only its own
+  batch instead of aborting the run.
 
 ## 2026-12-14
 
