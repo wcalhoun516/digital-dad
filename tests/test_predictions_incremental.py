@@ -186,6 +186,8 @@ def test_claims_missing_from_a_parsed_reply_are_retried():
     client = _Truncating()
     predictions._run_verdicts(client, preds, today=TODAY)
     assert all(p.get("llm_verdict") == "wrong" for p in preds)
+    # Only the unanswered tail is asked again; answered claims are not re-judged.
+    assert client.calls == [["claim 0", "claim 1", "claim 2"], ["claim 1", "claim 2"], ["claim 2"]]
 
 
 def test_summary_line_counts_carried(caplog):
@@ -290,3 +292,88 @@ def test_single_claim_takes_the_lone_verdict_even_if_paraphrased():
     client = _EchoClient(lambda c: "He predicted rates would rise")
     predictions._run_verdicts(client, preds, today=TODAY)
     assert preds[0]["llm_verdict"] == "mixed"
+
+
+def test_curly_quotes_echoed_as_straight_ones_still_match_in_one_call():
+    # 14 of the 30 claims that never got a verdict contain curly quotes or dashes.
+    claim = "The Fed\u2019s \u201ctransitory\u201d inflation call \u2014 wrong by 2023"
+    preds = [_p(claim), _p("Plain ASCII claim")]
+    client = _EchoClient(lambda c: c.replace("\u2019", "'").replace("\u201c", '"')
+                         .replace("\u201d", '"').replace("\u2014", "-"))
+    predictions._run_verdicts(client, preds, today=TODAY)
+    assert [p.get("llm_verdict") for p in preds] == ["mixed", "mixed"]
+    assert len(client.calls) == 1
+
+
+def test_prompt_sends_claims_unescaped():
+    preds = [_p("The Fed\u2019s call")]
+    seen = []
+
+    class _Peek(_JudgingClient):
+        def create(self, **kwargs):
+            seen.append(kwargs["messages"][0]["content"])
+            return super().create(**kwargs)
+
+    predictions._run_verdicts(_Peek(), preds, today=TODAY)
+    assert "Fed\u2019s" in seen[0] and "\\u2019" not in seen[0]
+
+
+def test_single_claim_answered_with_a_bare_object_is_judged():
+    class _Bare(_JudgingClient):
+        def create(self, **kwargs):
+            reply = super().create(**kwargs)
+            arr = json.loads(reply.choices[0].message.content)
+            if len(arr) == 1:
+                reply.choices[0].message.content = json.dumps(arr[0])
+            return reply
+
+    preds = [_p("Rates will rise")]
+    predictions._run_verdicts(_Bare(), preds, today=TODAY)
+    assert preds[0]["llm_verdict"] == "vindicated"
+
+
+def test_conductor_error_fails_that_batch_only_and_keeps_the_rest(monkeypatch, caplog):
+    monkeypatch.setattr(predictions.time, "sleep", lambda s: None)
+
+    class _Flaky(_JudgingClient):
+        def create(self, **kwargs):
+            reply = super().create(**kwargs)
+            if "doomed" in self.calls[-1]:
+                raise ConnectionError("conductor down")
+            return reply
+
+    batch = predictions.VERDICT_BATCH_SIZE
+    preds = [_p(f"ok {i}") for i in range(batch)] + [_p("doomed"), _p("also lost")]
+    client = _Flaky()
+    with caplog.at_level(logging.INFO, logger="digital-dad.analysis"):
+        predictions._run_verdicts(client, preds, today=TODAY)   # must not raise
+    assert all(p.get("llm_verdict") for p in preds[:batch])
+    assert "llm_verdict" not in preds[-1] and "llm_verdict" not in preds[-2]
+    # An outage is not a parse failure: no split-and-retry storm against a dead conductor.
+    assert sum(1 for c in client.calls if "doomed" in c) == 3   # _call's own 3 attempts
+    assert "verdicts: judged 15, carried 0, failed 2" in [r.getMessage() for r in caplog.records]
+
+
+@pytest.mark.parametrize("stamp", ["2026-11-01T00:00:00+00:00", "2026-11-01 09:30"])
+def test_datetime_stamp_is_read_by_its_date(stamp):
+    p = _settled("x", "pending", at=stamp)
+    assert predictions._needs_verdict(p, TODAY) is True
+    p["llm_verdict_at"] = stamp.replace("2026-11-01", "2026-12-10")
+    assert predictions._needs_verdict(p, TODAY) is False
+
+
+@pytest.mark.parametrize("stamp", ["last week", 20261101, ["2026-11-01"]])
+def test_unreadable_stamp_on_a_pending_claim_counts_as_stale(stamp):
+    p = _settled("x", "pending", at=stamp)
+    assert predictions._needs_verdict(p, TODAY) is True
+
+
+def test_t3_privacy_refusal_still_aborts_the_pass(monkeypatch):
+    # Only conductor errors are absorbed per batch. A refusal to send private material
+    # off-machine must stay loud, not become "failed 1" in a run that otherwise succeeds.
+    from analysis.conductor import PrivateContentError
+
+    monkeypatch.setattr(predictions, "provenance_for_slugs",
+                        lambda slugs: [{"source_id": "a-letter", "privacy": "private"}])
+    with pytest.raises(PrivateContentError):
+        predictions._run_verdicts(_JudgingClient(), [_p("c")], tier=3, today=TODAY)

@@ -24,7 +24,7 @@ import json
 import time
 from datetime import date, datetime, timezone
 
-from .conductor import assert_remote_allowed
+from .conductor import PrivateContentError, assert_remote_allowed
 from .llm_batching import extract_json
 from .utils import (
     DATA_DIR,
@@ -228,16 +228,21 @@ def _needs_verdict(p: dict, today: date, rejudge_all: bool = False) -> bool:
         return True
     if p["llm_verdict"] != "pending":
         return False
+    stamp = p.get("llm_verdict_at")
     try:
-        judged = date.fromisoformat(p.get("llm_verdict_at") or "")
-    except ValueError:
-        return False
+        judged = date.fromisoformat(stamp[:10])  # tolerates a full datetime stamp
+    except (TypeError, ValueError):
+        return True  # unreadable stamp: re-judge rather than freeze the claim forever
     return (today - judged).days >= REJUDGE_PENDING_DAYS
 
 
 def _claim_key(claim) -> str:
-    """Match key for a claim echoed back by the model: case- and whitespace-insensitive."""
-    return "".join(str(claim or "").split()).casefold()
+    """Match key for a claim echoed back by the model: letters and digits only, casefolded.
+
+    Models un-glue the corpus's glued words and straighten its curly quotes and dashes when
+    they echo a claim; 14 of the 30 claims that never got a verdict contain such characters.
+    """
+    return "".join(ch for ch in str(claim or "").casefold() if ch.isalnum())
 
 
 def _judge_batch(client, batch: list[dict], today: date, tier: int) -> int:
@@ -258,23 +263,35 @@ def _judge_batch(client, batch: list[dict], today: date, tier: int) -> int:
           "confidence_language": p.get("confidence_language", "")}
          for p in batch],
         indent=2,
+        ensure_ascii=False,
     )
     prompt = VERDICT_PROMPT.format(current_date=today.isoformat(), predictions=claims_text)
-    text = _call(
-        client,
-        prompt,
-        max_tokens=4096,
-        tier=tier,
-        sources=provenance_for_slugs(p.get("article_slug", "") for p in batch),
-    )
+    try:
+        text = _call(
+            client,
+            prompt,
+            max_tokens=4096,
+            tier=tier,
+            sources=provenance_for_slugs(p.get("article_slug", "") for p in batch),
+        )
+    except PrivateContentError:
+        raise  # a privacy refusal is a decision, not an outage: stay loud
+    except Exception as exc:
+        # The conductor is down or erroring (``_call`` already retried 3 times). Splitting
+        # won't help, and raising would throw away every verdict this run has judged.
+        log.warning("    verdict batch of %d failed: %s; will retry next run", len(batch), exc)
+        return len(batch)
 
     verdicts = extract_json(text, kind="array")
     if verdicts is None:
+        # A one-claim batch is often answered with a bare object instead of an array.
+        lone = extract_json(text, kind="object")
+        verdicts = [lone] if lone is not None else []
+    if not verdicts:
         _log_unparsed(f"verdict batch of {len(batch)}", text)
-        verdicts = []
 
-    # Match verdicts back to predictions by claim text, ignoring case and whitespace: the
-    # corpus has glued words ("thefederal") that a model un-glues when it echoes the claim.
+    # Match verdicts back to predictions by claim text, ignoring case, spacing and
+    # punctuation (see ``_claim_key``).
     answers = [v for v in verdicts if isinstance(v, dict)]
     verdict_map = {_claim_key(v.get("claim")): v for v in answers}
     unanswered = []
