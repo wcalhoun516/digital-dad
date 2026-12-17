@@ -519,7 +519,7 @@ class TestTrainingExclusion:
         assert training_exclusion(entry) == "unclassified"
 
     def test_his_writing_with_no_raw_file_is_reported_unreadable(self):
-        # ingest.review.accept_item writes no `file` key — the pipeline cannot read it yet
+        # a manifest entry with no `file` (what accept_item wrote before plan 2026-12-03)
         assert training_exclusion(_prov(modality="book")) == "unreadable"
 
     def test_policy_outranks_readability(self):
@@ -585,7 +585,8 @@ class TestRunFiltersByProvenance:
         return entry
 
     def test_an_accepted_ingest_item_does_not_crash_the_run(self, tmp_path, monkeypatch, capsys):
-        # accept_item appends an entry with no `file`; run() used to index entry["file"]
+        # an entry with no `file` (accept_item's shape before plan 2026-12-03); run() used to
+        # index entry["file"]
         out = self._corpus(tmp_path, monkeypatch,
                            extra_entries=[self._entry("book-1", file=False, modality="book")])
         prepare.run()

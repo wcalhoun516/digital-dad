@@ -11,9 +11,11 @@ Three things here are deliberate, because the obvious version of each is wrong.
 An item count would read "204 articles, 1 book" and hide that the book is a third of the
 tokens a model reads. Items are reported too, but shares are computed on words.
 
-**The manifest is the corpus record — not ``load_articles()``.** ``ingest.review.accept_item``
-appends a manifest entry with no ``file`` key, and ``load_articles`` skips those, so a tally
-built from loaded articles would report zero books forever. What the pipeline cannot yet read
+**The manifest is the corpus record — not ``load_articles()``.** ``load_articles`` skips a
+manifest entry with no ``file`` key. Until plan 2026-12-03 that was every entry
+``ingest.review.accept_item`` wrote, so a tally built from loaded articles would have reported
+zero books forever; accepted documents now have raw files, but a legacy or hand-made entry
+still may not. What the pipeline cannot read
 is counted and reported *separately* rather than dropped, so the gap is visible instead of
 silent.
 

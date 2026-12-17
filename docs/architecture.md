@@ -40,7 +40,7 @@ A second, human-reviewed path into the corpus for non-Forbes material (books, co
 materials, letters, email, talks):
 
 ```
-data/inbox/ → make ingest → data/ingest/queue/ → make ingest-review → manifest
+data/inbox/ → make ingest → data/ingest/queue/ → make ingest-review → data/raw/ + manifest
                                                                   ↘ data/ingest/rejected/
 ```
 
@@ -126,6 +126,22 @@ One *source* can yield many *documents* (a book → one per chapter; an mbox →
 message), all sharing a `source_id`, so every downstream analysis module keeps operating on
 documents unchanged.
 
+**Accepting writes corpus, not just a record** (plan 2026-12-03, roadmap #66). `accept_item`
+writes one `data/raw/<slug>.json` per document, in the scraper's raw shape (`body` = the
+document text, `source: "ingest"`, `url: ""`), and one manifest entry per document naming that
+`file`, so `load_articles()` and `training.prepare` see it like any column. The raw directory
+is `raw/` beside the manifest `apply_decision` was given, so the console and any tmp-dir test
+need no separate setting. Slugs are the item id for a one-document item (which also takes the
+reviewed item title), else `<id>-01`, `<id>-02` …, zero-padded to the document count. Each
+entry's `content_hash` is the MD5 of its own body (what `backfill_hashes` would recompute), so
+`make manifest-check` stays clean. The same hash makes accepting idempotent: a document whose
+body is already in the corpus is skipped, which is also how a retry after a crash adds
+nothing. Blank documents are dropped, and an item with no text at all is refused ("reject it
+instead"). Writes never clobber: a taken raw file or slug refuses the whole accept before
+anything is written. Raw files go first (opened exclusively) and the manifest last, replaced
+atomically, and if that write fails `apply_decision` removes the raw files it just wrote.
+Provenance stays on the manifest entry; the raw file carries only the scraped keys.
+
 **Provenance block**, additive on each manifest entry: `{source_id, modality, authorship,
 privacy, license, acquisition:{method, ref, at}, date_confidence}`. Named `provenance`, not
 `source`, because `data/raw/*.json` already uses `source` for the acquisition channel
@@ -177,10 +193,10 @@ Their `make <name>` targets remain for non-default `ARGS` (e.g. `make entity-gra
 
 **`corpus_composition.py` is the one module in the chain deliberately *not* fingerprint-skipped.**
 The fingerprint is an MD5 over what `load_articles()` returns, and that skips manifest entries
-naming no raw file — which is exactly what `ingest.review.accept_item` writes. So accepting a
-book leaves the fingerprint unchanged, and gating this module on it would pin the panel at
-"100% article" through the very change it exists to report. It reads only the manifest, so
-running it every time is free. `tests/test_corpus_composition.py` pins the reasoning.
+naming no raw file. Until plan 2026-12-03 that was every accepted ingest item. Accepted
+documents now have raw files, but a reviewer's provenance correction (modality, authorship)
+still changes the panel without changing any body. It reads only the manifest, so running it
+every time is free. `tests/test_corpus_composition.py` pins the reasoning.
 
 Two measurement choices are load-bearing, because the obvious version of each misleads:
 
