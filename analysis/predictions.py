@@ -10,13 +10,21 @@ JSON directly — the ``verdict_source`` field distinguishes ``"llm"`` from
 ``"manual"``.
 
 Fits the existing fingerprint-skip pattern used by all analysis modules.
+
+Both passes are incremental. Extraction skips articles already in ``predictions.json``.
+The verdict pass (plan 2026-12-02) judges only claims with no ``llm_verdict`` and
+``pending`` ones last judged ``REJUDGE_PENDING_DAYS`` ago or more (``llm_verdict_at``);
+settled verdicts are carried. A batch reply that can't be parsed is split in half and
+retried down to single claims. For a full re-audit::
+
+    python -m analysis.predictions --rejudge-all
 """
 
 import json
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
-from .conductor import assert_remote_allowed
+from .conductor import PrivateContentError, assert_remote_allowed
 from .llm_batching import extract_json
 from .utils import (
     DATA_DIR,
@@ -200,37 +208,65 @@ def _log_unparsed(what: str, text: str) -> None:
     )
 
 
-def _run_verdicts(client, predictions: list[dict], tier: int = 2) -> list[dict]:
-    """Run LLM verdict pass over extracted predictions."""
-    if not predictions:
-        return predictions
+VERDICTS = ("pending", "vindicated", "wrong", "mixed", "unfalsifiable")
+VERDICT_BATCH_SIZE = 15
 
-    # Process in batches of 15 (smaller for T3 to stay within context limits)
-    batch_size = 15
-    current_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+# A claim the model called "pending" is asked again once this many days have passed since
+# it was last judged. ``target_date_or_horizon`` is free text ("within 5 years"), so "the
+# horizon has passed" can't be computed; time since the last judgement can (plan 2026-12-02).
+REJUDGE_PENDING_DAYS = 28
 
-    for start in range(0, len(predictions), batch_size):
-        batch = predictions[start:start + batch_size]
-        batch_num = start // batch_size + 1
-        total_batches = (len(predictions) + batch_size - 1) // batch_size
-        log.debug("  Verdict batch %d/%d...", batch_num, total_batches)
 
-        claims_text = json.dumps(
-            [{"claim": p["claim"],
-              "prediction_date": p.get("prediction_date") or p["article_date"],
-              "article_title": p.get("article_title", ""),
-              "topic": p.get("topic", ""),
-              "target_date_or_horizon": p.get("target_date_or_horizon", ""),
-              "confidence_language": p.get("confidence_language", "")}
-             for p in batch],
-            indent=2,
-        )
+def _needs_verdict(p: dict, today: date, rejudge_all: bool = False) -> bool:
+    """Should the verdict pass (re-)judge this claim? Pure: reads ``p``, never writes it.
 
-        prompt = VERDICT_PROMPT.format(
-            current_date=current_date,
-            predictions=claims_text,
-        )
+    Unjudged → yes. Settled (any non-``pending`` ``llm_verdict``) → never. ``pending`` →
+    once ``llm_verdict_at`` is ``REJUDGE_PENDING_DAYS`` old. A verdict with no stamp is
+    stamped "today" by ``_run_verdicts`` before this is asked, so it reads as fresh.
+    """
+    if rejudge_all or not p.get("llm_verdict"):
+        return True
+    if p["llm_verdict"] != "pending":
+        return False
+    stamp = p.get("llm_verdict_at")
+    try:
+        judged = date.fromisoformat(stamp[:10])  # tolerates a full datetime stamp
+    except (TypeError, ValueError):
+        return True  # unreadable stamp: re-judge rather than freeze the claim forever
+    return (today - judged).days >= REJUDGE_PENDING_DAYS
 
+
+def _claim_key(claim) -> str:
+    """Match key for a claim echoed back by the model: letters and digits only, casefolded.
+
+    Models un-glue the corpus's glued words and straighten its curly quotes and dashes when
+    they echo a claim; 14 of the 30 claims that never got a verdict contain such characters.
+    """
+    return "".join(ch for ch in str(claim or "").casefold() if ch.isalnum())
+
+
+def _judge_batch(client, batch: list[dict], today: date, tier: int) -> int:
+    """Judge ``batch`` in one call, then retry whatever the reply left unanswered.
+
+    A reply cut off mid-array (salvaged by ``extract_json``) answers only its head: the
+    rest is asked again as one smaller batch. An unparseable reply answers nothing: the
+    batch is split in half and each half retried, down to single claims. Every retry is
+    strictly smaller, so this ends. Returns how many single claims still got no verdict;
+    those keep whatever they had before and are retried next run.
+    """
+    claims_text = json.dumps(
+        [{"claim": p["claim"],
+          "prediction_date": p.get("prediction_date") or p["article_date"],
+          "article_title": p.get("article_title", ""),
+          "topic": p.get("topic", ""),
+          "target_date_or_horizon": p.get("target_date_or_horizon", ""),
+          "confidence_language": p.get("confidence_language", "")}
+         for p in batch],
+        indent=2,
+        ensure_ascii=False,
+    )
+    prompt = VERDICT_PROMPT.format(current_date=today.isoformat(), predictions=claims_text)
+    try:
         text = _call(
             client,
             prompt,
@@ -238,24 +274,89 @@ def _run_verdicts(client, predictions: list[dict], tier: int = 2) -> list[dict]:
             tier=tier,
             sources=provenance_for_slugs(p.get("article_slug", "") for p in batch),
         )
+    except PrivateContentError:
+        raise  # a privacy refusal is a decision, not an outage: stay loud
+    except Exception as exc:
+        # The conductor is down or erroring (``_call`` already retried 3 times). Splitting
+        # won't help, and raising would throw away every verdict this run has judged.
+        log.warning("    verdict batch of %d failed: %s; will retry next run", len(batch), exc)
+        return len(batch)
 
-        verdicts = extract_json(text, kind="array")
-        if verdicts is None:
-            _log_unparsed(f"verdict batch {batch_num}", text)
-            continue
+    verdicts = extract_json(text, kind="array")
+    if verdicts is None:
+        # A one-claim batch is often answered with a bare object instead of an array.
+        lone = extract_json(text, kind="object")
+        verdicts = [lone] if lone is not None else []
+    if not verdicts:
+        _log_unparsed(f"verdict batch of {len(batch)}", text)
 
-        # Match verdicts back to predictions by claim text
-        verdict_map = {v.get("claim", ""): v for v in verdicts if isinstance(v, dict)}
-        for p in batch:
-            v = verdict_map.get(p["claim"])
-            if v and v.get("verdict") in ("pending", "vindicated", "wrong", "mixed", "unfalsifiable"):
-                p["llm_verdict"] = v["verdict"]
-                p["llm_verdict_reasoning"] = v.get("verdict_reasoning", "")
-                p["llm_verdict_confidence"] = v.get("verdict_confidence", "low")
-                # Keep status as pending — LLM verdict is advisory, not authoritative
-                p["verdict_source"] = "llm"
-                p["verdict_reasoning"] = v.get("verdict_reasoning", "")
+    # Match verdicts back to predictions by claim text, ignoring case, spacing and
+    # punctuation (see ``_claim_key``).
+    answers = [v for v in verdicts if isinstance(v, dict)]
+    verdict_map = {_claim_key(v.get("claim")): v for v in answers}
+    unanswered = []
+    for p in batch:
+        v = verdict_map.get(_claim_key(p["claim"]))
+        if v is None and len(batch) == 1 and len(answers) == 1:
+            v = answers[0]  # one claim asked, one answer given: a paraphrased echo is still it
+        if v and v.get("verdict") in VERDICTS:
+            p["llm_verdict"] = v["verdict"]
+            p["llm_verdict_reasoning"] = v.get("verdict_reasoning", "")
+            p["llm_verdict_confidence"] = v.get("verdict_confidence", "low")
+            p["llm_verdict_at"] = today.isoformat()
+            # Keep status as pending — LLM verdict is advisory, not authoritative
+            p["verdict_source"] = "llm"
+            p["verdict_reasoning"] = v.get("verdict_reasoning", "")
+        else:
+            unanswered.append(p)
 
+    if not unanswered:
+        return 0
+    if len(batch) == 1:
+        log.warning("    verdict failed for claim %r; will retry next run", batch[0]["claim"][:80])
+        return 1
+    if len(unanswered) < len(batch):
+        # Partly answered (typically cut off by max_tokens): ask again about the rest.
+        return _judge_batch(client, unanswered, today, tier)
+    mid = len(batch) // 2
+    return _judge_batch(client, batch[:mid], today, tier) + _judge_batch(client, batch[mid:], today, tier)
+
+
+def _run_verdicts(
+    client,
+    predictions: list[dict],
+    tier: int = 2,
+    today: date | None = None,
+    rejudge_all: bool = False,
+) -> list[dict]:
+    """Run the LLM verdict pass over the claims that need it (see ``_needs_verdict``).
+
+    Settled claims are carried untouched, so a weekly run that adds one article judges
+    only that article's claims. ``rejudge_all`` asks the model about every claim again.
+    Only the ``llm_*`` fields are written; ``human_verdict`` / ``evidence_verdict`` and
+    ``status`` are never touched.
+    """
+    if not predictions:
+        return predictions
+    today = today or datetime.now(timezone.utc).date()
+
+    # Verdicts from before llm_verdict_at existed: treat as judged today, so this change
+    # does not trigger the one-time full re-judge it exists to prevent.
+    for p in predictions:
+        if p.get("llm_verdict") and not p.get("llm_verdict_at"):
+            p["llm_verdict_at"] = today.isoformat()
+
+    selected = [p for p in predictions if _needs_verdict(p, today, rejudge_all)]
+    total_batches = (len(selected) + VERDICT_BATCH_SIZE - 1) // VERDICT_BATCH_SIZE
+    failed = 0
+    for start in range(0, len(selected), VERDICT_BATCH_SIZE):
+        log.debug("  Verdict batch %d/%d...", start // VERDICT_BATCH_SIZE + 1, total_batches)
+        failed += _judge_batch(client, selected[start:start + VERDICT_BATCH_SIZE], today, tier)
+
+    log.info(
+        "verdicts: judged %d, carried %d, failed %d",
+        len(selected) - failed, len(predictions) - len(selected), failed,
+    )
     return predictions
 
 
@@ -279,6 +380,7 @@ def run(
     articles: list[dict] | None = None,
     include_verdicts: bool = True,
     router: str = "conductor_local",
+    rejudge_all: bool = False,
 ) -> dict:
     """Extract predictions from the corpus and optionally run LLM verdicts.
 
@@ -286,6 +388,7 @@ def run(
         articles: Pre-loaded article list, or None to load from disk.
         include_verdicts: If True, run a second LLM pass for advisory verdicts.
         router: "conductor_local" (Tier 2, free) or "conductor_remote" (Tier 3).
+        rejudge_all: Ask the model about every claim again, not just the ones that need it.
     """
     if articles is None:
         articles = load_articles()
@@ -343,7 +446,7 @@ def run(
 
     if include_verdicts and all_predictions:
         log.info("Running LLM verdict pass (advisory only — clearly labeled)...")
-        all_predictions = _run_verdicts(client, all_predictions, tier=tier)
+        all_predictions = _run_verdicts(client, all_predictions, tier=tier, rejudge_all=rejudge_all)
 
     duration = round(time.time() - run_start, 1)
 
@@ -387,3 +490,21 @@ def run(
         log.info("  LLM verdicts: %s", llm_verdicts_summary)
 
     return result
+
+
+def main(argv: list[str] | None = None) -> dict:
+    """``python -m analysis.predictions [--rejudge-all] [--remote]``"""
+    import argparse
+
+    parser = argparse.ArgumentParser(prog="python -m analysis.predictions", description=__doc__.split("\n")[0])
+    parser.add_argument("--rejudge-all", action="store_true",
+                        help="re-judge every claim, not just new and stale-pending ones")
+    parser.add_argument("--remote", action="store_true",
+                        help="use T3 (OpenRouter via the conductor; costs money)")
+    args = parser.parse_args(argv)
+    return run(router="conductor_remote" if args.remote else "conductor_local",
+               rejudge_all=args.rejudge_all)
+
+
+if __name__ == "__main__":
+    main()

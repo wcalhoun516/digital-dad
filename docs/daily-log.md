@@ -1980,3 +1980,19 @@ Format:
   `finish_reason`. After the change, 3/3 real map batches parse on 12b. Follow-ups: the
   reduce prompt (~150k chars) overflows the same way, and verdict cut-offs need plan
   2026-12-02's split-and-retry.
+
+### 2026-12-15 — infra — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/136
+- Source: plan:ready/2026-12-02-incremental-prediction-verdicts
+- Summary: Incremental prediction verdicts (roadmap #65). `_run_verdicts` judges only claims
+  with no `llm_verdict` and `pending` ones whose `llm_verdict_at` is 28+ days old. Settled
+  verdicts are carried, and unstamped legacy ones count as judged today. Over a copy of the
+  live `predictions.json`, the next weekly makes 2 verdict calls (the 30 never-judged claims)
+  instead of 43, and the run after makes 0. Unparseable batches are halved down to single
+  claims, and cut-off replies re-ask only the rest. Added `--rejudge-all`. A fresh-context
+  review found four real problems, each now fixed with a test that failed first: a conductor
+  error discarded the whole pass; a bare-object reply to a single claim wasn't read; curly
+  quotes broke matching (14 of the 30 never-judged claims have them); a datetime stamp froze
+  a pending claim. **Env note:** `/usr/bin/git` fails on an unaccepted Xcode license tonight.
+  This run used `DEVELOPER_DIR=/Library/Developer/CommandLineTools`. The owner should run
+  `sudo xcodebuild -license accept`, or the weekly job's git steps may fail too.
