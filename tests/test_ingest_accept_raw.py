@@ -146,6 +146,30 @@ class TestAcceptWritesRawDocuments:
             "essays-1a2b3c4d-02.json"
         ]
 
+    def test_a_single_document_item_keeps_the_item_id_as_its_slug(self, tmp_path):
+        """One letter is one document: no ``-01`` suffix, and the console's slug is unchanged."""
+        manifest = accept_item(_item([TWO_CHAPTERS[0]]), _manifest(), data_dir=tmp_path)
+        (entry,) = manifest["articles"]
+        assert entry["slug"] == "essays-1a2b3c4d"
+        assert entry["file"] == "raw/essays-1a2b3c4d.json"
+
+    def test_a_single_document_takes_the_reviewed_item_title(self, tmp_path):
+        """A reviewer's title correction lives in ``meta``; it must reach the corpus."""
+        item = _item([{"title": "letter", "text": "Dear Will,", "ordinal": 0}], title="Fixed")
+        manifest = accept_item(item, _manifest(), data_dir=tmp_path)
+        assert manifest["articles"][0]["title"] == "Fixed"
+        raw = json.loads((tmp_path / "raw" / "essays-1a2b3c4d.json").read_text())
+        assert raw["title"] == "Fixed"
+
+    def test_an_item_with_no_prose_at_all_is_refused(self, tmp_path):
+        """An empty extraction accepted would vanish: marked accepted, nothing in the corpus."""
+        item = _item([{"title": "Cover", "text": " ", "ordinal": 0}])
+        manifest = _manifest()
+        with pytest.raises(ReviewError):
+            accept_item(item, manifest, data_dir=tmp_path)
+        assert item["status"] == "pending"
+        assert manifest["articles"] == []
+
     def test_the_item_is_marked_accepted(self, tmp_path):
         item = _item(TWO_CHAPTERS)
         accept_item(item, _manifest(), data_dir=tmp_path)
@@ -180,7 +204,7 @@ class TestNonClobbering:
         (pending,) = load_queue(queue)
         raw = tmp_path / "raw"
         raw.mkdir()
-        (raw / f"{pending['id']}-01.json").write_text("{}")
+        (raw / f"{pending['id']}.json").write_text("{}")
         before = manifest_path.read_text()
 
         with pytest.raises(ReviewError):
@@ -232,7 +256,7 @@ class TestIdempotenceAndDedupe:
         accept_item(_item(TWO_CHAPTERS), manifest, data_dir=tmp_path)
 
         slugs = [e["slug"] for e in manifest["articles"]]
-        assert slugs == ["first-11111111-01", "essays-1a2b3c4d-02"]
+        assert slugs == ["first-11111111", "essays-1a2b3c4d-02"]
 
     def test_two_identical_documents_in_one_item_land_once(self, tmp_path):
         documents = [
@@ -296,8 +320,8 @@ class TestRealEpubEndToEnd:
         write_epub(
             inbox / "book.epub",
             [
-                ("c1", "ch1.xhtml", chapter_xhtml("The Fed Blinked", "Rates fell. " * 30)),
-                ("c2", "ch2.xhtml", chapter_xhtml("The Second Thought", "Nothing. " * 40)),
+                ("c1", "ch1.xhtml", chapter_xhtml("The Fed Blinked", "Rates fell. " * 90)),
+                ("c2", "ch2.xhtml", chapter_xhtml("The Second Thought", "Nothing settled. " * 60)),
             ],
             metadata={"title": "Essays", "creator": "George Calhoun", "date": "2021-03-04"},
         )
