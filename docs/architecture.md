@@ -140,7 +140,12 @@ nothing. Blank documents are dropped, and an item with no text at all is refused
 instead"). Writes never clobber: a taken raw file or slug refuses the whole accept before
 anything is written. Raw files go first (opened exclusively) and the manifest last, replaced
 atomically, and if that write fails `apply_decision` removes the raw files it just wrote.
-Provenance stays on the manifest entry; the raw file carries only the scraped keys.
+A process killed between those writes leaves raw files no entry names; a re-accept adopts
+one whose body is exactly the document's, rather than refusing it as a clobber. Provenance
+stays on the manifest entry; the raw file carries only the scraped keys. Because accepted
+documents now reach analysis, a reviewer's `date` must be ISO (`YYYY`, `YYYY-MM` or
+`YYYY-MM-DD`; `themes` reads `date[5:7]` as a month), and `psychoprofile --remote` runs
+`assert_remote_allowed` over every loaded article first, as `predictions` already did.
 
 **Provenance block**, additive on each manifest entry: `{source_id, modality, authorship,
 privacy, license, acquisition:{method, ref, at}, date_confidence}`. Named `provenance`, not

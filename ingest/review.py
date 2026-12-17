@@ -12,6 +12,7 @@ import argparse
 import copy
 import json
 import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -35,6 +36,9 @@ EDITABLE_FIELDS: dict[str, frozenset[str] | None] = {
     "authorship": AUTHORSHIPS,
     "privacy": PRIVACIES,
 }
+
+
+ISO_DATE = re.compile(r"\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?")
 
 
 class ReviewError(ValueError):
@@ -67,6 +71,10 @@ def validate_field(name: str, value) -> str:
         raise InvalidEdit(f"{name} must be a string, got {type(value).__name__}")
     value = value.strip()
     vocabulary = EDITABLE_FIELDS[name]
+    if name == "date" and value and not ISO_DATE.fullmatch(value):
+        # Accepted documents reach analysis, which reads ``date[:4]`` as a year and
+        # ``date[5:7]`` as a month. "Spring 1998" would crash the themes timeline.
+        raise InvalidEdit(f"invalid date: {value!r} — expected YYYY, YYYY-MM or YYYY-MM-DD")
     if value and vocabulary is not None and value not in vocabulary:
         raise InvalidEdit(f"invalid {name}: {value!r} — expected one of {sorted(vocabulary)}")
     return value
@@ -176,20 +184,38 @@ def _document_title(meta: dict, doc: dict, position: int, count: int) -> str:
     return doc.get("title") or f"{meta.get('title', '')} — {position}"
 
 
-def _planned_documents(item: dict, manifest: dict, raw_dir: Path) -> list[tuple[Path, dict]]:
+def _is_orphan_of(path: Path, digest: str) -> bool:
+    """True if ``path`` is this document's raw file left behind by an interrupted accept.
+
+    Raw files are written before the manifest, so a process killed in between leaves raw
+    files no entry names. One whose body is exactly this document's is adopted rather than
+    refused; anything else at that path is someone else's and is never touched.
+    """
+    try:
+        body = json.loads(path.read_text()).get("body")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return isinstance(body, str) and content_hash_for(body) == digest
+
+
+def _planned_documents(
+    item: dict, manifest: dict, raw_dir: Path
+) -> list[tuple[Path, dict, bool]]:
     """Decide what accepting ``item`` writes, without writing anything.
 
-    Returns ``(raw path, raw record)`` pairs. A blank document is not a document, and a
-    document whose body is already in the corpus (same ``content_hash``) is skipped — that is
-    what makes a second accept, or a retry after a crash, add nothing. Raises ``ReviewError``
-    if a target raw file or slug is already taken: an accept never overwrites.
+    Returns ``(raw path, raw record, adopt)`` triples, ``adopt`` meaning an orphan raw file
+    with this exact body is already there (see ``_is_orphan_of``). A blank document is not a
+    document, and a document whose body is already in the corpus (same ``content_hash``) is
+    skipped — that is what makes a second accept, or a retry after a crash, add nothing.
+    Raises ``ReviewError`` if a target slug is already a manifest entry, or its raw file holds
+    other content: an accept never overwrites.
     """
     meta = item["meta"]
     documents = item.get("documents", [])
     known_hashes = {e.get("content_hash") for e in manifest.get("articles", [])} - {"", None}
     known_slugs = {e.get("slug") for e in manifest.get("articles", [])}
 
-    planned: list[tuple[Path, dict]] = []
+    planned: list[tuple[Path, dict, bool]] = []
     already_in_corpus = 0
     for position, doc in enumerate(documents, start=1):
         text = doc.get("text", "")
@@ -203,10 +229,16 @@ def _planned_documents(item: dict, manifest: dict, raw_dir: Path) -> list[tuple[
 
         slug = _document_slug(item["id"], position, len(documents))
         path = raw_dir / f"{slug}.json"
-        if path.exists() or slug in known_slugs:
+        if slug in known_slugs:
             raise ReviewError(
-                f"{slug!r} is already in the corpus — refusing to overwrite it; "
+                f"{slug!r} is already a manifest entry — refusing to overwrite it; "
                 "nothing was written"
+            )
+        adopt = path.exists() and _is_orphan_of(path, digest)
+        if path.exists() and not adopt:
+            raise ReviewError(
+                f"a raw file {path.name!r} already exists with other content — refusing to "
+                "overwrite it; nothing was written"
             )
         planned.append(
             (
@@ -221,6 +253,7 @@ def _planned_documents(item: dict, manifest: dict, raw_dir: Path) -> list[tuple[
                     "source": "ingest",
                     "slug": slug,
                 },
+                adopt,
             )
         )
     if not planned and not already_in_corpus:
@@ -230,16 +263,21 @@ def _planned_documents(item: dict, manifest: dict, raw_dir: Path) -> list[tuple[
     return planned
 
 
-def _write_raw(planned: list[tuple[Path, dict]]) -> None:
-    """Write each raw record exclusively; on any failure remove what this call wrote."""
+def _write_raw(planned: list[tuple[Path, dict, bool]]) -> None:
+    """Write each raw record exclusively; on any failure remove what this call wrote.
+
+    An adopted orphan is not rewritten, and so is never removed by the rollback.
+    """
     written: list[Path] = []
     try:
-        for path, record in planned:
+        for path, record, adopt in planned:
+            if adopt:
+                continue
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("x", encoding="utf-8") as fh:
                 written.append(path)
                 fh.write(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
-    except FileExistsError as exc:
+    except (FileExistsError, IsADirectoryError) as exc:
         _remove(written)
         raise ReviewError(f"{exc.filename} appeared mid-accept — nothing was kept") from exc
     except BaseException:
@@ -282,7 +320,7 @@ def accept_item(item: dict, manifest: dict, *, data_dir: Path) -> dict:
     _write_raw(planned)
 
     articles = manifest.setdefault("articles", [])
-    for path, record in planned:
+    for path, record, _adopt in planned:
         articles.append(
             {
                 "slug": record["slug"],

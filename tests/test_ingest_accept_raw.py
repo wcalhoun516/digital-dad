@@ -344,3 +344,105 @@ class TestRealEpubEndToEnd:
         assert {e["provenance"]["source_id"] for e in manifest["articles"]} == {pending["id"]}
         assert [prepare.training_exclusion(e) for e in manifest["articles"]] == [None, None]
         assert audit_manifest(manifest, scan_raw_files(data_dir / "raw"))["ok"]
+
+
+class TestRecoveringAnInterruptedAccept:
+    """Review finding: a process killed between the raw writes and the manifest write left
+    raw files nobody references, and every later accept was refused as a clobber."""
+
+    def test_an_orphan_raw_file_with_this_documents_body_is_adopted(self, tmp_path):
+        raw = tmp_path / "raw"
+        raw.mkdir()
+        orphan = raw / "essays-1a2b3c4d-01.json"
+        orphan.write_text(json.dumps({"body": "Rates fell. Then they rose.", "slug": "x"}))
+
+        manifest = accept_item(_item(TWO_CHAPTERS), _manifest(), data_dir=tmp_path)
+
+        assert [e["slug"] for e in manifest["articles"]] == [
+            "essays-1a2b3c4d-01",
+            "essays-1a2b3c4d-02",
+        ]
+        assert report_ok(manifest, raw)
+
+    def test_a_raw_file_with_a_different_body_is_still_refused(self, tmp_path):
+        raw = tmp_path / "raw"
+        raw.mkdir()
+        (raw / "essays-1a2b3c4d-01.json").write_text(json.dumps({"body": "Other words."}))
+        with pytest.raises(ReviewError):
+            accept_item(_item(TWO_CHAPTERS), _manifest(), data_dir=tmp_path)
+
+    def test_an_adopted_orphan_is_kept_when_a_later_write_fails(self, tmp_path):
+        """Rollback removes only what this call wrote, never the adopted orphan."""
+        raw = tmp_path / "raw"
+        raw.mkdir()
+        orphan = raw / "essays-1a2b3c4d-01.json"
+        orphan.write_text(json.dumps({"body": "Rates fell. Then they rose."}))
+        (raw / "essays-1a2b3c4d-02.json").mkdir()  # an unwritable target: refuses
+        with pytest.raises(ReviewError):
+            accept_item(_item(TWO_CHAPTERS), _manifest(), data_dir=tmp_path)
+        assert orphan.exists()
+
+
+def report_ok(manifest, raw_dir):
+    return audit_manifest(manifest, scan_raw_files(raw_dir))["ok"]
+
+
+class TestReviewedDatesAreIso:
+    """Review finding: a free-text date now reaches analysis (``themes`` parses
+    ``date[5:7]`` as a month), so a reviewer's date must be ISO or blank."""
+
+    @pytest.mark.parametrize("value", ["1998", "1998-04", "1998-04-01", ""])
+    def test_iso_dates_and_blank_are_accepted(self, value):
+        from ingest.review import validate_field
+
+        assert validate_field("date", value) == value
+
+    @pytest.mark.parametrize("value", ["Spring 1998", "March 2019", "1998-13-01", "98-04-01"])
+    def test_free_text_dates_are_refused(self, value):
+        from ingest.review import InvalidEdit, validate_field
+
+        with pytest.raises(InvalidEdit):
+            validate_field("date", value)
+
+
+class TestPrivateDocumentsStayLocal:
+    """Review finding: accepted private documents now reach ``load_articles()``, and the
+    psychoprofile's ``--remote`` path sent every loaded article to OpenRouter unguarded."""
+
+    def test_a_remote_psychoprofile_refuses_a_private_document(self, tmp_path, monkeypatch):
+        from analysis import psychoprofile
+        from analysis.conductor import PrivateContentError
+
+        manifest_path = _write_manifest(tmp_path)
+        manifest = accept_item(
+            _item(TWO_CHAPTERS), json.loads(manifest_path.read_text()), data_dir=tmp_path
+        )
+        manifest_path.write_text(json.dumps(manifest))
+        _use_corpus(monkeypatch, tmp_path)
+
+        def no_client():
+            raise AssertionError("a client was created: the guard did not run first")
+
+        monkeypatch.setattr(psychoprofile, "_get_conductor_client", no_client)
+        with pytest.raises(PrivateContentError):
+            psychoprofile.run(articles=utils.load_articles(), router="conductor_remote")
+
+    def test_a_remote_psychoprofile_still_allows_the_public_columns(
+        self, tmp_path, monkeypatch
+    ):
+        from analysis import psychoprofile
+
+        column = {"slug": "a-column", "url": "https://www.forbes.com/x/", "file": "raw/c.json"}
+        _write_manifest(tmp_path, {"total_articles": 1, "articles": [column]})
+        _use_corpus(monkeypatch, tmp_path)
+
+        class Reached(Exception):
+            pass
+
+        def client():
+            raise Reached
+
+        monkeypatch.setattr(psychoprofile, "_get_conductor_client", client)
+        article = {"slug": "a-column", "title": "T", "date": "2020-01-01", "body": "Words."}
+        with pytest.raises(Reached):
+            psychoprofile.run(articles=[article], router="conductor_remote")
