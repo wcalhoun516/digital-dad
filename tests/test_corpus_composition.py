@@ -138,8 +138,9 @@ class TestAuthorshipBreakdown:
 
 class TestWhatThePipelineCanActuallyRead:
     def test_an_entry_with_no_raw_file_is_counted_as_unreadable(self):
-        """`accept_item` writes a manifest entry with no `file`, and `load_articles` skips
-        those. Those words are in the corpus record but reach no analysis module."""
+        """An entry with no `file` (what `accept_item` wrote before plan 2026-12-03) is
+        skipped by `load_articles`. Those words are in the corpus record but reach no
+        analysis module."""
         result = compose(
             _manifest(LEGACY_COLUMN, INGESTED_BOOK),
             readable_slugs={LEGACY_COLUMN["slug"]},

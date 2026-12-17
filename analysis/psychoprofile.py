@@ -15,8 +15,17 @@ import json
 import time
 from datetime import datetime, timezone
 
+from .conductor import assert_remote_allowed
 from .llm_batching import estimate_tokens, extract_json, pack
-from .utils import ANALYSIS_DIR, DATA_DIR, clean_text, load_articles, log, save_analysis
+from .utils import (
+    ANALYSIS_DIR,
+    DATA_DIR,
+    clean_text,
+    load_articles,
+    log,
+    provenance_for_slugs,
+    save_analysis,
+)
 
 CONDUCTOR_URL = "http://127.0.0.1:8080/v1"
 RUNS_LOG = DATA_DIR / "analysis" / "runs.jsonl"
@@ -278,6 +287,10 @@ def run(
         return {"dry_run": True, **cost}
 
     tier = 2 if router == "conductor_local" else 3
+    if tier >= 3:
+        # Every article goes into some map prompt. Accepted ingest documents are private by
+        # default, so a remote run must clear the whole set before anything leaves the box.
+        assert_remote_allowed(provenance_for_slugs(a.get("slug", "") for a in articles))
     client = _get_conductor_client()
     models_used: set[str] = set()
 

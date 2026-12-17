@@ -1980,3 +1980,19 @@ Format:
   `finish_reason`. After the change, 3/3 real map batches parse on 12b. Follow-ups: the
   reduce prompt (~150k chars) overflows the same way, and verdict cut-offs need plan
   2026-12-02's split-and-retry.
+
+### 2026-12-17 — ingest — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/137
+- Source: plan:ready/2026-12-03-ingest-accept-writes-raw
+- Summary: Accepting an ingest item now writes one raw JSON per document plus a manifest entry
+  with `file` (roadmap #66), so `load_articles` and training see accepted material. Slugs are
+  `<id>` for one document and `<id>-NN` otherwise. Each entry hashes its own body, which keeps
+  repeat accepts idempotent and `manifest-check` clean. Raw files are written exclusively and
+  first, and the manifest is written last and atomically, with rollback. A real two-chapter
+  `.epub` goes inbox → corpus → loaded and trainable in a test. The fresh review found three
+  Important issues, all fixed with tests that failed first. (1) A killed process left orphans
+  that blocked re-accept; they are now adopted. (2) Free-text reviewer dates would crash
+  `themes`; dates must now be ISO. (3) `psychoprofile --remote` had no privacy guard, and
+  private documents can now reach it; it now runs `assert_remote_allowed`. The live manifest
+  has 0 ingest entries, so there is nothing to backfill. Follow-ups (minor): concurrent
+  console accepts can lose an entry (no lock), and a no-op accept doesn't report "0 added".
