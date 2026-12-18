@@ -9,9 +9,11 @@ import re
 import pytest
 
 from analysis.weekly_column import (
+    UnverifiedColumn,
     build_evidence_pack,
     build_prompt,
     compose,
+    compose_verified,
     parse_column,
     record_sentence,
     render_html,
@@ -305,6 +307,78 @@ class TestCompose:
 
         compose(_pack(), generate=generate, author="Ada Lovelace", feedback=["fix [9]"])
         assert seen["prompt"] == build_prompt(_pack(), author="Ada Lovelace", feedback=["fix [9]"])
+
+
+_GOOD = "Title: T\n\nWidgets rose, as I said [1].\n\nGadgets did not fall [2]."
+_BAD = "Title: T\n\nAn uncited paragraph.\n\nA fabricated source [9]."
+
+
+def _scripted(*replies):
+    """A fake ``generate`` that returns ``replies`` in order and records each prompt."""
+    prompts = []
+
+    def generate(prompt, sources):
+        prompts.append(prompt)
+        return replies[min(len(prompts), len(replies)) - 1]
+
+    return generate, prompts
+
+
+def _article_text(slug):
+    return f"Body of {slug}."
+
+
+class TestComposeVerified:
+    def test_returns_a_first_draft_that_passes_without_retrying(self):
+        generate, prompts = _scripted(_GOOD)
+        col = compose_verified(_pack(), generate=generate, article_text=_article_text)
+        assert len(prompts) == 1
+        assert col["paragraphs"] == ["Widgets rose, as I said [1].", "Gadgets did not fall [2]."]
+        assert col["attempts"] == 1
+
+    def test_feeds_the_gates_errors_back_and_returns_the_fixed_draft(self):
+        generate, prompts = _scripted(_BAD, _GOOD)
+        col = compose_verified(_pack(), generate=generate, article_text=_article_text)
+        assert len(prompts) == 2
+        assert "rejected" not in prompts[0].lower()
+        assert "rejected" in prompts[1].lower()
+        assert "[9]" in prompts[1] and "Paragraph 1 cites no source" in prompts[1]
+        assert col["paragraphs"][0] == "Widgets rose, as I said [1]."
+        assert col["attempts"] == 2
+
+    def test_raises_with_the_last_errors_when_every_draft_fails(self):
+        generate, prompts = _scripted(_BAD)
+        with pytest.raises(UnverifiedColumn) as info:
+            compose_verified(_pack(), generate=generate, article_text=_article_text, max_attempts=3)
+        assert len(prompts) == 3
+        assert info.value.attempts == 3
+        assert any("[9]" in e for e in info.value.errors)
+        assert "[9]" in str(info.value)
+
+    def test_a_misquote_is_caught_against_the_article_text(self):
+        misquote = 'Title: T\n\nI wrote "widgets will surely rise forever" [1].'
+        generate, _ = _scripted(misquote)
+        with pytest.raises(UnverifiedColumn) as info:
+            compose_verified(_pack(), generate=generate, article_text=_article_text, max_attempts=1)
+        assert any("widgets will surely rise forever" in e for e in info.value.errors)
+
+    def test_carries_the_gates_warnings(self):
+        generate, _ = _scripted("Title: T\n\nOnly the first [1].")
+        col = compose_verified(_pack(), generate=generate, article_text=_article_text)
+        assert any("[2]" in w for w in col["warnings"])
+
+    def test_author_reaches_the_prompt(self):
+        generate, prompts = _scripted(_GOOD)
+        compose_verified(
+            _pack(), generate=generate, article_text=_article_text, author="Ada Lovelace"
+        )
+        assert "Ada Lovelace" in prompts[0]
+
+    def test_at_least_one_attempt_is_required(self):
+        generate, prompts = _scripted(_GOOD)
+        with pytest.raises(ValueError):
+            compose_verified(_pack(), generate=generate, article_text=_article_text, max_attempts=0)
+        assert prompts == []
 
 
 def _record(**counts):
