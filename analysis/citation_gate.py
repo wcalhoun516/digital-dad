@@ -23,9 +23,10 @@ A source the column never cites is a **warning**, not an error: the pack is a me
 
 **Matching drops whitespace instead of collapsing it.** The raw corpus lost spaces where markup
 was stripped (``caseagainstan``), so ``"the case against an"`` would never match a collapsed
-body. ``normalize_for_match`` also applies NFKC, case-folds, and unifies curly quotes and dashes.
-Dropping whitespace can join two words into a third, but only in a way that keeps every letter
-in order. A quote that passes is still the author's characters in the author's order.
+body. ``normalize_for_match`` also applies NFKC, case-folds, unifies dashes, and drops quote
+marks and apostrophes of every kind, since bodies carry inner quotes that a column quoting the
+passage drops or nests. Dropping a character can join two words into a third, but only in a
+way that keeps every letter in order. A quote that passes is still the author's characters in the author's order.
 
 Article text comes through the injected ``article_text(slug) -> str`` seam, so the gate is
 pure and its tests never read ``data/raw``. A seam that raises or returns nothing is an error
@@ -45,20 +46,18 @@ _ELLIPSIS = re.compile(r"\.\s*\.\s*\.|…")
 _WORD = re.compile(r"\w+")
 _EDGE_PUNCT = " \t\n.,;:!?'\""
 
-_CHAR_MAP = str.maketrans(
-    {
-        "‘": "'", "’": "'", "‚": "'", "‛": "'", "′": "'",
-        "“": '"', "”": '"', "„": '"', "‟": '"', "″": '"',
-        "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-",
-        "―": "-", "−": "-",
-    }
-)
+# Quote marks and apostrophes of every kind are dropped, like whitespace. The bodies carry
+# inner quotes (against “phantom billing”) that a column quoting the passage drops or
+# nests, and 5 of 60 real 8-word spans failed on them in the 2026-12-18 probe.
+_QUOTE_MARKS = "'\"‘’‚‛′“”„‟″«»"
+_DASHES = "‐‑‒–—―−"
+_CHAR_MAP = str.maketrans({**dict.fromkeys(_QUOTE_MARKS, ""), **dict.fromkeys(_DASHES, "-")})
 _WHITESPACE = re.compile(r"\s+")
 _DASH_RUN = re.compile(r"-+")
 
 
 def normalize_for_match(text: str) -> str:
-    """Fold text to the form quotes are matched in: NFKC, unified quotes/dashes, no whitespace.
+    """Fold text to the form quotes are matched in: NFKC, no whitespace and no quote marks.
 
     Case-folded too, since a quote opening a sentence is often capitalised where the original
     was not. Runs of dashes become one, so ``--`` and an em-dash meet.

@@ -47,6 +47,23 @@ def test_normalize_unifies_curly_quotes_dashes_and_case():
     )
 
 
+def test_normalize_drops_quote_marks_so_inner_quotes_need_not_survive():
+    # Real body (2026-12-18 probe): warns specifically against “phantom billing” - defined as
+    body = "warns specifically against \u201cphantom billing\u201d - defined as"
+    assert normalize_for_match("warns specifically against phantom billing - defined as") in (
+        normalize_for_match(body)
+    )
+    nested = normalize_for_match("against \u2018phantom billing\u2019 - defined")
+    assert nested in normalize_for_match(body)
+
+
+def test_quote_of_a_passage_with_inner_quotes_passes():
+    pack = {"sources": [{"n": 1, "slug": "delta"}]}
+    body = "Then he said that \u201cwe do not expect a recession.\u201d Nobody listened."
+    column = _column("He said \u201cthat we do not expect a recession\u201d [1].")
+    assert verify(column, pack, article_text=lambda slug: body).errors == []
+
+
 def test_normalize_applies_nfkc():
     assert normalize_for_match("ﬁnance") == normalize_for_match("finance")  # ﬁ ligature
 
