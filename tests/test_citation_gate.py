@@ -65,7 +65,8 @@ def test_quote_of_a_passage_with_inner_quotes_passes():
 
 
 def test_normalize_applies_nfkc():
-    assert normalize_for_match("ﬁnance") == normalize_for_match("finance")  # ﬁ ligature
+    # Fullwidth forms: case-folding alone leaves these as they are; NFKC does not.
+    assert normalize_for_match("Ｆｅｄ ２０２６") == normalize_for_match("fed 2026")
 
 
 def test_normalize_keeps_words_distinct():
@@ -193,8 +194,8 @@ def test_article_text_failure_fails_closed():
         raise FileNotFoundError(slug)
 
     errors = _errors(_column('"Markets are not machines" [1].'), article_text=broken)
-    assert errors
-    assert any("alpha" in e for e in errors)
+    assert any("alpha" in e for e in errors)  # the unreadable source is named
+    assert any("Markets are not machines" in e for e in errors)  # and so is the unchecked quote
 
 
 def test_empty_article_text_fails_closed():
