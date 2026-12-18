@@ -1996,3 +1996,17 @@ Format:
   a pending claim. **Env note:** `/usr/bin/git` fails on an unaccepted Xcode license tonight.
   This run used `DEVELOPER_DIR=/Library/Developer/CommandLineTools`. The owner should run
   `sudo xcodebuild -license accept`, or the weekly job's git steps may fail too.
+
+### 2026-12-18 — analysis — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/138
+- Source: plan:ready/2026-12-04-citation-verifier-gate
+- Summary: Citation gate (roadmap #46). New `analysis/citation_gate.py`: `verify(column, pack,
+  *, article_text)` fails closed on an empty column, an unknown `[n]`, a paragraph with no
+  marker, unbalanced quote marks, an unreadable source, or a 4+-word quote not verbatim in a
+  cited article. Uncited sources only warn. `normalize_for_match` drops whitespace and every
+  kind of quote mark, applies NFKC, case-folds and unifies dashes. A probe over the raw corpus
+  found the plan's normalization alone failed 5/60 genuine spans on inner quotes (`against
+  “phantom billing”`). After the fix, 930/930 genuine spans pass and 930/930 one-word
+  mutations are caught. `weekly_column.compose_verified` retries with the gate's errors and
+  raises `UnverifiedColumn`. Mutation pass: 17/17 mutants killed. #137 (plan 2026-12-03) is
+  with the owner (`needs-owner`), so it was skipped as in flight.
