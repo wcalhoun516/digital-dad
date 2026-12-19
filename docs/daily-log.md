@@ -2010,3 +2010,18 @@ Format:
   mutations are caught. `weekly_column.compose_verified` retries with the gate's errors and
   raises `UnverifiedColumn`. Mutation pass: 17/17 mutants killed. #137 (plan 2026-12-03) is
   with the owner (`needs-owner`), so it was skipped as in flight.
+
+### 2026-12-19 — analysis — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/139
+- Source: plan:ready/2026-12-05-weekly-subject-selection
+- Summary: Subject selection (roadmap #44), both nights of the plan in one run. `positions` joins
+  `DERIVED_MODULES` (upstream `predictions.json`). New `analysis/subject_selection.py`:
+  `select(headlines, positions, *, embed, today)` scores match × depth × coverage × recency and
+  returns `None` ("nothing this week") under `MIN_SCORE` 0.20. Calibrating live on 34 headlines
+  (11 past On This Day matches + today's feeds) showed raw cosine makes deep subjects hubs
+  (`fed-policy` 0.44–0.55 on everything). Fixed with a centred max-claim match: off-topic ≤ 0.128,
+  6/6 above 0.20 on the right subject. Today's live pick: `china-economy` for "China Fends Off
+  Another Push to Curb Its Cheap Exports" (0.255). A fresh-context review found 4 gaps (recency
+  date untested, non-list `.json`, `#`-led headlines, feed outage read as a quiet week), all
+  fixed. Each fix has a test that failed first, or a mutation that test catches. #137 is
+  still with the owner (`needs-owner`).
