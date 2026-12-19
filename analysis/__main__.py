@@ -39,6 +39,10 @@ DERIVED_MODULES = {
     "entity_graph": ("entities.json",),
     "entity_stance": ("entities.json",),
     "contradictions": ("entities.json",),
+    # Unlike the others this one embeds through the conductor (sbert-mpnet-v2, no LLM), so it
+    # can fail when the conductor is down; run_derived isolates that and retries next run.
+    # The weekly column selects its subject from it (roadmap #44).
+    "positions": ("predictions.json",),
 }
 ALL_MODULES = PRIMARY_MODULES + list(DERIVED_MODULES)
 
@@ -115,6 +119,9 @@ def _build_derived(name: str, articles: list[dict]) -> None:
     elif name == "contradictions":
         from .contradictions import run
         run(articles)
+    elif name == "positions":
+        from .positions import run
+        run()
     else:
         raise KeyError(f"no derived builder named {name!r}")
 
