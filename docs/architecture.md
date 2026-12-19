@@ -137,7 +137,7 @@ field Ask Dad must filter on, since only `george` is quotable as his thinking.
 
 CLI: `python -m analysis [modules] [--dry-run] [--force] [--remote] [--verbose]`. Modules run in
 order: `linguistic · themes · entities · psychoprofile · semantic_search · predictions ·
-corpus_composition`, then the six **derived builders** (below).
+corpus_composition`, then the seven **derived builders** (below).
 
 **Logging** (`analysis/utils.py`): modules emit progress through a shared `log`
 (`setup_logging()`, logger `digital-dad.analysis`, mirroring `scraper/utils.py`) rather than
@@ -150,7 +150,9 @@ ran against; on the next run a module is **skipped if the fingerprint is unchang
 
 **Derived builders** (`DERIVED_MODULES` in `__main__.py`, roadmap #47): `intellectual_arc`,
 `reading_room`, `calhoun_isms` (read `themes.json`) and `entity_graph`, `entity_stance`,
-`contradictions` (read `entities.json`). Pure/offline views over the primary outputs, run after
+`contradictions` (read `entities.json`), and `positions` (reads `predictions.json`; the one
+builder that calls the conductor, for embeddings only, so a conductor outage fails it alone and
+the next run retries it). Pure/offline views over the primary outputs, run after
 all of them with their CLI defaults, so `make analyze` — and therefore the weekly cron — keeps
 their tabs as fresh as their neighbours'. Until then they ran only by hand and sat 3–7 weeks
 stale. Two rules differ from the primary modules:
@@ -331,7 +333,8 @@ evidence is gathered under **every** raw spelling in a group and then de-duplica
 `(slug, sentence)` — which also keeps the corpus's 23 duplicate slugs (see `scraper/README.md`) from
 counting the same sentence twice. (Roadmap #15 × #14.)
 
-`positions.py` — also outside the default chain; run via `make positions`. A **derived** artifact
+`positions.py` — a derived builder in the default chain since roadmap #44 (rebuilt whenever
+`predictions.json` changes); `make positions` runs it by hand. A **derived** artifact
 over `predictions.json`: what he held to be true, grouped by subject. The ~600 adjudicated claims
 sit under ~400 free-text topic strings ("Fed policy", "Fed policy errors", "monetary policy"…), so
 it folds them into subjects and emits `positions.json` — one record per subject (`id`, `subject`,
