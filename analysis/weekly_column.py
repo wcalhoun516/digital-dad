@@ -6,13 +6,15 @@ approved 2026-09-07 spec, Arc B (`docs/superpowers/specs/2026-09-07-next-phase-d
 
 This module is the part of that pipeline that only #45 owns::
 
-    position ─► build_evidence_pack ─► compose ─► [verify — #46] ─► render_html
-                     (retrieve)        (generate)
+    position ─► build_evidence_pack ─► compose ─► verify ─► render_html
+                     (retrieve)        (generate)  (citation_gate)
 
 Subject *selection* (#44) picks the position; the positions index (#43) supplies it; the
-citation gate (#46) sits between ``compose`` and ``render_html``. **None of them is wired here,
-and there is deliberately no CLI or runner yet**: the spec's rule is that an unverified column
-is never rendered or drafted, and until the gate exists there is nothing to enforce that with.
+citation gate (#46, ``citation_gate.verify``) sits between ``compose`` and ``render_html``.
+``compose_verified`` loops compose → verify, feeding the gate's errors back as ``feedback``,
+and raises ``UnverifiedColumn`` rather than return a draft that never passed. **There is still
+deliberately no CLI or runner** (#45): the spec's rule is that an unverified column is never
+rendered or drafted, and a runner must go through ``compose_verified`` to honour it.
 
 Three choices worth knowing:
 
@@ -39,6 +41,7 @@ import html
 import re
 
 from .adjudicate import VALID_VERDICTS
+from .citation_gate import verify
 from .year_in_review import _TALLY_PHRASE, _VERDICT_COLOR, ADJUDICATED_VERDICTS, _join_clauses
 
 # The archive's subject. A parameter everywhere it matters; this is only the default.
@@ -220,6 +223,45 @@ def compose(pack: dict, *, generate, author: str = DEFAULT_AUTHOR, feedback=()) 
     """
     raw = generate(build_prompt(pack, author=author, feedback=feedback), pack["sources"])
     return {**parse_column(raw), "raw": raw}
+
+
+DEFAULT_MAX_ATTEMPTS = 3
+
+
+class UnverifiedColumn(Exception):
+    """Every draft failed the citation gate. Nothing may be rendered or drafted from it."""
+
+    def __init__(self, errors: list[str], attempts: int, column: dict | None = None):
+        self.errors, self.attempts, self.column = list(errors), attempts, column
+        listed = "\n".join(f"- {e}" for e in self.errors)
+        super().__init__(f"no draft passed the citation gate in {attempts} attempt(s):\n{listed}")
+
+
+def compose_verified(
+    pack: dict,
+    *,
+    generate,
+    article_text,
+    max_attempts: int = DEFAULT_MAX_ATTEMPTS,
+    author: str = DEFAULT_AUTHOR,
+) -> dict:
+    """Compose, verify, and retry with the gate's errors until a draft passes.
+
+    Returns the verified column with ``attempts`` and the gate's ``warnings`` added. Raises
+    ``UnverifiedColumn`` carrying the last draft's errors when ``max_attempts`` drafts all
+    fail. ``article_text(slug) -> str`` is the gate's seam (``citation_gate.verify``).
+    """
+    if max_attempts < 1:
+        raise ValueError("compose_verified needs at least one attempt")
+    feedback: list[str] = []
+    column = None
+    for attempt in range(1, max_attempts + 1):
+        column = compose(pack, generate=generate, author=author, feedback=feedback)
+        gate = verify(column, pack, article_text=article_text)
+        if gate.ok:
+            return {**column, "attempts": attempt, "warnings": gate.warnings}
+        feedback = gate.errors
+    raise UnverifiedColumn(feedback, max_attempts, column)
 
 
 

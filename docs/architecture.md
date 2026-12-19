@@ -193,7 +193,7 @@ Their `make <name>` targets remain for non-default `ARGS` (e.g. `make entity-gra
 | `entities.py` | `entities.json` | spaCy `en_core_web_sm` NER → top organizations & people by frequency + article spread. |
 | `psychoprofile.py` | `psychoprofile.json` + `.md` | Map-reduce LLM analysis → narrative profile + 8 personality dimension scores. Map batches are packed under `PROMPT_TOKEN_BUDGET` (long articles trimmed) with the task after the articles. A reply that can't be parsed is retried once at half size, then goes to `failed_batches`, never to `per_article_analyses` or the reduce phase (see *Context-safe batches*, §3). Logs cost to `runs.jsonl`. |
 | `semantic_search.py` | `embeddings.npy`, `embeddings_meta.json`, `embeddings.json` | sbert-mpnet-v2 (384-dim) embedding index; cached + corpus-hash busted; flattened export with snippets for the dashboard. |
-| `predictions.py` | `predictions.json` | Two-pass: extract falsifiable claims per article, then optional batched LLM verdict (pending/vindicated/wrong/mixed/unfalsifiable). Both prompts put the task after the material. Replies are read with `extract_json`; one that still fails is logged at WARNING with its `finish_reason` and head/tail. Saves incrementally every 10 articles; resumable. |
+| `predictions.py` | `predictions.json` | Two-pass: extract falsifiable claims per article, then optional batched LLM verdict (pending/vindicated/wrong/mixed/unfalsifiable). Both prompts put the task after the material. Replies are read with `extract_json`; one that still fails is logged at WARNING with its `finish_reason` and head/tail. Saves incrementally every 10 articles; resumable. Verdicts are incremental (plan 2026-12-02): only claims with no `llm_verdict`, and `pending` ones whose `llm_verdict_at` is ≥ `REJUDGE_PENDING_DAYS` (28) old, are sent; settled verdicts are carried and unstamped legacy ones count as judged on first sight. An unparseable batch is halved down to single claims; a cut-off one re-asks the unanswered tail. Logs `verdicts: judged N, carried M, failed K`. Full re-audit: `python -m analysis.predictions --rejudge-all`. |
 | `corpus_composition.py` | `corpus_composition.json` | What the corpus is made of: items **and words** per `provenance.modality` and per `authorship`, plus how much of it the pipeline can actually read. Reads the *manifest*, not article bodies. Committed and text-free. |
 
 **`corpus_composition.py` is the one module in the chain deliberately *not* fingerprint-skipped.**
@@ -441,11 +441,25 @@ position's claims and retrieved passages into sources numbered `[1..n]`, **one p
 in date order. `compose(pack, *, generate)` writes the column in his voice with `[n]` markers
 (the gate's errors can be passed back as `feedback` for a retry), and `render_html` produces the
 Georgia-serif email. The closing **record is rendered from the position's tally, never
-generated**, and `render_html` refuses an unresolved marker on its own. **No CLI or runner
-yet, on purpose:** an unverified column must never be rendered or drafted, and the citation
-gate (#46) does not exist. Selection (#44) and the positions index (#43) are separate.
-Retrieval and generation are injected seams, as in `rag_eval.py`, and the author is a
-parameter.
+generated**, and `render_html` refuses an unresolved marker on its own.
+`compose_verified(pack, *, generate, article_text)` loops compose → `citation_gate.verify`,
+feeding the gate's errors back as `feedback`, and raises `UnverifiedColumn` when no draft passes
+in `max_attempts` (default 3). **No CLI or runner yet** (#45): a runner must go through
+`compose_verified`, so an unverified column is never rendered or drafted. Selection (#44) and
+the positions index (#43) are separate. Retrieval and generation are injected seams, as in
+`rag_eval.py`, and the author is a parameter.
+
+`citation_gate.py` — the weekly column's **publish gate** (roadmap #46). Pure, stdlib only, and
+it **fails closed**. `verify(column, pack, *, article_text) -> GateResult` (`ok`, `errors`,
+`warnings`) checks four rules. The column is not empty. Every `[n]` is a source in the pack.
+Every paragraph carries a marker (the title is exempt). Every quoted span of 4+ words appears
+verbatim in an article its paragraph cites, with every fragment of an ellipsis quote in the same
+article. Unbalanced quote marks, and an `article_text` seam that raises or returns nothing, are
+errors. An uncited source is only a warning. `normalize_for_match` **drops** whitespace and every
+kind of quote mark rather than collapsing them, because the corpus has glued words
+(`caseagainstan`) and inner quotes. It also applies NFKC, case-folds and unifies dashes. Over the
+raw corpus on 2026-12-18, 930/930 genuine 8-word spans passed and 930/930 one-word mutations
+were caught.
 
 ### Evaluation harnesses & the Geo-LLM ladder
 

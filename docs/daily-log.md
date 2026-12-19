@@ -1981,6 +1981,22 @@ Format:
   reduce prompt (~150k chars) overflows the same way, and verdict cut-offs need plan
   2026-12-02's split-and-retry.
 
+### 2026-12-15 — infra — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/136
+- Source: plan:ready/2026-12-02-incremental-prediction-verdicts
+- Summary: Incremental prediction verdicts (roadmap #65). `_run_verdicts` judges only claims
+  with no `llm_verdict` and `pending` ones whose `llm_verdict_at` is 28+ days old. Settled
+  verdicts are carried, and unstamped legacy ones count as judged today. Over a copy of the
+  live `predictions.json`, the next weekly makes 2 verdict calls (the 30 never-judged claims)
+  instead of 43, and the run after makes 0. Unparseable batches are halved down to single
+  claims, and cut-off replies re-ask only the rest. Added `--rejudge-all`. A fresh-context
+  review found four real problems, each now fixed with a test that failed first: a conductor
+  error discarded the whole pass; a bare-object reply to a single claim wasn't read; curly
+  quotes broke matching (14 of the 30 never-judged claims have them); a datetime stamp froze
+  a pending claim. **Env note:** `/usr/bin/git` fails on an unaccepted Xcode license tonight.
+  This run used `DEVELOPER_DIR=/Library/Developer/CommandLineTools`. The owner should run
+  `sudo xcodebuild -license accept`, or the weekly job's git steps may fail too.
+
 ### 2026-12-17 — ingest — ready-for-review
 - PR: https://github.com/wcalhoun516/digital-dad/pull/137
 - Source: plan:ready/2026-12-03-ingest-accept-writes-raw
@@ -1996,3 +2012,17 @@ Format:
   private documents can now reach it; it now runs `assert_remote_allowed`. The live manifest
   has 0 ingest entries, so there is nothing to backfill. Follow-ups (minor): concurrent
   console accepts can lose an entry (no lock), and a no-op accept doesn't report "0 added".
+
+### 2026-12-18 — analysis — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/138
+- Source: plan:ready/2026-12-04-citation-verifier-gate
+- Summary: Citation gate (roadmap #46). New `analysis/citation_gate.py`: `verify(column, pack,
+  *, article_text)` fails closed on an empty column, an unknown `[n]`, a paragraph with no
+  marker, unbalanced quote marks, an unreadable source, or a 4+-word quote not verbatim in a
+  cited article. Uncited sources only warn. `normalize_for_match` drops whitespace and every
+  kind of quote mark, applies NFKC, case-folds and unifies dashes. A probe over the raw corpus
+  found the plan's normalization alone failed 5/60 genuine spans on inner quotes (`against
+  “phantom billing”`). After the fix, 930/930 genuine spans pass and 930/930 one-word
+  mutations are caught. `weekly_column.compose_verified` retries with the gate's errors and
+  raises `UnverifiedColumn`. Mutation pass: 17/17 mutants killed. #137 (plan 2026-12-03) is
+  with the owner (`needs-owner`), so it was skipped as in flight.

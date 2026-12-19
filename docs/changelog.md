@@ -4,6 +4,18 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-18
+
+- **Citation gate for the weekly column** (roadmap #46, plan 2026-12-04). New
+  `analysis/citation_gate.py` checks a composed column against its evidence pack and fails
+  closed. Every paragraph must cite a source, every `[n]` must exist in the pack, and every
+  quotation of four or more words must appear word for word in an article that paragraph cites.
+  Matching ignores spacing, quote marks, dash style and case, because the raw corpus has glued
+  words (`caseagainstan`) and inner quotes. Over all 186 raw articles, 930/930 genuine 8-word
+  passages passed and 930/930 copies with one word changed were rejected. `weekly_column` gains
+  `compose_verified`, which re-asks the model with the gate's errors and raises
+  `UnverifiedColumn` after 3 failed drafts. There is still no runner (#45).
+
 ## 2026-12-17
 
 - **Accepted ingest items become corpus** (roadmap #66, plan 2026-12-03). Accepting a reviewed
@@ -15,6 +27,21 @@ and never edits or removes existing ones. Newest on top.
   retried without duplicates. The fresh review led to three more fixes: reviewer dates must
   be ISO, `psychoprofile --remote` now refuses private documents, and orphan raw files from a
   killed process are adopted rather than blocking the item.
+
+## 2026-12-15
+
+- **Incremental prediction verdicts** (roadmap #65, plan 2026-12-02). The Track Record
+  verdict pass re-judged all ~640 claims in 43 batches whenever the corpus changed, which
+  made the 11-15, 11-22 and 12-06 weekly runs last 29–35 h. It now judges only new claims
+  and `pending` ones last asked 28+ days ago, and carries every settled verdict. Over a copy
+  of today's `predictions.json` the next run makes 2 calls (the 30 claims that never got a
+  verdict) instead of 43, and the run after that makes none. A batch reply that can't be
+  parsed is split and retried down to single claims instead of losing 15 verdicts, and
+  `python -m analysis.predictions --rejudge-all` forces a full re-audit. Human and evidence
+  verdicts are never touched. Replies are now matched to claims ignoring case, spacing and
+  punctuation. 14 of the 30 never-judged claims contain curly quotes or dashes, which the
+  model straightens when it echoes them back. A conductor error now fails only its own
+  batch instead of aborting the run.
 
 ## 2026-12-14
 
