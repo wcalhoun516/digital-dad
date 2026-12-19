@@ -120,7 +120,8 @@ def training_exclusion(entry: dict) -> str | None:
 
     ``not-his`` (authorship other than ``george``), ``spoken``, ``unclassified`` (a modality
     in neither set) and ``unreadable`` (his written material with no raw ``file`` — what
-    ``ingest.review.accept_item`` writes today). Policy is checked before readability, so
+    ``ingest.review.accept_item`` wrote before plan 2026-12-03; it now writes one raw
+    document per entry, so this should only see legacy or hand-made entries). Policy is checked before readability, so
     the ``unreadable`` count is exactly the material that *should* train but cannot yet.
     Legacy entries with no ``provenance`` resolve the way the T3 guard resolves them: a
     scraped, public Forbes column.

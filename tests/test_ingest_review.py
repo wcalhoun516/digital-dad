@@ -136,23 +136,25 @@ class TestQueueSummary:
 
 
 class TestAcceptItem:
-    def test_appends_a_manifest_entry_with_provenance(self):
+    def test_appends_a_manifest_entry_with_provenance(self, tmp_path):
         manifest = {"last_updated": "", "total_articles": 0, "articles": []}
-        out = accept_item(_item(), manifest)
+        out = accept_item(_item(), manifest, data_dir=tmp_path)
         assert len(out["articles"]) == 1
         prov = out["articles"][0]["provenance"]
         assert prov["modality"] == "letter"
         assert prov["privacy"] == "private"
         assert prov["acquisition"]["method"] == "ingest"
 
-    def test_updates_total_articles(self):
+    def test_updates_total_articles(self, tmp_path):
         manifest = {"last_updated": "", "total_articles": 0, "articles": []}
-        out = accept_item(_item(), manifest)
+        out = accept_item(_item(), manifest, data_dir=tmp_path)
         assert out["total_articles"] == 1
 
-    def test_marks_the_item_accepted(self):
+    def test_marks_the_item_accepted(self, tmp_path):
         item = _item()
-        accept_item(item, {"last_updated": "", "total_articles": 0, "articles": []})
+        accept_item(
+            item, {"last_updated": "", "total_articles": 0, "articles": []}, data_dir=tmp_path
+        )
         assert item["status"] == "accepted"
 
 
@@ -641,8 +643,11 @@ class TestRunCli:
         cli_queue, api_queue = tmp_path / "cli", tmp_path / "api"
         save_item(_item(), cli_queue)
         save_item(_item(), api_queue)
-        cli_manifest = tmp_path / "cli-manifest.json"
-        api_manifest = tmp_path / "api-manifest.json"
+        # Each manifest gets its own data dir: accepted documents land in ``raw/`` beside it.
+        (tmp_path / "cli-data").mkdir()
+        (tmp_path / "api-data").mkdir()
+        cli_manifest = tmp_path / "cli-data" / "manifest.json"
+        api_manifest = tmp_path / "api-data" / "manifest.json"
         empty = json.dumps({"last_updated": "", "total_articles": 0, "articles": []})
         cli_manifest.write_text(empty)
         api_manifest.write_text(empty)

@@ -16,6 +16,18 @@ and never edits or removes existing ones. Newest on top.
   `compose_verified`, which re-asks the model with the gate's errors and raises
   `UnverifiedColumn` after 3 failed drafts. There is still no runner (#45).
 
+## 2026-12-17
+
+- **Accepted ingest items become corpus** (roadmap #66, plan 2026-12-03). Accepting a reviewed
+  item now writes one `data/raw/<slug>.json` per document and one manifest entry per document
+  naming it, all sharing the item's `source_id`. `load_articles()` and `training.prepare`
+  therefore see accepted books, letters and mail for the first time. Before this,
+  `training.prepare` counted them `unreadable` and analysis never saw them. Writes never
+  overwrite, the manifest is replaced atomically, and a failed or interrupted accept can be
+  retried without duplicates. The fresh review led to three more fixes: reviewer dates must
+  be ISO, `psychoprofile --remote` now refuses private documents, and orphan raw files from a
+  killed process are adopted rather than blocking the item.
+
 ## 2026-12-15
 
 - **Incremental prediction verdicts** (roadmap #65, plan 2026-12-02). The Track Record
