@@ -4,6 +4,20 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-19
+
+- **Weekly column subject selection** (roadmap #44, plan 2026-12-05). New
+  `analysis/subject_selection.py` scores this week's headlines against `positions.json` as
+  match × depth × adjudicated coverage × recency, and returns `None` ("nothing this week")
+  under `MIN_SCORE` 0.20. `make select-subject` prints the top 5. Calibrating on 34 real
+  headlines turned up a defect: on raw sbert cosine, the deepest subjects matched every
+  headline (`fed-policy` scored 0.48 against a James Bond game). Match is now the best single
+  claim or name, measured after centring on his mean claim. Afterwards every off-topic headline
+  scored ≤ 0.128, and the 6 that cleared 0.20 all got the right subject. `positions` stays
+  outside the derived builders, so the weekly refresh stays offline (no conductor) and doesn't
+  rewrite the tracked `positions.json` every week; rebuild it by hand with `make positions`
+  (it sits at 611 claims while predictions are at 642). There is still no runner (#45).
+
 ## 2026-12-18
 
 - **Citation gate for the weekly column** (roadmap #46, plan 2026-12-04). New

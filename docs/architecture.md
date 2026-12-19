@@ -352,7 +352,9 @@ evidence is gathered under **every** raw spelling in a group and then de-duplica
 `(slug, sentence)` — which also keeps the corpus's 23 duplicate slugs (see `scraper/README.md`) from
 counting the same sentence twice. (Roadmap #15 × #14.)
 
-`positions.py` — also outside the default chain; run via `make positions`. A **derived** artifact
+`positions.py` — outside the default chain on purpose (it embeds through the conductor and
+writes the tracked `positions.json`, so the weekly refresh would go online and rewrite it every
+week); run via `make positions`. A **derived** artifact
 over `predictions.json`: what he held to be true, grouped by subject. The ~600 adjudicated claims
 sit under ~400 free-text topic strings ("Fed policy", "Fed policy errors", "monetary policy"…), so
 it folds them into subjects and emits `positions.json` — one record per subject (`id`, `subject`,
@@ -445,9 +447,25 @@ generated**, and `render_html` refuses an unresolved marker on its own.
 `compose_verified(pack, *, generate, article_text)` loops compose → `citation_gate.verify`,
 feeding the gate's errors back as `feedback`, and raises `UnverifiedColumn` when no draft passes
 in `max_attempts` (default 3). **No CLI or runner yet** (#45): a runner must go through
-`compose_verified`, so an unverified column is never rendered or drafted. Selection (#44) and
-the positions index (#43) are separate. Retrieval and generation are injected seams, as in
+`compose_verified`, so an unverified column is never rendered or drafted. Selection
+(`subject_selection.py`, #44) and the positions index (#43) are separate. Retrieval and generation are injected seams, as in
 `rag_eval.py`, and the author is a parameter.
+
+`subject_selection.py` — the weekly column's **subject selection** (roadmap #44).
+`select(headlines, positions, *, embed, today) -> Candidate | None` scores every
+(headline, subject) pair as **match × depth × adjudicated coverage × recency** (each in [0, 1]),
+keeps each subject's best headline and returns the top one, or `None`, meaning **nothing this
+week**, when it is under `MIN_SCORE` (0.20). That is a normal outcome. `Candidate.query` (the
+headline) is the retrieval query for `weekly_column.build_evidence_pack`, and `breakdown()`
+gives the four factors and their product. Match is the best cosine of the headline against the
+subject's name or any single claim, **after centring on his mean claim**. On raw cosine the
+deepest subjects were hubs that matched every headline (measured 2026-12-19; see the module
+docstring and the `MIN_SCORE` comment for the calibration). Headlines come from
+`on_this_day._fetch_headlines` or a file (`--headlines`). The embedder is an injected seam:
+live it is `sbert-mpnet-v2` via the conductor, and `--offline` uses a lexical stand-in on an
+uncalibrated scale. `make select-subject` prints the top 5 (`--json` for machines) and writes
+nothing. With **no headlines at all** it exits 2 rather than printing "nothing this week":
+`_fetch_headlines` swallows feed errors, and an outage must not read as a quiet week. Not yet wired into a runner (#45).
 
 `citation_gate.py` — the weekly column's **publish gate** (roadmap #46). Pure, stdlib only, and
 it **fails closed**. `verify(column, pack, *, article_text) -> GateResult` (`ok`, `errors`,

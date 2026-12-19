@@ -57,6 +57,7 @@ make analyze ARGS="predictions"          # Extract falsifiable predictions + LLM
 make dashboard                           # Build the interactive dashboard
 make search QUERY="nuclear policy"       # Semantic search across the corpus
 make on-this-day                         # Generate weekly "On This Day" email
+make select-subject                      # This week's column subject from the headlines, or "nothing this week"
 
 # View the dashboard
 make serve       # Opens http://localhost:8000

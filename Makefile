@@ -5,7 +5,7 @@ PYTHON := .venv/bin/python
 # package drops out of the gate. E501 is off for the source packages only (see pyproject).
 LINT_PATHS := analysis scraper viz training tools bin ingest console tests
 
-.PHONY: retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
+.PHONY: retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
 
 scrape:
 	$(PYTHON) -m scraper $(ARGS)
@@ -194,6 +194,13 @@ contradictions:
 # ARGS e.g. --dry-run, --threshold 0.55, --top 30.
 positions:
 	$(PYTHON) -m analysis.positions $(ARGS)
+
+# Weekly column subject (roadmap #44): score this week's headlines against positions.json
+# (match x depth x adjudicated coverage x recency) and print the top 5, or "nothing this week".
+# Reads only; writes nothing. Live: the configured feeds + sbert-mpnet-v2 via the conductor.
+# ARGS e.g. --offline (no network/conductor, committed sample), --headlines FILE, --json.
+select-subject:
+	$(PYTHON) -m analysis.subject_selection $(ARGS)
 
 # Calhoun-isms (roadmap #16): the most quotable/aphoristic sentences per theme, derived from
 # data/analysis/themes.json + the corpus (run `make analyze` first). Pure/offline — no conductor,
