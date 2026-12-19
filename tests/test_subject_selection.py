@@ -133,6 +133,21 @@ class TestScore:
         older = date(TODAY.year - int(sel.RECENCY_HALF_LIFE_YEARS), 12, 19).isoformat()
         assert sel.recency_factor(older, TODAY) == pytest.approx(0.5, abs=0.01)
 
+    def test_recency_follows_his_latest_claim_not_his_first(self):
+        long_run = position("pos:fed", "fed policy", [claim("fed early", day="2012-01-01"),
+                                                     claim("fed late", day="2026-06-19")])
+        ranked = sel.rank(["Fed holds rates"], [long_run, *BACKGROUND], embed=fake_embed,
+                          today=TODAY)
+        fed = next(c for c in ranked if c.subject_id == "pos:fed")
+        assert fed.recency == pytest.approx(sel.recency_factor("2026-06-19", TODAY))
+
+    def test_recency_falls_back_to_claim_dates_when_the_span_is_missing(self):
+        unspanned = dict(DEEP_FED, span=[None, None])
+        ranked = sel.rank(["Fed holds rates"], [unspanned, *BACKGROUND], embed=fake_embed,
+                          today=TODAY)
+        fed = next(c for c in ranked if c.subject_id == "pos:fed")
+        assert fed.recency == pytest.approx(sel.recency_factor("2025-06-01", TODAY))
+
     def test_an_undated_subject_has_no_recency(self):
         assert sel.recency_factor(None, TODAY) == 0.0
         assert sel.recency_factor("not a date", TODAY) == 0.0
@@ -224,6 +239,19 @@ class TestHeadlinesFile:
         ]
 
 
+    def test_a_headline_that_starts_with_a_hash_is_kept(self, tmp_path):
+        path = tmp_path / "h.txt"
+        path.write_text("#1 Fed holds rates\n# a comment\n#\n", encoding="utf-8")
+        assert [h["title"] for h in sel.load_headlines(path)] == ["#1 Fed holds rates"]
+
+    @pytest.mark.parametrize("payload", ['{"headlines": ["Fed holds rates"]}', '"Fed"'])
+    def test_a_json_file_that_is_not_a_list_is_refused(self, tmp_path, payload):
+        path = tmp_path / "h.json"
+        path.write_text(payload, encoding="utf-8")
+        with pytest.raises(ValueError, match="list"):
+            sel.load_headlines(path)
+
+
 class TestLexicalEmbed:
     def test_shared_words_are_closer_than_unrelated_ones(self):
         a, b, c = sel.lexical_embed(["Fed raises interest rates", "interest rates and the Fed",
@@ -285,6 +313,19 @@ class TestCli:
                   "--positions", str(self.write_positions(tmp_path)),
                   "--today", "2026-12-19"])
         assert json.loads(capsys.readouterr().out)["selected"] is None
+
+    def test_no_headlines_at_all_is_an_error_not_a_quiet_week(self, tmp_path, capsys,
+                                                               monkeypatch):
+        """_fetch_headlines swallows feed errors and returns []: an outage must not read as
+        'nothing this week', or a runner would skip the column for the wrong reason."""
+        monkeypatch.setattr(sel, "_live_headlines", lambda: [])
+        monkeypatch.setattr(sel, "_live_embed", None)
+        code = sel.main(["--positions", str(self.write_positions(tmp_path)),
+                         "--today", "2026-12-19"])
+        captured = capsys.readouterr()
+        assert code == 2
+        assert "no headlines" in captured.err
+        assert "nothing this week" not in captured.out
 
     def test_offline_without_a_file_uses_the_committed_sample(self, capsys):
         assert sel.main(["--offline", "--today", "2026-12-19"]) == 0

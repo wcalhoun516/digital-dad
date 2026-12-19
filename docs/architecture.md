@@ -444,7 +444,8 @@ docstring and the `MIN_SCORE` comment for the calibration). Headlines come from
 `on_this_day._fetch_headlines` or a file (`--headlines`). The embedder is an injected seam:
 live it is `sbert-mpnet-v2` via the conductor, and `--offline` uses a lexical stand-in on an
 uncalibrated scale. `make select-subject` prints the top 5 (`--json` for machines) and writes
-nothing. Not yet wired into a runner (#45).
+nothing. With **no headlines at all** it exits 2 rather than printing "nothing this week":
+`_fetch_headlines` swallows feed errors, and an outage must not read as a quiet week. Not yet wired into a runner (#45).
 
 `citation_gate.py` — the weekly column's **publish gate** (roadmap #46). Pure, stdlib only, and
 it **fails closed**. `verify(column, pack, *, article_text) -> GateResult` (`ok`, `errors`,

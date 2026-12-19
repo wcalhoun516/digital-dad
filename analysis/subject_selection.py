@@ -40,6 +40,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -228,17 +229,25 @@ def _choose(ranked: list[Candidate], min_score: float) -> Candidate | None:
 
 def load_headlines(path: Path) -> list[dict]:
     """A ``.json`` list of strings or ``{title, source}`` objects, or text, one per line
-    (blank lines and ``#`` comments skipped)."""
+    (blank lines skipped, and ``# ...`` comment lines: a headline like ``#1 Fed ...`` is kept)."""
     path = Path(path)
     raw = path.read_text(encoding="utf-8")
-    if path.suffix == ".json":
+    if path.suffix.casefold() == ".json":
         items = json.loads(raw)
+        if not isinstance(items, list):
+            raise ValueError(f"{path}: expected a JSON list of headlines, got "
+                             f"{type(items).__name__}")
     else:
-        items = [line for line in raw.splitlines() if not line.strip().startswith("#")]
+        items = [line for line in raw.splitlines() if not _is_comment(line)]
     out = []
     for item in _normalize_headlines(items):
         out.append({"title": item["title"], "source": item["source"] or str(path)})
     return out
+
+
+def _is_comment(line: str) -> bool:
+    stripped = line.strip()
+    return stripped == "#" or stripped.startswith("# ")
 
 
 def load_positions(path: Path = POSITIONS_PATH) -> list[dict]:
@@ -320,6 +329,12 @@ def main(argv: list[str] | None = None) -> int:
         headlines = load_headlines(SAMPLE_HEADLINES)
     else:
         headlines = _live_headlines()
+    if not headlines:
+        # The feed fetcher swallows network errors and returns []. That is not a quiet week:
+        # say so and fail, so a runner never skips the column because the feeds were down.
+        print("no headlines: the feeds returned nothing (network down?) or the file is empty",
+              file=sys.stderr)
+        return 2
     embed = lexical_embed if args.offline else _live_embed
     today = args.today or date.today()
 
