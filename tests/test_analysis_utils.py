@@ -188,7 +188,7 @@ class TestLoadArticles:
         assert len(utils.load_articles()) == 1
 
     def test_entry_with_no_file_key_at_all_is_skipped(self, tmp_path, monkeypatch):
-        """``ingest.review.accept_item`` writes exactly this shape — no ``file`` key.
+        """``ingest.review.accept_item`` wrote exactly this shape before plan 2026-12-03.
 
         ``dedupe_manifest_entries`` already documents that such entries are "passed
         through … the caller skips them anyway", but the caller subscripted ``entry["file"]``

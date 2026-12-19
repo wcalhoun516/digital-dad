@@ -9,7 +9,10 @@ Two rules make this usable rather than tedious:
 """
 
 import argparse
+import copy
 import json
+import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +23,7 @@ from ingest.provenance import (
     default_provenance,
 )
 from ingest.queue import QUEUE_DIR, load_all, load_queue, quarantine, save_item
+from scraper.manifest_dedup import content_hash_for
 
 MANIFEST_PATH = Path(__file__).resolve().parent.parent / "data" / "manifest.json"
 
@@ -32,6 +36,9 @@ EDITABLE_FIELDS: dict[str, frozenset[str] | None] = {
     "authorship": AUTHORSHIPS,
     "privacy": PRIVACIES,
 }
+
+
+ISO_DATE = re.compile(r"\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?")
 
 
 class ReviewError(ValueError):
@@ -64,6 +71,10 @@ def validate_field(name: str, value) -> str:
         raise InvalidEdit(f"{name} must be a string, got {type(value).__name__}")
     value = value.strip()
     vocabulary = EDITABLE_FIELDS[name]
+    if name == "date" and value and not ISO_DATE.fullmatch(value):
+        # Accepted documents reach analysis, which reads ``date[:4]`` as a year and
+        # ``date[5:7]`` as a month. "Spring 1998" would crash the themes timeline.
+        raise InvalidEdit(f"invalid date: {value!r} — expected YYYY, YYYY-MM or YYYY-MM-DD")
     if value and vocabulary is not None and value not in vocabulary:
         raise InvalidEdit(f"invalid {name}: {value!r} — expected one of {sorted(vocabulary)}")
     return value
@@ -157,8 +168,140 @@ def print_report(items: list[dict]) -> None:
         print(f"  [{item.get('confidence', 0):.2f}] {item['id']}  {title[:48]}{warn}")
 
 
-def accept_item(item: dict, manifest: dict) -> dict:
-    """Append one accepted queue item to the manifest as a document entry."""
+def _document_slug(item_id: str, position: int, count: int) -> str:
+    """The item id for a one-document item; else ``<id>-01``, ``<id>-02`` …, zero-padded
+    to the width of the document count (minimum two digits)."""
+    if count == 1:
+        return item_id
+    return f"{item_id}-{position:0{max(2, len(str(count)))}d}"
+
+
+def _document_title(meta: dict, doc: dict, position: int, count: int) -> str:
+    """A one-document item *is* its document, so the reviewed item title wins. A chapter
+    keeps its own title, else ``<item title> — <n>``."""
+    if count == 1:
+        return meta.get("title") or doc.get("title", "")
+    return doc.get("title") or f"{meta.get('title', '')} — {position}"
+
+
+def _is_orphan_of(path: Path, digest: str) -> bool:
+    """True if ``path`` is this document's raw file left behind by an interrupted accept.
+
+    Raw files are written before the manifest, so a process killed in between leaves raw
+    files no entry names. One whose body is exactly this document's is adopted rather than
+    refused; anything else at that path is someone else's and is never touched.
+    """
+    try:
+        body = json.loads(path.read_text()).get("body")
+    except (OSError, ValueError, AttributeError):
+        return False
+    return isinstance(body, str) and content_hash_for(body) == digest
+
+
+def _planned_documents(
+    item: dict, manifest: dict, raw_dir: Path
+) -> list[tuple[Path, dict, bool]]:
+    """Decide what accepting ``item`` writes, without writing anything.
+
+    Returns ``(raw path, raw record, adopt)`` triples, ``adopt`` meaning an orphan raw file
+    with this exact body is already there (see ``_is_orphan_of``). A blank document is not a
+    document, and a document whose body is already in the corpus (same ``content_hash``) is
+    skipped — that is what makes a second accept, or a retry after a crash, add nothing.
+    Raises ``ReviewError`` if a target slug is already a manifest entry, or its raw file holds
+    other content: an accept never overwrites.
+    """
+    meta = item["meta"]
+    documents = item.get("documents", [])
+    known_hashes = {e.get("content_hash") for e in manifest.get("articles", [])} - {"", None}
+    known_slugs = {e.get("slug") for e in manifest.get("articles", [])}
+
+    planned: list[tuple[Path, dict, bool]] = []
+    already_in_corpus = 0
+    for position, doc in enumerate(documents, start=1):
+        text = doc.get("text", "")
+        if not text.strip():
+            continue
+        digest = content_hash_for(text)
+        if digest in known_hashes:
+            already_in_corpus += 1
+            continue
+        known_hashes.add(digest)
+
+        slug = _document_slug(item["id"], position, len(documents))
+        path = raw_dir / f"{slug}.json"
+        if slug in known_slugs:
+            raise ReviewError(
+                f"{slug!r} is already a manifest entry — refusing to overwrite it; "
+                "nothing was written"
+            )
+        adopt = path.exists() and _is_orphan_of(path, digest)
+        if path.exists() and not adopt:
+            raise ReviewError(
+                f"a raw file {path.name!r} already exists with other content — refusing to "
+                "overwrite it; nothing was written"
+            )
+        planned.append(
+            (
+                path,
+                {
+                    "url": "",
+                    "title": _document_title(meta, doc, position, len(documents)),
+                    "date": meta.get("date", ""),
+                    "body": text,
+                    "tags": [],
+                    "word_count": len(text.split()),
+                    "source": "ingest",
+                    "slug": slug,
+                },
+                adopt,
+            )
+        )
+    if not planned and not already_in_corpus:
+        # Accepting would mark the item done while adding nothing — the extraction failed,
+        # and that is a reject (with its reason kept), not an accept.
+        raise ReviewError(f"{item['id']!r} has no document text to accept — reject it instead")
+    return planned
+
+
+def _write_raw(planned: list[tuple[Path, dict, bool]]) -> None:
+    """Write each raw record exclusively; on any failure remove what this call wrote.
+
+    An adopted orphan is not rewritten, and so is never removed by the rollback.
+    """
+    written: list[Path] = []
+    try:
+        for path, record, adopt in planned:
+            if adopt:
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("x", encoding="utf-8") as fh:
+                written.append(path)
+                fh.write(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+    except (FileExistsError, IsADirectoryError) as exc:
+        _remove(written)
+        raise ReviewError(f"{exc.filename} appeared mid-accept — nothing was kept") from exc
+    except BaseException:
+        _remove(written)
+        raise
+
+
+def _remove(paths) -> None:
+    for path in paths:
+        Path(path).unlink(missing_ok=True)
+
+
+def accept_item(item: dict, manifest: dict, *, data_dir: Path) -> dict:
+    """Accept a queue item into the corpus: one raw document per extracted document.
+
+    Each document is written to ``<data_dir>/raw/<id>-NN.json`` in the scraper's raw shape
+    (``body`` is the document text, ``source`` is ``"ingest"``) and gets its own manifest
+    entry naming that ``file``. Every entry carries the same provenance, whose ``source_id``
+    is the item id, so a book stays one source of many documents.
+
+    Raw files are written before the manifest is touched, and never over an existing file.
+    The caller persists the manifest; if that fails it should remove the new entries' files
+    (``apply_decision`` does).
+    """
     meta = item["meta"]
     provenance = default_provenance(
         source_id=item["id"],
@@ -173,22 +316,34 @@ def accept_item(item: dict, manifest: dict) -> dict:
         },
         date_confidence=meta.get("date_confidence", "unknown"),
     )
-    word_count = sum(len(doc.get("text", "").split()) for doc in item["documents"])
-    manifest.setdefault("articles", []).append(
-        {
-            "slug": item["id"],
-            "title": meta.get("title", ""),
-            "date": meta.get("date", ""),
-            "url": "",
-            "tags": [],
-            "word_count": word_count,
-            "content_hash": item.get("content_hash", ""),
-            "provenance": provenance,
-        }
-    )
-    manifest["total_articles"] = len(manifest["articles"])
+    planned = _planned_documents(item, manifest, Path(data_dir) / "raw")
+    _write_raw(planned)
+
+    articles = manifest.setdefault("articles", [])
+    for path, record, _adopt in planned:
+        articles.append(
+            {
+                "slug": record["slug"],
+                "title": record["title"],
+                "date": record["date"],
+                "url": "",
+                "tags": [],
+                "word_count": record["word_count"],
+                "file": f"raw/{path.name}",
+                "content_hash": content_hash_for(record["body"]),
+                "provenance": copy.deepcopy(provenance),
+            }
+        )
+    manifest["total_articles"] = len(articles)
     item["status"] = "accepted"
     return manifest
+
+
+def _write_manifest(manifest_path: Path, manifest: dict) -> None:
+    """Replace the manifest atomically, so a crash mid-write cannot truncate it."""
+    tmp = manifest_path.with_name(manifest_path.name + ".tmp")
+    tmp.write_text(json.dumps(manifest, indent=2) + "\n")
+    os.replace(tmp, manifest_path)
 
 
 def apply_decision(
@@ -230,8 +385,15 @@ def apply_decision(
 
     if decision == "accept":
         manifest = json.loads(manifest_path.read_text())
-        accept_item(item, manifest)
-        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+        before = len(manifest.get("articles", []))
+        accept_item(item, manifest, data_dir=manifest_path.parent)
+        try:
+            _write_manifest(manifest_path, manifest)
+        except BaseException:
+            # The raw files went first; without their manifest entries they are orphans.
+            _remove(manifest_path.parent / e["file"] for e in manifest["articles"][before:])
+            item["status"] = "pending"
+            raise
 
     save_item(item, queue_dir)
     return item_view(item)
