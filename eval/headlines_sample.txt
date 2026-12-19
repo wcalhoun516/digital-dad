@@ -1,0 +1,13 @@
+# Public news headlines that On This Day matched, 2026-10-04 to 2026-12-13 (one per week).
+# Used by `make select-subject ARGS=--offline` and to calibrate subject_selection.MIN_SCORE.
+Inside Binance Founder Changpeng Zhao’s Life After Prison
+Highest Mortgage Rates in 3 Years Chills the Housing Market
+Faisal Islam: Why China and AI are worrying global finance bosses
+U.S. Government Takes a Cut of Chip Business in Japan-Funded Deal
+In Moving Gradually, Fed Risks Having to Play Catch-Up to Quell Inflation
+Why the US midterms sparked an AI stock selloff
+Jensen Huang, Nvidia’s Ousted CEO, Was the Face of the A.I. Boom Powering the U.S. Economy
+Energy bills will soar - here's how you can ease the pain
+Faisal Islam: Why Trump's new tariffs are less of a threat
+As the Fed Prepares to Raise Rates Again, Debate Deepens Over 2027 Pace
+Inflation Eased in November, but Price Increases Remain Widespread
