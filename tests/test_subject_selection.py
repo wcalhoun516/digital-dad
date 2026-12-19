@@ -49,12 +49,23 @@ def position(pid, subject, claims, aliases=None):
 
 DEEP_FED = position("pos:fed", "fed policy", [claim(f"fed claim {i}") for i in range(30)])
 THIN_TESLA = position("pos:tesla", "tesla", [claim("tesla is overvalued")])
+OIL = position("pos:oil", "oil", [claim(f"oil claim {i}") for i in range(10)])
+BITCOIN = position("pos:bitcoin", "bitcoin", [claim(f"bitcoin claim {i}") for i in range(10)])
+# Other subjects he wrote on, so "what his writing has in common" is not one subject.
+BACKGROUND = [THIN_TESLA, OIL, BITCOIN]
+
+
+def hub_embed(texts):
+    """Every text also carries one large shared component, the way every sbert vector of
+    economics prose leans the same way. Raw cosine then calls everything a match."""
+    return [v[:-1] + [3.0] for v in fake_embed(texts)]
 
 
 class TestSelect:
     def test_a_deep_adjudicated_subject_beats_a_thin_one_at_equal_match(self):
         headlines = ["Tesla shares slide", "Fed holds rates"]
-        chosen = sel.select(headlines, [THIN_TESLA, DEEP_FED], embed=fake_embed, today=TODAY)
+        chosen = sel.select(headlines, [THIN_TESLA, DEEP_FED, OIL, BITCOIN], embed=fake_embed,
+                            today=TODAY)
         assert chosen.subject_id == "pos:fed"
         assert chosen.headline == "Fed holds rates"
 
@@ -76,8 +87,15 @@ class TestSelect:
         assert sel.select(headlines, [DEEP_FED], embed=fake_embed, today=TODAY,
                           min_score=1.01) is None
 
-    def test_the_query_for_the_evidence_pack_is_the_headline(self):
+    def test_a_single_subject_still_matches(self):
+        """Nothing to contrast with: the match is plain cosine (a second, small corpus)."""
         chosen = sel.select(["Fed holds rates"], [DEEP_FED], embed=fake_embed, today=TODAY)
+        assert chosen.subject_id == "pos:fed"
+        assert chosen.match > 0.95
+
+    def test_the_query_for_the_evidence_pack_is_the_headline(self):
+        chosen = sel.select(["Fed holds rates"], [DEEP_FED, *BACKGROUND], embed=fake_embed,
+                            today=TODAY)
         assert chosen.query == "Fed holds rates"
         assert chosen.position is DEEP_FED
 
@@ -90,8 +108,10 @@ class TestSelect:
 
 class TestScore:
     def test_the_four_factors_multiply_to_the_score(self):
-        ranked = sel.rank(["Fed holds rates"], [DEEP_FED], embed=fake_embed, today=TODAY)
+        ranked = sel.rank(["Fed holds rates"], [DEEP_FED, *BACKGROUND], embed=fake_embed,
+                          today=TODAY)
         c = ranked[0]
+        assert c.score > 0
         b = c.breakdown()
         assert set(b) == {"match", "depth", "coverage", "recency", "score"}
         assert b["score"] == pytest.approx(b["match"] * b["depth"] * b["coverage"] * b["recency"])
@@ -129,8 +149,32 @@ class TestScore:
     def test_a_stale_subject_loses_to_a_recent_one(self):
         old = position("pos:old-fed", "fed policy", [claim(f"fed {i}", day="2020-01-01")
                                                      for i in range(30)])
-        ranked = sel.rank(["Fed holds rates"], [old, DEEP_FED], embed=fake_embed, today=TODAY)
-        assert [c.subject_id for c in ranked] == ["pos:fed", "pos:old-fed"]
+        ranked = sel.rank(["Fed holds rates"], [old, DEEP_FED, *BACKGROUND], embed=fake_embed,
+                          today=TODAY)
+        assert [c.subject_id for c in ranked][:2] == ["pos:fed", "pos:old-fed"]
+        assert ranked[1].score > 0
+
+
+class TestHubness:
+    def test_a_component_every_text_shares_is_no_evidence_of_a_match(self):
+        """Measured 2026-12-19: on raw sbert cosine the deepest subjects scored 0.44-0.55
+        against every headline, a James Bond game included. Match must be relative to what
+        his writing has in common."""
+        assert sel.select(["Weather turns cold across Europe"], [DEEP_FED, *BACKGROUND],
+                          embed=hub_embed, today=TODAY) is None
+
+    def test_the_shared_component_does_not_hide_a_real_match(self):
+        chosen = sel.select(["Oil prices jump"], [DEEP_FED, *BACKGROUND], embed=hub_embed,
+                            today=TODAY)
+        assert chosen.subject_id == "pos:oil"
+
+    def test_a_subject_matches_on_its_most_relevant_claim_not_their_average(self):
+        mostly_fed = position("pos:economy", "economy",
+                              [claim(f"fed claim {i}") for i in range(9)] + [claim("oil glut")])
+        ranked = sel.rank(["Oil prices jump"], [mostly_fed, DEEP_FED, THIN_TESLA, BITCOIN],
+                          embed=fake_embed, today=TODAY)
+        economy = next(c for c in ranked if c.subject_id == "pos:economy")
+        assert economy.match > 0.95
 
 
 class TestRank:
@@ -138,8 +182,10 @@ class TestRank:
         twin_b = dict(DEEP_FED, id="pos:b")
         twin_a = dict(DEEP_FED, id="pos:a")
         for order in ([twin_b, twin_a], [twin_a, twin_b]):
-            ranked = sel.rank(["Fed holds rates"], order, embed=fake_embed, today=TODAY)
-            assert [c.subject_id for c in ranked] == ["pos:a", "pos:b"]
+            ranked = sel.rank(["Fed holds rates"], order + BACKGROUND, embed=fake_embed,
+                              today=TODAY)
+            assert [c.subject_id for c in ranked][:2] == ["pos:a", "pos:b"]
+            assert ranked[0].score == ranked[1].score > 0
 
     def test_each_subject_appears_once_with_its_best_headline(self):
         headlines = ["Tesla and the Fed", "Fed holds rates"]

@@ -6,9 +6,15 @@ and that **this week's news is actually about**. Each (headline, subject) pair i
 
     score = match x depth x coverage x recency            (each factor in [0, 1])
 
-- **match**: cosine between the headline and the subject, clipped at 0. The subject is
-  embedded the way ``positions`` embeds a topic: its name and aliases, blended with the mean
-  of its claims (``positions`` module docstring explains why the blend).
+- **match**: the best cosine between the headline and the subject's name (with aliases) or
+  any one of its claims, clipped at 0, after **centring** every vector on the mean of all his
+  claims. Both choices were measured on 2026-12-19 against 36 real headlines. On raw cosine
+  the deepest subjects are hubs: ``fed-policy`` scored 0.44-0.55 against everything, a James
+  Bond game included, because every vector of economics prose leans the same way. A blended
+  subject vector (name + mean claim, as ``positions`` clusters with) is a centroid and makes
+  that worse. Centred, the same subjects score 0.11-0.20 on unrelated headlines and 0.45-0.50
+  on Fed ones, and "China fends off another push to curb its cheap exports" goes to
+  ``china-economy`` (0.52), not the deepest subject.
 - **depth**: ``n / (n + DEPTH_HALF)`` over the subject's claim count. One claim is a remark,
   thirty are a position.
 - **coverage**: the share of claims with a settled verdict (vindicated, wrong, mixed),
@@ -52,10 +58,14 @@ SETTLED = frozenset({"vindicated", "wrong", "mixed"})
 # Claim count at which depth is 0.5.
 DEPTH_HALF = 5
 RECENCY_HALF_LIFE_YEARS = 3.0
-# Calibrated with sbert-mpnet-v2 on 2026-12-19 over the live positions.json (107 subjects)
-# and 11 past On This Day headlines plus 25 live feed headlines, labelled by hand as
-# column-worthy or not. See the PR for roadmap #44 for the table. Re-measure when the
-# embedder, positions threshold or factor shapes change.
+# Calibrated 2026-12-19 with sbert-mpnet-v2 over the committed positions.json (107 subjects):
+# the 11 headlines in eval/headlines_sample.txt plus 23 distinct live feed headlines, each
+# labelled by hand as on his ground or not. Every off-topic headline (games, films, cyclists,
+# Theranos, cyber-attacks) scored <= 0.128. All 6 headlines at >= 0.20 got the right subject
+# (Fed x2, inflation, China exports, Japan's rate hikes); between 0.15 and 0.20 the subject
+# starts to be wrong ("Stocks rally" -> inflation at 0.175). Precision first, as with
+# on_this_day.ROUNDUP_THRESHOLD: a missed week costs nothing, a forced column costs trust.
+# Re-measure when the embedder, the positions threshold or a factor's shape changes.
 MIN_SCORE = 0.20
 
 Embed = Callable[[list[str]], Sequence[Sequence[float]]]
@@ -168,12 +178,23 @@ def rank(headlines: Iterable, positions: list[dict], *, embed: Embed,
     own_vecs = _unit(vectors[len(heads): len(heads) + len(subjects)])
     claim_vecs = _unit(vectors[len(heads) + len(subjects):])
 
-    blended, start = [], 0
-    for p, own in zip(subjects, own_vecs):
+    # Centre on what his writing has in common (the mean claim), so "is economics prose" is
+    # not counted as a match. With one subject there is nothing to contrast with.
+    if len(subjects) > 1:
+        centre = claim_vecs.mean(axis=0)
+        head_vecs = _unit(head_vecs - centre)
+        own_vecs = _unit(own_vecs - centre)
+        claim_vecs = _unit(claim_vecs - centre)
+
+    head_by_claim = head_vecs @ claim_vecs.T  # headlines x all claims
+    head_by_own = head_vecs @ own_vecs.T  # headlines x subjects
+    sims = np.empty((len(heads), len(subjects)))
+    start = 0
+    for j, p in enumerate(subjects):
         n = len(p["claims"])
-        blended.append(own + _unit(claim_vecs[start: start + n].mean(axis=0, keepdims=True))[0])
+        # A subject matches on its name or its single most relevant claim, not their average.
+        sims[:, j] = np.maximum(head_by_own[:, j], head_by_claim[:, start: start + n].max(axis=1))
         start += n
-    sims = head_vecs @ _unit(np.asarray(blended)).T  # headlines x subjects
 
     candidates = []
     for j, p in enumerate(subjects):
