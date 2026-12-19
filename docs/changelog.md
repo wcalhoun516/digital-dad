@@ -13,9 +13,10 @@ and never edits or removes existing ones. Newest on top.
   headlines turned up a defect: on raw sbert cosine, the deepest subjects matched every
   headline (`fed-policy` scored 0.48 against a James Bond game). Match is now the best single
   claim or name, measured after centring on his mean claim. Afterwards every off-topic headline
-  scored ≤ 0.128, and the 6 that cleared 0.20 all got the right subject. `positions` also joins
-  the derived builders, so the weekly refresh rebuilds it whenever `predictions.json` changes.
-  It was frozen at 611 claims while predictions grew to 642. There is still no runner (#45).
+  scored ≤ 0.128, and the 6 that cleared 0.20 all got the right subject. `positions` stays
+  outside the derived builders, so the weekly refresh stays offline (no conductor) and doesn't
+  rewrite the tracked `positions.json` every week; rebuild it by hand with `make positions`
+  (it sits at 611 claims while predictions are at 642). There is still no runner (#45).
 
 ## 2026-12-18
 

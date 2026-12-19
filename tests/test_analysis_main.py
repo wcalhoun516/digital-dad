@@ -55,11 +55,10 @@ import pytest  # noqa: E402
 import analysis.__main__ as pipeline  # noqa: E402
 
 DERIVED = ["intellectual_arc", "reading_room", "calhoun_isms",
-           "entity_graph", "entity_stance", "contradictions", "positions"]
+           "entity_graph", "entity_stance", "contradictions"]
 
 # Which primary module writes each upstream file a derived builder reads.
-PRODUCER = {"themes.json": "themes", "entities.json": "entities",
-            "predictions.json": "predictions"}
+PRODUCER = {"themes.json": "themes", "entities.json": "entities"}
 
 
 @pytest.fixture
@@ -69,7 +68,6 @@ def workspace(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline, "RUNS_LOG", tmp_path / "runs.jsonl")
     (tmp_path / "themes.json").write_text('{"clusters": 1}')
     (tmp_path / "entities.json").write_text('{"people": []}')
-    (tmp_path / "predictions.json").write_text('{"predictions": []}')
     return tmp_path
 
 
@@ -91,7 +89,7 @@ FP = _corpus_fingerprint(ARTICLES)
 
 
 class TestDerivedRegistry:
-    def test_all_derived_are_pipeline_modules(self):
+    def test_all_six_are_pipeline_modules(self):
         assert set(DERIVED) <= set(pipeline.ALL_MODULES)
         assert set(pipeline.DERIVED_MODULES) == set(DERIVED)
 
@@ -100,11 +98,6 @@ class TestDerivedRegistry:
         for upstream in pipeline.DERIVED_MODULES[name]:
             producer = PRODUCER[upstream]
             assert pipeline.ALL_MODULES.index(producer) < pipeline.ALL_MODULES.index(name)
-
-    def test_positions_reads_predictions(self):
-        """The weekly column selects from positions.json (roadmap #44), so it must follow
-        the claims the weekly refresh adds to predictions.json, not sit at its first build."""
-        assert pipeline.DERIVED_MODULES["positions"] == ("predictions.json",)
 
     def test_cli_accepts_a_derived_module_by_name(self):
         assert build_parser().parse_args(["entity_graph"]).modules == ["entity_graph"]
@@ -149,13 +142,6 @@ class TestRunDerived:
             n for n in DERIVED if "themes.json" in pipeline.DERIVED_MODULES[n]
         )
         assert again.built  # the themes dependents did re-run
-
-    def test_new_predictions_rebuild_positions_only(self, workspace):
-        pipeline.run_derived(ARTICLES, FP, DERIVED, build=Recorder())
-        (workspace / "predictions.json").write_text('{"predictions": [{"claim": "x"}]}')
-        again = Recorder()
-        pipeline.run_derived(ARTICLES, FP, DERIVED, build=again)
-        assert again.built == ["positions"]
 
     def test_corpus_change_reruns_everything(self, workspace):
         pipeline.run_derived(ARTICLES, FP, DERIVED, build=Recorder())
