@@ -5,7 +5,7 @@ PYTHON := .venv/bin/python
 # package drops out of the gate. E501 is off for the source packages only (see pyproject).
 LINT_PATHS := analysis scraper viz training tools bin ingest console tests
 
-.PHONY: retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
+.PHONY: retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject weekly-column send-weekly-column rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
 
 scrape:
 	$(PYTHON) -m scraper $(ARGS)
@@ -201,6 +201,19 @@ positions:
 # ARGS e.g. --offline (no network/conductor, committed sample), --headlines FILE, --json.
 select-subject:
 	$(PYTHON) -m analysis.subject_selection $(ARGS)
+
+# The weekly column (roadmap #45): select -> evidence pack -> compose (T2, local) -> citation
+# gate -> render. Writes data/cron/emails/weekly_column_<date>.{html,json} only when a draft
+# passed the gate. Exit 0 also covers "nothing this week" (nothing written). Exit 1 means no
+# draft passed: failed_weekly_column_<date>.json, nothing rendered. Exit 2 means no headlines.
+# ARGS e.g. --dry-run (print the prompt, compose nothing), --offline, --headlines FILE.
+weekly-column:
+	$(PYTHON) -m analysis.weekly_column_run $(ARGS)
+
+# Approval gate for the column, like `send-on-this-day`: prints who/what the latest verified
+# column would go to and sends nothing. Then create the Gmail draft via the Gmail MCP (D9).
+send-weekly-column:
+	$(PYTHON) -c "from analysis.delivery import format_dry_run, latest_email_payload; p = latest_email_payload(kind='weekly-column'); print(format_dry_run(p) if p else 'No Weekly Column emails found. Run: make weekly-column')"
 
 # Calhoun-isms (roadmap #16): the most quotable/aphoristic sentences per theme, derived from
 # data/analysis/themes.json + the corpus (run `make analyze` first). Pure/offline — no conductor,

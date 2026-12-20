@@ -55,6 +55,19 @@ EMAIL_KINDS: dict[str, EmailKind] = {
         log_name="year_in_review.jsonl",
         detail_fields=(("year", "Year"), ("article_count", "Articles"), ("total_words", "Words")),
     ),
+    # Roadmap #45. Only a column that passed the citation gate is ever written under this
+    # pattern. Its audit record (`.json`) and a failed run's `failed_weekly_column_*.json`
+    # share the directory but never match the glob.
+    "weekly-column": EmailKind(
+        label="Weekly Column",
+        pattern="weekly_column_*.html",
+        log_name="weekly_column.jsonl",
+        detail_fields=(
+            ("headline", "Headline"),
+            ("position_subject", "Subject"),
+            ("attempts", "Drafts"),
+        ),
+    ),
 }
 
 DEFAULT_KIND = "on-this-day"
