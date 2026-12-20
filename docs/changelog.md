@@ -4,6 +4,25 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-20
+
+- **Weekly column runner** (roadmap #45). New `analysis/weekly_column_run.py` chains subject
+  selection → evidence pack (retrieved with this week's headline) → compose at T2 → citation
+  gate → render. The spec's three outcomes now behave differently on purpose. **Nothing this
+  week** exits 0 with no email. **Unverified** exits 3 and writes only
+  `failed_weekly_column_<date>.json`, with nothing rendered. **Verified** writes
+  `weekly_column_<date>.{html,json}`. No headlines (feeds down) exits 2. Every outcome logs
+  one `weekly_column.jsonl` record. `weekly-column` is now a delivery kind that drafts the
+  email named by the newest record, and only a verified one. So a failed or quiet week
+  withdraws last week's column instead of leaving it to be sent as current. `make weekly-column` runs it
+  (`--dry-run` prints the prompt, `--offline` needs no conductor), and `make send-weekly-column`
+  is the D9 dry run. The first live run, against scratch copies of the corpus, picked
+  `china-economy` for "China Fends Off Another Push to Curb Its Cheap Exports". It passed the
+  gate on the first draft in 73 s, with five quotations checked verbatim. Retrieving on the
+  headline alone also pulled in three oil and inflation pieces, so half the column drifts off
+  China. That is a retrieval-quality follow-up (#56). Not wired into the weekly job (`bin/`,
+  owner).
+
 ## 2026-12-19
 
 - **Weekly column subject selection** (roadmap #44, plan 2026-12-05). New

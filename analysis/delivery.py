@@ -38,6 +38,11 @@ class EmailKind:
     pattern: str
     log_name: str
     detail_fields: tuple[tuple[str, str], ...]
+    # When True, the newest log record names the email (``email_file``) and the newest
+    # *file* is ignored. The record must say ``status: verified``. Use it for a kind whose run
+    # can end without an email (a gate said no, a quiet week): the latest run then withdraws
+    # the previous email instead of leaving it to be sent as if it were current.
+    file_from_log: bool = False
 
 
 # Every kind renders into the same EMAIL_DIR, so each pattern must match only its own
@@ -54,6 +59,21 @@ EMAIL_KINDS: dict[str, EmailKind] = {
         pattern="year_in_review_*.html",
         log_name="year_in_review.jsonl",
         detail_fields=(("year", "Year"), ("article_count", "Articles"), ("total_words", "Words")),
+    ),
+    # Roadmap #45. Only a column that passed the citation gate is ever written under this
+    # pattern. Its audit record (`.json`) and a failed run's `failed_weekly_column_*.json`
+    # share the directory but never match the glob. Every run logs its outcome, so a failed or
+    # quiet week offers nothing rather than last week's column.
+    "weekly-column": EmailKind(
+        label="Weekly Column",
+        pattern="weekly_column_*.html",
+        log_name="weekly_column.jsonl",
+        detail_fields=(
+            ("headline", "Headline"),
+            ("position_subject", "Subject"),
+            ("attempts", "Drafts"),
+        ),
+        file_from_log=True,
     ),
 }
 
@@ -123,6 +143,17 @@ def _latest_meta(log_path: Path) -> dict | None:
     return None
 
 
+def _logged_email(meta: dict, email_dir: Path, pattern: str) -> Path | None:
+    """The email the newest run record names, or None. Fails closed: the run must be
+    ``verified``, and the file must exist in ``email_dir`` and match the kind's pattern."""
+    if meta.get("status") != "verified" or not meta.get("email_file"):
+        return None
+    email = Path(meta["email_file"])
+    if email.parent.resolve() != email_dir.resolve() or not email.is_file():
+        return None
+    return email if email.match(pattern) else None
+
+
 def latest_email_payload(
     email_dir: Path = EMAIL_DIR,
     log_path: Path | None = None,
@@ -142,18 +173,25 @@ def latest_email_payload(
     email_dir = Path(email_dir)
     if not email_dir.exists():
         return None
-    emails = sorted(email_dir.glob(spec.pattern), reverse=True)
-    if not emails:
-        return None
+    if spec.file_from_log:
+        meta = _latest_meta(log_path) or {}
+        email = _logged_email(meta, email_dir, spec.pattern)
+        if email is None:
+            return None
+    else:
+        emails = sorted(email_dir.glob(spec.pattern), reverse=True)
+        if not emails:
+            return None
+        email = emails[0]
+        meta = _latest_meta(log_path) or {}
 
-    html = emails[0].read_text()
-    meta = _latest_meta(log_path) or {}
+    html = email.read_text()
     return {
         "kind": kind,
         "to": read_recipients(recipients_path),
         "subject": meta.get("subject", DEFAULT_SUBJECT),
         "html_body": html,
-        "email_file": emails[0].name,
+        "email_file": email.name,
         "details": {label: str(meta.get(field, "")) for field, label in spec.detail_fields},
     }
 

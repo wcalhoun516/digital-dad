@@ -446,7 +446,7 @@ Georgia-serif email. The closing **record is rendered from the position's tally,
 generated**, and `render_html` refuses an unresolved marker on its own.
 `compose_verified(pack, *, generate, article_text)` loops compose → `citation_gate.verify`,
 feeding the gate's errors back as `feedback`, and raises `UnverifiedColumn` when no draft passes
-in `max_attempts` (default 3). **No CLI or runner yet** (#45): a runner must go through
+in `max_attempts` (default 3). The only runner, `weekly_column_run.py`, goes through
 `compose_verified`, so an unverified column is never rendered or drafted. Selection
 (`subject_selection.py`, #44) and the positions index (#43) are separate. Retrieval and generation are injected seams, as in
 `rag_eval.py`, and the author is a parameter.
@@ -465,7 +465,26 @@ docstring and the `MIN_SCORE` comment for the calibration). Headlines come from
 live it is `sbert-mpnet-v2` via the conductor, and `--offline` uses a lexical stand-in on an
 uncalibrated scale. `make select-subject` prints the top 5 (`--json` for machines) and writes
 nothing. With **no headlines at all** it exits 2 rather than printing "nothing this week":
-`_fetch_headlines` swallows feed errors, and an outage must not read as a quiet week. Not yet wired into a runner (#45).
+`_fetch_headlines` swallows feed errors, and an outage must not read as a quiet week. `weekly_column_run.py` is its caller.
+
+`weekly_column_run.py`: the weekly column's **runner** (roadmap #45). `run(headlines,
+positions, *, embed, retrieve, generate, article_text, today)` chains `subject_selection.select`
+→ `build_evidence_pack` (query = this week's headline) → `compose_verified` → `render_html`.
+It returns an `Outcome` with one of the spec's outcomes, each deliberately different in
+loudness. **`nothing`** (exit 0) writes no email. **`unverified`** (exit 3, so a crash's exit 1
+stays distinguishable) writes only `failed_weekly_column_<date>.json` (errors, rejected draft,
+pack) and renders nothing. **`verified`** (exit 0) writes `weekly_column_<date>.{html,json}`
+into `data/cron/emails/`. No headlines at all is exit 2. Every outcome appends one
+`weekly_column.jsonl` record. `weekly-column` is a `delivery.EMAIL_KINDS` kind with
+`file_from_log`, so `latest_email_payload` takes the email named by the **newest record**, not
+the newest file. That record must be `verified`, and its file must exist in the email
+directory. A failed, quiet or feed-less week therefore withdraws last week's column, and a
+backfill can't pair one week's subject with another week's body. `make send-weekly-column`
+prints the D9 draft dry run. The compose seams are built lazily, so a quiet week never touches
+the embeddings export or the conductor. Live seams
+are the feeds, `sbert-mpnet-v2`, `semantic_search` and the conductor at T2 (local, never
+paid). `make weekly-column ARGS=--dry-run` prints the prompt without composing, and `--offline`
+needs no network or conductor. Not wired into the weekly job (`bin/`, owner).
 
 `citation_gate.py` — the weekly column's **publish gate** (roadmap #46). Pure, stdlib only, and
 it **fails closed**. `verify(column, pack, *, article_text) -> GateResult` (`ok`, `errors`,

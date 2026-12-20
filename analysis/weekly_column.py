@@ -12,9 +12,9 @@ This module is the part of that pipeline that only #45 owns::
 Subject *selection* (#44) picks the position; the positions index (#43) supplies it; the
 citation gate (#46, ``citation_gate.verify``) sits between ``compose`` and ``render_html``.
 ``compose_verified`` loops compose → verify, feeding the gate's errors back as ``feedback``,
-and raises ``UnverifiedColumn`` rather than return a draft that never passed. **There is still
-deliberately no CLI or runner** (#45): the spec's rule is that an unverified column is never
-rendered or drafted, and a runner must go through ``compose_verified`` to honour it.
+and raises ``UnverifiedColumn`` rather than return a draft that never passed. The spec's rule is
+that an unverified column is never rendered or drafted, so the runner
+(``weekly_column_run.py``, #45) goes through ``compose_verified`` to honour it.
 
 Three choices worth knowing:
 
