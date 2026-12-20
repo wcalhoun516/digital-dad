@@ -204,14 +204,15 @@ select-subject:
 
 # The weekly column (roadmap #45): select -> evidence pack -> compose (T2, local) -> citation
 # gate -> render. Writes data/cron/emails/weekly_column_<date>.{html,json} only when a draft
-# passed the gate. Exit 0 also covers "nothing this week" (nothing written). Exit 1 means no
-# draft passed: failed_weekly_column_<date>.json, nothing rendered. Exit 2 means no headlines.
+# passed the gate. Exit 0 also covers "nothing this week" (no email). Exit 3 means no draft
+# passed: failed_weekly_column_<date>.json, nothing rendered. Exit 2 means no headlines. Every
+# outcome appends to data/cron/weekly_column.jsonl, and only a verified record is draftable.
 # ARGS e.g. --dry-run (print the prompt, compose nothing), --offline, --headlines FILE.
 weekly-column:
 	$(PYTHON) -m analysis.weekly_column_run $(ARGS)
 
-# Approval gate for the column, like `send-on-this-day`: prints who/what the latest verified
-# column would go to and sends nothing. Then create the Gmail draft via the Gmail MCP (D9).
+# Approval gate for the column, like `send-on-this-day`: prints who/what the column of the
+# latest run would go to and sends nothing. After a failed or quiet week there is none. Then create the Gmail draft via the Gmail MCP (D9).
 send-weekly-column:
 	$(PYTHON) -c "from analysis.delivery import format_dry_run, latest_email_payload; p = latest_email_payload(kind='weekly-column'); print(format_dry_run(p) if p else 'No Weekly Column emails found. Run: make weekly-column')"
 

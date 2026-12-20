@@ -9,10 +9,12 @@ and never edits or removes existing ones. Newest on top.
 - **Weekly column runner** (roadmap #45). New `analysis/weekly_column_run.py` chains subject
   selection → evidence pack (retrieved with this week's headline) → compose at T2 → citation
   gate → render. The spec's three outcomes now behave differently on purpose. **Nothing this
-  week** exits 0 and writes nothing. **Unverified** exits 1 and writes only
+  week** exits 0 with no email. **Unverified** exits 3 and writes only
   `failed_weekly_column_<date>.json`, with nothing rendered. **Verified** writes
-  `weekly_column_<date>.{html,json}` and a `weekly_column.jsonl` record. No headlines (feeds
-  down) exits 2. `weekly-column` is now a delivery kind. `make weekly-column` runs it
+  `weekly_column_<date>.{html,json}`. No headlines (feeds down) exits 2. Every outcome logs
+  one `weekly_column.jsonl` record. `weekly-column` is now a delivery kind that drafts the
+  email named by the newest record, and only a verified one. So a failed or quiet week
+  withdraws last week's column instead of leaving it to be sent as current. `make weekly-column` runs it
   (`--dry-run` prints the prompt, `--offline` needs no conductor), and `make send-weekly-column`
   is the D9 dry run. The first live run, against scratch copies of the corpus, picked
   `china-economy` for "China Fends Off Another Push to Curb Its Cheap Exports". It passed the

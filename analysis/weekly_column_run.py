@@ -12,19 +12,22 @@ It writes into the same gitignored ``data/cron/emails/`` as the other keepsakes,
 
 **Three outcomes, deliberately different in loudness** (the spec's failure modes):
 
-- ``nothing``: no subject clears ``MIN_SCORE``. Exit 0, one line, **nothing written**. Not
-  even a delivery-log record: the draft path reads the newest record's subject line, and a
-  quiet week must not relabel last week's email.
-- ``unverified``: every draft failed the citation gate. Exit 1, and
-  ``failed_weekly_column_<date>.json`` keeps the errors, the rejected draft and the pack.
-  **No HTML is rendered and nothing is logged for delivery.**
-- ``verified``: ``weekly_column_<date>.html`` (the email), ``weekly_column_<date>.json`` (the
-  selection, column and evidence pack it was checked against) and one ``weekly_column.jsonl``
-  record that the draft path reads.
+- ``nothing``: no subject clears ``MIN_SCORE``. Exit 0, one line, **no email**.
+- ``unverified``: every draft failed the citation gate. Exit 3 (not 1, which is what a crash
+  exits with), and ``failed_weekly_column_<date>.json`` keeps the errors, the rejected draft
+  and the pack. **No HTML is rendered.**
+- ``verified``: ``weekly_column_<date>.html`` (the email) and ``weekly_column_<date>.json``
+  (the selection, column and evidence pack it was checked against).
 
-An empty headline list is a fourth case, exit 2: the feed fetcher swallows network errors and
-returns ``[]``, and reading that as "nothing to say" would skip the column whenever the feeds
-are down (the same rule as ``subject_selection.main``).
+An empty headline list is a fourth case, ``no-headlines``, exit 2: the feed fetcher swallows
+network errors and returns ``[]``, and reading that as "nothing to say" would skip the column
+whenever the feeds are down (the same rule as ``subject_selection.main``).
+
+**Every outcome appends one ``weekly_column.jsonl`` record, and only a ``verified`` one names
+an email.** The draft path (``delivery``, ``file_from_log``) takes its file from the newest
+record, never the newest file. A failed, quiet or feed-less week therefore withdraws last
+week's column instead of leaving it to be drafted as this week's, and a backfill run cannot
+pair one week's subject line with another week's body.
 
 Every input is an injected seam, so ``run`` is tested offline. Live, ``main`` uses the feeds,
 the pinned ``sbert-mpnet-v2`` embedder, ``semantic_search`` retrieval and the conductor at T2
@@ -70,7 +73,7 @@ class Outcome:
 
     @property
     def exit_code(self) -> int:
-        return {"nothing": 0, "verified": 0, "unverified": 1, "no-headlines": 2}[self.status]
+        return {"nothing": 0, "verified": 0, "no-headlines": 2, "unverified": 3}[self.status]
 
 
 def _week_of(today: date) -> str:
@@ -79,6 +82,21 @@ def _week_of(today: date) -> str:
 
 def _write_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _log(email_dir: Path, status: str, today: date, **fields) -> None:
+    """One run record. The draft path reads the newest one, so every outcome must write it."""
+    record = {"timestamp": datetime.now(timezone.utc).isoformat(), "status": status,
+              "today": today.isoformat(), **fields}
+    log = log_path_for(KIND, email_dir.parent)
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def _selection_fields(candidate: selection.Candidate) -> dict:
+    return {"headline": candidate.headline, "position_id": candidate.subject_id,
+            "position_subject": candidate.subject, "score": round(candidate.score, 4)}
 
 
 def run(
@@ -95,18 +113,20 @@ def run(
     max_attempts: int = DEFAULT_MAX_ATTEMPTS,
     author: str = DEFAULT_AUTHOR,
 ) -> Outcome:
-    """One weekly run. Writes only on ``verified`` (the email) or ``unverified`` (the failure
-    record); see the module docstring for what each outcome leaves on disk."""
+    """One weekly run. Only ``verified`` writes an email; every outcome logs one record. See
+    the module docstring for what each outcome leaves on disk."""
+    email_dir = Path(email_dir)
     headlines = list(headlines)
     if not headlines:
+        _log(email_dir, "no-headlines", today)
         return Outcome("no-headlines")
     candidate = selection.select(headlines, positions, embed=embed, today=today,
                                  min_score=min_score)
     if candidate is None:
+        _log(email_dir, "nothing", today, num_headlines=len(headlines))
         return Outcome("nothing")
 
     pack = build_evidence_pack(candidate.position, retrieve=retrieve, query=candidate.query)
-    email_dir = Path(email_dir)
     stamp = today.isoformat()
     try:
         column = compose_verified(pack, generate=generate, article_text=article_text,
@@ -119,6 +139,8 @@ def run(
             "attempts": exc.attempts, "errors": exc.errors, "rejected_draft": exc.column,
             "pack": pack,
         })
+        _log(email_dir, "unverified", today, **_selection_fields(candidate),
+             attempts=exc.attempts, errors=len(exc.errors), failed_file=str(failed))
         return Outcome("unverified", candidate, pack, exc.column, exc.errors, [failed])
 
     # Render before writing anything: a render error leaves no half-written email behind.
@@ -134,27 +156,30 @@ def run(
         "status": "verified", "today": stamp, "subject": subject_line, "author": author,
         "selection": candidate.to_json(), "column": column, "pack": pack,
     })
-    record = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "today": stamp,
-        "subject": subject_line,
-        "headline": candidate.headline,
-        "position_id": candidate.subject_id,
-        "position_subject": candidate.subject,
-        "score": round(candidate.score, 4),
-        "attempts": column["attempts"],
-        "warnings": len(column.get("warnings") or []),
-        "email_file": str(html_path),
-    }
-    # The log goes last: the draft path pairs the newest HTML with the newest record.
-    with open(log_path_for(KIND, email_dir.parent), "a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    # The record goes last: it is what makes the email draftable, so it must not name a file
+    # that was never fully written.
+    _log(email_dir, "verified", today, subject=subject_line, **_selection_fields(candidate),
+         attempts=column["attempts"], warnings=len(column.get("warnings") or []),
+         email_file=str(html_path))
     return Outcome("verified", candidate, pack, column, [], [html_path, json_path])
 
 
 # ---------------------------------------------------------------------------
 # Live seams (each replaced in tests at this boundary)
 # ---------------------------------------------------------------------------
+
+
+def _lazy(factory):
+    """Build a seam on its first call. A quiet week never retrieves or composes, so it must
+    not fail because the embeddings export is missing or the conductor is down."""
+    built = []
+
+    def call(*args):
+        if not built:
+            built.append(factory())
+        return built[0](*args)
+
+    return call
 
 
 def _live_headlines() -> list[dict]:
@@ -237,9 +262,10 @@ def main(argv: list[str] | None = None) -> int:
         headlines = selection.load_headlines(selection.SAMPLE_HEADLINES)
     else:
         headlines = _live_headlines()
-    if not headlines:
-        print("no headlines: the feeds returned nothing (network down?) or the file is empty",
-              file=sys.stderr)
+    no_headlines = ("no headlines: the feeds returned nothing (network down?) or the file "
+                    "is empty")
+    if not headlines and (args.offline or args.dry_run):
+        print(no_headlines, file=sys.stderr)
         return 2
     try:
         positions = selection.load_positions(args.positions)
@@ -256,11 +282,13 @@ def main(argv: list[str] | None = None) -> int:
         return _dry_run(headlines, positions, embed=_live_embed, retrieve=_live_retrieve(),
                         today=today, min_score=args.min_score, author=args.author)
 
-    outcome = run(headlines, positions, embed=_live_embed, retrieve=_live_retrieve(),
-                  generate=_live_generate(), article_text=_live_article_text(), today=today,
-                  email_dir=args.email_dir, min_score=args.min_score,
+    outcome = run(headlines, positions, embed=_live_embed, retrieve=_lazy(_live_retrieve),
+                  generate=_lazy(_live_generate), article_text=_lazy(_live_article_text),
+                  today=today, email_dir=args.email_dir, min_score=args.min_score,
                   max_attempts=args.max_attempts, author=args.author)
-    if outcome.status == "nothing":
+    if outcome.status == "no-headlines":
+        print(no_headlines, file=sys.stderr)
+    elif outcome.status == "nothing":
         print("nothing this week: no subject cleared the bar; no column written")
     elif outcome.status == "unverified":
         print(f"UNVERIFIED: no draft passed the citation gate; nothing rendered or drafted. "

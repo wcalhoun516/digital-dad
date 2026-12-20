@@ -2046,12 +2046,15 @@ Format:
 - PR: https://github.com/wcalhoun516/digital-dad/pull/140
 - Source: roadmap:#45
 - Summary: Weekly column runner (`analysis/weekly_column_run.py`, `make weekly-column`). It
-  chains select → pack → `compose_verified` → render. Nothing this week exits 0 and writes
-  nothing. Unverified exits 1 and writes a failure record, with nothing rendered or logged.
-  Verified writes `weekly_column_<date>.{html,json}` plus a delivery-log record. No headlines
-  exits 2. `weekly-column` is a delivery kind, and `make send-weekly-column` is the D9 dry run.
+  chains select → pack → `compose_verified` → render. Nothing this week exits 0 with no
+  email. Unverified exits 3 and writes a failure record, with nothing rendered. Verified writes
+  `weekly_column_<date>.{html,json}`. No headlines exits 2. Every outcome logs one record, and
+  the `weekly-column` delivery kind drafts only the email that the newest record names as
+  verified. `make send-weekly-column` is the D9 dry run. A fresh-context review found that a
+  failed or quiet week still offered last week's column, and that a backfill could pair one
+  week's subject with another week's body. Both are fixed, with 8 tests that failed first.
   The first live end-to-end run (scratch data copies, T2) verified on its first draft in 73 s:
   `china-economy` for the China exports headline. Retrieving on the headline alone pulled in
-  three off-topic oil/inflation sources (#56 follow-up). Mutation pass: 11/11 killed. Category
+  three off-topic oil/inflation sources (#56 follow-up). Mutation pass: 18/18 killed. Category
   choice: no plans or pins; the last 7 entries had no training/family/dashboard/scraper work;
   training's P1 #62 is gated (`retrain-check`: not due, +11k of 25k tokens), so family #45.

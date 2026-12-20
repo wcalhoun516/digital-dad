@@ -471,12 +471,17 @@ nothing. With **no headlines at all** it exits 2 rather than printing "nothing t
 positions, *, embed, retrieve, generate, article_text, today)` chains `subject_selection.select`
 → `build_evidence_pack` (query = this week's headline) → `compose_verified` → `render_html`.
 It returns an `Outcome` with one of the spec's outcomes, each deliberately different in
-loudness. **`nothing`** (exit 0) writes nothing, not even a log record, so a quiet week cannot
-relabel last week's email. **`unverified`** (exit 1) writes only
-`failed_weekly_column_<date>.json` (errors, rejected draft, pack) and renders nothing.
-**`verified`** (exit 0) writes `weekly_column_<date>.{html,json}` into `data/cron/emails/` and
-appends `weekly_column.jsonl`. No headlines at all is exit 2. `weekly-column` is a
-`delivery.EMAIL_KINDS` kind, so `make send-weekly-column` prints the D9 draft dry run. Live seams
+loudness. **`nothing`** (exit 0) writes no email. **`unverified`** (exit 3, so a crash's exit 1
+stays distinguishable) writes only `failed_weekly_column_<date>.json` (errors, rejected draft,
+pack) and renders nothing. **`verified`** (exit 0) writes `weekly_column_<date>.{html,json}`
+into `data/cron/emails/`. No headlines at all is exit 2. Every outcome appends one
+`weekly_column.jsonl` record. `weekly-column` is a `delivery.EMAIL_KINDS` kind with
+`file_from_log`, so `latest_email_payload` takes the email named by the **newest record**, not
+the newest file. That record must be `verified`, and its file must exist in the email
+directory. A failed, quiet or feed-less week therefore withdraws last week's column, and a
+backfill can't pair one week's subject with another week's body. `make send-weekly-column`
+prints the D9 draft dry run. The compose seams are built lazily, so a quiet week never touches
+the embeddings export or the conductor. Live seams
 are the feeds, `sbert-mpnet-v2`, `semantic_search` and the conductor at T2 (local, never
 paid). `make weekly-column ARGS=--dry-run` prints the prompt without composing, and `--offline`
 needs no network or conductor. Not wired into the weekly job (`bin/`, owner).

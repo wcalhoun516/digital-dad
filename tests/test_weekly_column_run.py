@@ -4,8 +4,10 @@ Every seam is faked (headlines, embedder, retrieval, generation, article text), 
 conductor, no network and no corpus are touched. Synthetic content throughout.
 
 The spec's three outcomes are deliberately different in loudness, and each is pinned here:
-nothing this week (quiet, exit 0, nothing written), unverified (loud, exit 1, a failure record
-and **no** email), verified (an email the draft path can pick up).
+nothing this week (quiet, exit 0, no email), unverified (loud, exit 3, a failure record and
+**no** email), verified (an email the draft path can pick up). Every run that gets an outcome
+appends one status record, and the draft path takes its file from the newest record only, so a
+failed or quiet week can never hand last week's column on as this week's.
 """
 
 import json
@@ -76,6 +78,16 @@ def _run(tmp_path, headlines, generate, **kw):
     return outcome, retrieve
 
 
+def _records(tmp_path):
+    path = log_path_for("weekly-column", tmp_path)
+    return [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+
+
+def _payload(tmp_path):
+    return latest_email_payload(tmp_path / "emails", log_path_for("weekly-column", tmp_path),
+                                tmp_path / "recipients.txt", kind="weekly-column")
+
+
 def _files(tmp_path):
     root = tmp_path / "emails"
     return sorted(p.name for p in root.iterdir()) if root.exists() else []
@@ -92,12 +104,17 @@ class TestNothingThisWeek:
         assert outcome.status == "nothing"
         assert outcome.exit_code == 0
 
-    def test_nothing_this_week_composes_and_writes_nothing(self, tmp_path):
+    def test_nothing_this_week_composes_nothing_and_writes_no_email(self, tmp_path):
         generate = Generate(GOOD)
         _run(tmp_path, QUIET_NEWS, generate)
         assert generate.prompts == []
         assert _files(tmp_path) == []
-        assert not log_path_for("weekly-column", tmp_path).exists()
+
+    def test_nothing_this_week_is_recorded(self, tmp_path):
+        _run(tmp_path, QUIET_NEWS, Generate(GOOD))
+        [record] = _records(tmp_path)
+        assert record["status"] == "nothing" and record["today"] == "2026-12-19"
+        assert "email_file" not in record
 
 
 class TestNoHeadlines:
@@ -109,6 +126,7 @@ class TestNoHeadlines:
         assert outcome.status == "no-headlines"
         assert outcome.exit_code == 2
         assert generate.prompts == [] and _files(tmp_path) == []
+        assert [r["status"] for r in _records(tmp_path)] == ["no-headlines"]
 
 
 class TestVerified:
@@ -153,9 +171,7 @@ class TestVerified:
     def test_the_draft_path_picks_it_up(self, tmp_path):
         # The hand-off to D9: delivery's kind registry must find the file and its log record.
         _run(tmp_path, FED_NEWS, Generate(GOOD))
-        payload = latest_email_payload(
-            tmp_path / "emails", log_path_for("weekly-column", tmp_path),
-            tmp_path / "recipients.txt", kind="weekly-column")
+        payload = _payload(tmp_path)
         assert payload["email_file"] == "weekly_column_2026-12-19.html"
         assert payload["subject"] == "The weekly column — The Fed, again"
         assert payload["details"]["Headline"] == "Fed holds rates as inflation lingers"
@@ -173,17 +189,19 @@ class TestUnverified:
     def test_fails_loudly(self, tmp_path):
         outcome, _ = _run(tmp_path, FED_NEWS, Generate(BAD), max_attempts=2)
         assert outcome.status == "unverified"
-        assert outcome.exit_code == 1
+        # Not 1: that is what a Python traceback exits with, and the cron log must be able to
+        # tell "the gate said no" from "the runner crashed".
+        assert outcome.exit_code == 3
         assert any("[9]" in e for e in outcome.errors)
 
-    def test_no_email_is_written_and_nothing_is_logged(self, tmp_path):
-        # The spec's rule: an unverified column is never rendered or drafted. Nothing the
-        # draft path globs for may exist, and the delivery log must not gain a subject line
-        # that the *previous* week's email would then be sent under.
+    def test_no_email_is_written_and_nothing_is_draftable(self, tmp_path):
+        # The spec's rule: an unverified column is never rendered or drafted.
         _run(tmp_path, FED_NEWS, Generate(BAD), max_attempts=2)
         pattern = email_kind("weekly-column").pattern
         assert list((tmp_path / "emails").glob(pattern)) == []
-        assert not log_path_for("weekly-column", tmp_path).exists()
+        assert _payload(tmp_path) is None
+        [record] = _records(tmp_path)
+        assert record["status"] == "unverified" and "email_file" not in record
 
     def test_the_failure_record_keeps_the_errors_and_the_rejected_draft(self, tmp_path):
         generate = Generate(BAD)
@@ -203,6 +221,79 @@ class TestUnverified:
         old.write_text("<html>last week</html>")
         _run(tmp_path, FED_NEWS, Generate(BAD), max_attempts=1)
         assert old.read_text() == "<html>last week</html>"
+
+
+class TestDraftPathAcrossRuns:
+    """The draft path pairs the email with the newest run record, never the newest file."""
+
+    def _verified(self, tmp_path, day, title):
+        draft = GOOD.replace("The Fed, again", title)
+        retrieve = Retrieve()
+        return runner.run(FED_NEWS, _positions(), embed=fake_embed, retrieve=retrieve,
+                          generate=Generate(draft), article_text=lambda slug: BODY,
+                          today=day, email_dir=tmp_path / "emails")
+
+    def test_a_failed_week_after_a_verified_one_offers_nothing(self, tmp_path):
+        self._verified(tmp_path, date(2026, 12, 12), "Last week")
+        _run(tmp_path, FED_NEWS, Generate(BAD), max_attempts=1)
+        assert _payload(tmp_path) is None
+
+    def test_a_quiet_week_after_a_verified_one_offers_nothing(self, tmp_path):
+        self._verified(tmp_path, date(2026, 12, 12), "Last week")
+        _run(tmp_path, QUIET_NEWS, Generate(GOOD))
+        assert _payload(tmp_path) is None
+
+    def test_a_feed_outage_after_a_verified_week_offers_nothing(self, tmp_path):
+        self._verified(tmp_path, date(2026, 12, 12), "Last week")
+        _run(tmp_path, [], Generate(GOOD))
+        assert _payload(tmp_path) is None
+
+    def test_a_same_day_failed_rerun_withdraws_the_column(self, tmp_path):
+        self._verified(tmp_path, TODAY, "Earlier today")
+        _run(tmp_path, FED_NEWS, Generate(BAD), max_attempts=1)
+        assert _payload(tmp_path) is None
+
+    def test_a_backfill_is_paired_with_its_own_subject(self, tmp_path):
+        # Newest by filename (12-19) is not the newest run (the 12-05 backfill). The subject
+        # line and the body must come from the same run.
+        self._verified(tmp_path, TODAY, "This week")
+        self._verified(tmp_path, date(2026, 12, 5), "Backfill")
+        payload = _payload(tmp_path)
+        assert payload["email_file"] == "weekly_column_2026-12-05.html"
+        assert payload["subject"] == "The weekly column — Backfill"
+        assert "Backfill" in payload["html_body"]
+
+    def test_a_record_naming_a_missing_file_offers_nothing(self, tmp_path):
+        outcome = self._verified(tmp_path, TODAY, "Gone")
+        outcome.paths[0].unlink()
+        assert _payload(tmp_path) is None
+
+    def _hand_record(self, tmp_path, **record):
+        with open(log_path_for("weekly-column", tmp_path), "a") as f:
+            f.write(json.dumps(record) + "\n")
+
+    def test_a_record_must_say_verified_even_if_it_names_a_file(self, tmp_path):
+        # Fail closed on a hand-edited or older record: naming a file is not enough.
+        outcome = self._verified(tmp_path, TODAY, "Fine")
+        self._hand_record(tmp_path, status="unverified", email_file=str(outcome.paths[0]))
+        assert _payload(tmp_path) is None
+
+    def test_a_record_naming_a_non_email_file_offers_nothing(self, tmp_path):
+        # The failure record sits in the same directory; it must never be drafted as an email.
+        _run(tmp_path, FED_NEWS, Generate(BAD), max_attempts=1)
+        failed = tmp_path / "emails" / "failed_weekly_column_2026-12-19.json"
+        self._hand_record(tmp_path, status="verified", email_file=str(failed))
+        assert _payload(tmp_path) is None
+
+    def test_a_record_naming_a_file_elsewhere_offers_nothing(self, tmp_path):
+        # Another --email-dir under the same parent shares the log; its file is not ours.
+        other = tmp_path / "elsewhere"
+        runner.run(FED_NEWS, _positions(), embed=fake_embed, retrieve=Retrieve(),
+                   generate=Generate(GOOD), article_text=lambda slug: BODY, today=TODAY,
+                   email_dir=other)
+        (tmp_path / "emails").mkdir()
+        (tmp_path / "emails" / "weekly_column_2026-12-19.html").write_text("<html>x</html>")
+        assert _payload(tmp_path) is None
 
 
 class TestDeliveryKind:
@@ -262,10 +353,21 @@ class TestCli:
         assert "nothing this week" in capsys.readouterr().out
         assert _files(tmp_path) == []
 
-    def test_an_unverified_column_exits_one(self, tmp_path, live):
+    def test_an_unverified_column_exits_three(self, tmp_path, live):
         live[1].drafts = [BAD]
-        assert runner.main(self._argv(tmp_path, "--max-attempts", "1")) == 1
+        assert runner.main(self._argv(tmp_path, "--max-attempts", "1")) == 3
         assert _files(tmp_path) == ["failed_weekly_column_2026-12-19.json"]
+
+    def test_a_quiet_week_never_builds_the_compose_seams(self, tmp_path, live, monkeypatch):
+        # Retrieval loads the embeddings export and generation opens a conductor client. A
+        # quiet week needs neither, so a missing export must not turn exit 0 into a crash.
+        def boom():
+            raise AssertionError("built a seam a quiet week does not use")
+
+        live[0]["headlines"] = QUIET_NEWS
+        for name in ("_live_retrieve", "_live_generate", "_live_article_text"):
+            monkeypatch.setattr(runner, name, boom)
+        assert runner.main(self._argv(tmp_path)) == 0
 
     def test_dry_run_prints_the_prompt_and_never_composes(self, tmp_path, live, capsys):
         assert runner.main(self._argv(tmp_path, "--dry-run")) == 0
