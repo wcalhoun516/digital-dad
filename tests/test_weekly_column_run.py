@@ -265,7 +265,7 @@ class TestDraftPathAcrossRuns:
 
     def test_a_record_naming_a_missing_file_offers_nothing(self, tmp_path):
         outcome = self._verified(tmp_path, TODAY, "Gone")
-        outcome.paths[0].unlink()
+        outcome.paths[0].rename(tmp_path / "moved-away.html")
         assert _payload(tmp_path) is None
 
     def _hand_record(self, tmp_path, **record):
