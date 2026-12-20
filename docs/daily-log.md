@@ -2041,3 +2041,17 @@ Format:
   date untested, non-list `.json`, `#`-led headlines, feed outage read as a quiet week), all
   fixed. Each fix has a test that failed first, or a mutation that test catches. #137 is
   still with the owner (`needs-owner`).
+
+### 2026-12-20 — family — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/140
+- Source: roadmap:#45
+- Summary: Weekly column runner (`analysis/weekly_column_run.py`, `make weekly-column`). It
+  chains select → pack → `compose_verified` → render. Nothing this week exits 0 and writes
+  nothing. Unverified exits 1 and writes a failure record, with nothing rendered or logged.
+  Verified writes `weekly_column_<date>.{html,json}` plus a delivery-log record. No headlines
+  exits 2. `weekly-column` is a delivery kind, and `make send-weekly-column` is the D9 dry run.
+  The first live end-to-end run (scratch data copies, T2) verified on its first draft in 73 s:
+  `china-economy` for the China exports headline. Retrieving on the headline alone pulled in
+  three off-topic oil/inflation sources (#56 follow-up). Mutation pass: 11/11 killed. Category
+  choice: no plans or pins; the last 7 entries had no training/family/dashboard/scraper work;
+  training's P1 #62 is gated (`retrain-check`: not due, +11k of 25k tokens), so family #45.

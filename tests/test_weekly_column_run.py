@@ -115,7 +115,8 @@ class TestVerified:
     def test_writes_the_email_and_its_record(self, tmp_path):
         outcome, _ = _run(tmp_path, FED_NEWS, Generate(GOOD))
         assert outcome.status == "verified" and outcome.exit_code == 0
-        assert _files(tmp_path) == ["weekly_column_2026-12-19.html", "weekly_column_2026-12-19.json"]
+        assert _files(tmp_path) == [
+            "weekly_column_2026-12-19.html", "weekly_column_2026-12-19.json"]
 
     def test_the_email_is_the_rendered_verified_column(self, tmp_path):
         _run(tmp_path, FED_NEWS, Generate(GOOD))
