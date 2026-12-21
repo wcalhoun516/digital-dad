@@ -42,10 +42,11 @@ import re
 
 from .adjudicate import VALID_VERDICTS
 from .citation_gate import verify
+from .subject import load_subject
 from .year_in_review import _TALLY_PHRASE, _VERDICT_COLOR, ADJUDICATED_VERDICTS, _join_clauses
 
 # The archive's subject. A parameter everywhere it matters; this is only the default.
-DEFAULT_AUTHOR = "Dr. George Calhoun"
+DEFAULT_AUTHOR = load_subject().name  # the subject file, roadmap #67
 
 
 DEFAULT_MAX_CLAIMS = 6
