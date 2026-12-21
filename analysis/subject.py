@@ -5,30 +5,37 @@ Forbes contributor who writes about …") read these fields instead of hard-codi
 second subject is a new file under ``subjects/``, not a code edit (``goals.md`` § *Assume a
 second subject*).
 
-The file is small JSON with exactly four keys:
+The file is small JSON with four required keys and one optional key:
 
 ``name``    how prompts name the author ("Dr. George Calhoun")
 ``outlet``  where the writing appeared ("Forbes"), used as "a Forbes article"
 ``role``    a noun phrase for who they are ("a prolific Forbes contributor")
 ``topics``  what they write about, joined in plain English after "who writes about"
+``entity_aliases``  optional; the curated synonym groups ``entity_aliases.canonicalize``
+            applies, as ``[{"canonical", "variants", "note"?}]``. Which surnames are
+            unambiguous ("Powell" means Jerome Powell) depends on whose corpus this is.
 
 Unknown or missing keys and blank values raise ``ValueError``. A typo must fail loud rather
 than quietly render a prompt with a hole in it. Pure and offline (stdlib only).
 
-Still not covered: the prompts' pronouns ("he", "his") and the entity alias map.
+Still not covered: the prompts' pronouns ("he", "his").
 """
 
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
+from types import MappingProxyType
 
 SUBJECTS_DIR = Path(__file__).resolve().parent.parent / "subjects"
 DEFAULT_SUBJECT_FILE = SUBJECTS_DIR / "george-calhoun.json"
 
 _TEXT_KEYS = ("name", "outlet", "role")
 _KEYS = (*_TEXT_KEYS, "topics")
+_OPTIONAL_KEYS = ("entity_aliases",)
+_ALIAS_GROUP_KEYS = {"canonical", "variants", "note"}
 
 
 @dataclass(frozen=True)
@@ -37,6 +44,8 @@ class Subject:
     outlet: str
     role: str
     topics: tuple[str, ...]
+    # Lowercased surface form -> canonical display name (read-only).
+    aliases: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
 
     @property
     def description(self) -> str:
@@ -71,9 +80,11 @@ def load_subject(path: Path | str | None = None) -> Subject:
     if not isinstance(data, dict):
         raise ValueError(f"{path}: a subject profile is a JSON object")
 
-    unknown = sorted(set(data) - set(_KEYS))
+    unknown = sorted(set(data) - set(_KEYS) - set(_OPTIONAL_KEYS))
     if unknown:
-        raise ValueError(f"{path}: unknown key(s) {unknown}; expected {list(_KEYS)}")
+        raise ValueError(
+            f"{path}: unknown key(s) {unknown}; expected {list(_KEYS + _OPTIONAL_KEYS)}"
+        )
     missing = [k for k in _KEYS if k not in data]
     if missing:
         raise ValueError(f"{path}: missing key(s) {missing}")
@@ -94,4 +105,37 @@ def load_subject(path: Path | str | None = None) -> Subject:
         outlet=data["outlet"],
         role=data["role"],
         topics=tuple(topics),
+        aliases=MappingProxyType(_alias_map(path, data.get("entity_aliases", []))),
     )
+
+
+def _alias_map(path: Path, groups) -> dict[str, str]:
+    """Flatten ``[{"canonical", "variants", "note"?}]`` into ``{variant.lower(): canonical}``."""
+    where = f"{path}: 'entity_aliases'"
+    if not isinstance(groups, list):
+        raise ValueError(f"{where} must be a list of alias groups")
+    aliases: dict[str, str] = {}
+    for i, group in enumerate(groups):
+        if not isinstance(group, dict):
+            raise ValueError(f"{where}[{i}] must be an object")
+        unknown = sorted(set(group) - _ALIAS_GROUP_KEYS)
+        if unknown:
+            raise ValueError(f"{where}[{i}]: unknown key(s) {unknown}")
+        canonical = group.get("canonical")
+        if not isinstance(canonical, str) or not canonical.strip():
+            raise ValueError(f"{where}[{i}]: 'canonical' must be a non-blank string")
+        variants = group.get("variants")
+        if not isinstance(variants, list) or not variants or not all(
+            isinstance(v, str) and v.strip() for v in variants
+        ):
+            raise ValueError(f"{where}[{i}]: 'variants' must be a non-empty list of strings")
+        if not isinstance(group.get("note", ""), str):
+            raise ValueError(f"{where}[{i}]: 'note' must be a string")
+        for variant in variants:
+            key = variant.lower()
+            if key in aliases:
+                raise ValueError(
+                    f"{where}: {key!r} is claimed by both {aliases[key]!r} and {canonical!r}"
+                )
+            aliases[key] = canonical
+    return aliases

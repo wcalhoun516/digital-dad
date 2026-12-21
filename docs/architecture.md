@@ -166,16 +166,18 @@ corpus_composition`, then the six **derived builders** (below).
 
 **Subject profile** (`subject.py`, roadmap #67): who the archive is about is data, not prompt
 literals. `load_subject(path=None) -> Subject` reads `subjects/george-calhoun.json` by default.
-It has exactly four keys, `name`, `outlet`, `role` and `topics`. A missing, unknown or blank key
-raises `ValueError`, so a typo can't render a prompt with a hole in it. The prompts that named
-him now render from it: `psychoprofile.map_header` / `reduce_prompt` / `profile_md_head`,
-`predictions.extract_prompt` / `verdict_prompt`, and `weekly_column.DEFAULT_AUTHOR`. For the
-committed profile they render **byte-identical** to the literals they replaced.
+It has four required keys, `name`, `outlet`, `role` and `topics`, and an optional
+`entity_aliases` list of `{canonical, variants, note}` groups. A missing, unknown or blank key
+raises `ValueError`, so a typo can't render a prompt with a hole in it. The same goes for a
+variant claimed by two canonicals. The prompts that named him now render from it:
+`psychoprofile.map_header` / `reduce_prompt` / `profile_md_head`,
+`predictions.extract_prompt` / `verdict_prompt`, and `weekly_column.DEFAULT_AUTHOR`.
+`entity_aliases.ALIASES` is the file's alias groups, flattened. For the committed profile
+everything is **byte-identical** to the literals it replaced, including the alias dict.
 `tests/test_subject.py` pins sha256 values captured on `main` before the change. The corpus
 fingerprint never sees prompt text, so an edit that changed a prompt would not trigger a re-run
 of the outputs built from the old one. A second subject
-is a new file under `subjects/`. Still literal: the prompts' pronouns ("he", "his") and the
-curated `entity_aliases.ALIASES` map.
+is a new file under `subjects/`. Still literal: the prompts' pronouns ("he", "his").
 
 **Corpus fingerprinting** (`__main__.py`): an MD5 over all article slugs + content_hashes.
 Each completed module appends a line to `data/analysis/runs.jsonl` with the fingerprint it

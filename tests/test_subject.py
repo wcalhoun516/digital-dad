@@ -182,3 +182,79 @@ def test_default_file_is_the_committed_calhoun_profile():
     subject = load_subject()
     assert subject.name == "Dr. George Calhoun"
     assert subject.outlet == "Forbes"
+
+
+# ---------------------------------------------------------------------------
+# Entity aliases: the curated synonym table is per-subject data too
+# ---------------------------------------------------------------------------
+
+# entity_aliases.ALIASES as it was on main at 318d08c, copied by hand.
+MAIN_ALIASES = {
+    "fed": "Federal Reserve",
+    "federal reserve": "Federal Reserve",
+    "treasury": "Treasury",
+    "treasurys": "Treasury",
+    "covid": "Covid",
+    "covid-19": "Covid",
+    "covid19": "Covid",
+    "powell": "Jerome Powell",
+    "jerome powell": "Jerome Powell",
+    "ma": "Jack Ma",
+    "jack ma": "Jack Ma",
+    "bls": "Bureau of Labor Statistics",
+    "bureau of labor statistics": "Bureau of Labor Statistics",
+    "ecb": "European Central Bank",
+    "european central bank": "European Central Bank",
+}
+
+
+def test_default_subject_alias_map_is_identical_to_main():
+    from analysis import entity_aliases as ea
+
+    assert dict(load_subject().aliases) == MAIN_ALIASES
+    assert dict(ea.ALIASES) == MAIN_ALIASES
+
+
+def test_aliases_are_optional(tmp_path):
+    assert dict(load_subject(_write(tmp_path, ADA)).aliases) == {}
+
+
+def test_alias_groups_flatten_to_lowercased_variants(tmp_path):
+    groups = [
+        {"canonical": "Port of Rotterdam", "variants": ["Rotterdam", "port of rotterdam"],
+         "note": "the surname-style short form is unambiguous in her corpus"},
+        {"canonical": "Maersk", "variants": ["A.P. Moller-Maersk"]},
+    ]
+    subject = load_subject(_write(tmp_path, {**ADA, "entity_aliases": groups}))
+    assert dict(subject.aliases) == {
+        "rotterdam": "Port of Rotterdam",
+        "port of rotterdam": "Port of Rotterdam",
+        "a.p. moller-maersk": "Maersk",
+    }
+
+
+@pytest.mark.parametrize(
+    "groups",
+    [
+        {"fed": "Federal Reserve"},  # not a list of groups
+        [{"variants": ["fed"]}],  # no canonical
+        [{"canonical": " ", "variants": ["fed"]}],  # blank canonical
+        [{"canonical": "Federal Reserve"}],  # no variants
+        [{"canonical": "Federal Reserve", "variants": []}],  # empty variants
+        [{"canonical": "Federal Reserve", "variants": [""]}],  # blank variant
+        [{"canonical": "Federal Reserve", "variants": ["fed"], "nots": "typo"}],
+        [{"canonical": "Federal Reserve", "variants": ["fed"], "note": 3}],
+    ],
+)
+def test_malformed_alias_groups_fail_loud(tmp_path, groups):
+    with pytest.raises(ValueError, match="entity_aliases"):
+        load_subject(_write(tmp_path, {**ADA, "entity_aliases": groups}))
+
+
+def test_a_variant_claimed_by_two_canonicals_fails_loud(tmp_path):
+    groups = [
+        {"canonical": "Jack Ma", "variants": ["Ma"]},
+        {"canonical": "Yo-Yo Ma", "variants": ["ma"]},
+    ]
+    with pytest.raises(ValueError, match="'ma'"):
+        load_subject(_write(tmp_path, {**ADA, "entity_aliases": groups}))

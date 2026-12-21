@@ -10,45 +10,26 @@ Two rules, applied in order (both pure/offline, stdlib only):
 1. **Strip a single leading "the"** (case-insensitive) — safe for org names like
    ``the New York Stock Exchange`` while leaving mid-name "the" (``Bank of the West``) alone.
 2. **Curated alias map** (:data:`ALIASES`, lowercased keys) — a small, corpus-specific,
-   owner-editable table of known synonyms for Dr. Calhoun's finance beat. Anything not in the
-   map passes through with only whitespace normalized and its original casing preserved.
+   owner-editable table of known synonyms for the subject's beat. Anything not in the map
+   passes through with only whitespace normalized and its original casing preserved.
 
-The map is deliberately conservative and hand-checked against the committed ``entity_graph.json``
+The map is per-subject data: the ``entity_aliases`` groups in the subject file
+(``subjects/george-calhoun.json``, loaded by :mod:`analysis.subject`, roadmap #67). It is
+deliberately conservative and hand-checked against the committed ``entity_graph.json``
 (``Powell`` → ``Jerome Powell`` and ``Ma`` → ``Jack Ma`` are corpus-specific: in this archive
-those surnames are unambiguous). Extend or trim it in one place; every consumer picks up the
+those surnames are unambiguous). Extend or trim it in that file; every consumer picks up the
 change on its next (offline) rebuild.
 """
 
 import re
 
-# Lowercased source spelling -> canonical display name. Applied *after* the leading-"the" strip,
-# so e.g. "The Federal Reserve" -> "Federal Reserve" -> "Federal Reserve" (identity here) and
-# "the Fed" -> "Fed" -> "Federal Reserve". Every canonical value must itself be a fixed point
-# (canonicalize(value) == value) — see test_alias_map_hygiene.
-ALIASES: dict[str, str] = {
-    # The Fed
-    "fed": "Federal Reserve",
-    "federal reserve": "Federal Reserve",
-    # Treasury (spaCy emits the plural "Treasurys" for Treasury securities/the department)
-    "treasury": "Treasury",
-    "treasurys": "Treasury",
-    # Covid casing / hyphenation
-    "covid": "Covid",
-    "covid-19": "Covid",
-    "covid19": "Covid",
-    # Fed chair — surname is unambiguous in this corpus
-    "powell": "Jerome Powell",
-    "jerome powell": "Jerome Powell",
-    # Alibaba/Ant founder — surname is unambiguous in this corpus
-    "ma": "Jack Ma",
-    "jack ma": "Jack Ma",
-    # Bureau of Labor Statistics (the CPI/jobs source he cites constantly)
-    "bls": "Bureau of Labor Statistics",
-    "bureau of labor statistics": "Bureau of Labor Statistics",
-    # European Central Bank
-    "ecb": "European Central Bank",
-    "european central bank": "European Central Bank",
-}
+from .subject import load_subject
+
+# Lowercased source spelling -> canonical display name, from the subject file. Applied *after*
+# the leading-"the" strip, so e.g. "The Federal Reserve" -> "Federal Reserve" -> "Federal
+# Reserve" (identity here) and "the Fed" -> "Fed" -> "Federal Reserve". Every canonical value
+# must itself be a fixed point (canonicalize(value) == value) — see test_alias_map_hygiene.
+ALIASES = load_subject().aliases
 
 _LEADING_THE = re.compile(r"^the\s+", re.IGNORECASE)
 # Trailing possessive: straight or curly apostrophe + optional s. The extractor's own
