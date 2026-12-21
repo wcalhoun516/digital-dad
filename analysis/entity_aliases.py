@@ -50,6 +50,20 @@ def _strip_possessive(name: str) -> str:
     return stripped if stripped else name
 
 
+def _surface(name: str) -> str:
+    """Everything :func:`canonicalize` does before the alias lookup."""
+    name = re.sub(r"\s+", " ", name or "").strip()
+    if not name:
+        return ""
+    name = _strip_possessive(name)
+    return _strip_leading_the(name).strip()
+
+
+def _lookup(name: str, aliases) -> str:
+    surface = _surface(name)
+    return aliases.get(surface.lower(), surface) if surface else ""
+
+
 def canonicalize(name: str) -> str:
     """Map an extracted entity surface form onto its canonical display name.
 
@@ -57,9 +71,29 @@ def canonicalize(name: str) -> str:
     curated :data:`ALIASES` table (case-insensitive). Unknown names pass through with original
     casing preserved. Blank input returns ``""``.
     """
-    name = re.sub(r"\s+", " ", name or "").strip()
-    if not name:
-        return ""
-    name = _strip_possessive(name)
-    name = _strip_leading_the(name).strip()
-    return ALIASES.get(name.lower(), name)
+    return _lookup(name, ALIASES)
+
+
+def check_aliases(aliases) -> None:
+    """Raise ``ValueError`` if an alias map can't work the way :func:`canonicalize` uses it.
+
+    A key that ``canonicalize`` would rewrite before the lookup (padding, a leading "the", a
+    possessive, doubled spaces) can never match. A canonical name must be a fixed point, or
+    the display name would itself be rewritten. ``test_alias_map_hygiene`` checks the
+    committed map; this checks whichever subject file is loaded, at import.
+    """
+    for key in aliases:
+        if _surface(key).lower() != key:
+            raise ValueError(
+                f"entity alias {key!r} can never match: canonicalize looks up "
+                f"{_surface(key).lower()!r}"
+            )
+    for canonical in set(aliases.values()):
+        if _lookup(canonical, aliases) != canonical:
+            raise ValueError(
+                f"entity alias canonical {canonical!r} is not a fixed point: it canonicalizes "
+                f"to {_lookup(canonical, aliases)!r}"
+            )
+
+
+check_aliases(ALIASES)

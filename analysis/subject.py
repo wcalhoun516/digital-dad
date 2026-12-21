@@ -15,6 +15,9 @@ The file is small JSON with four required keys and one optional key:
             applies, as ``[{"canonical", "variants", "note"?}]``. Which surnames are
             unambiguous ("Powell" means Jerome Powell) depends on whose corpus this is.
 
+``load_subject()`` reads ``$DIGITAL_DAD_SUBJECT`` when it is set (a path to another
+subject's file), else the committed Calhoun profile. An explicit ``path`` beats both.
+
 Unknown or missing keys and blank values raise ``ValueError``. A typo must fail loud rather
 than quietly render a prompt with a hole in it. Pure and offline (stdlib only).
 
@@ -24,6 +27,7 @@ Still not covered: the prompts' pronouns ("he", "his").
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -31,6 +35,7 @@ from types import MappingProxyType
 
 SUBJECTS_DIR = Path(__file__).resolve().parent.parent / "subjects"
 DEFAULT_SUBJECT_FILE = SUBJECTS_DIR / "george-calhoun.json"
+SUBJECT_ENV_VAR = "DIGITAL_DAD_SUBJECT"
 
 _TEXT_KEYS = ("name", "outlet", "role")
 _KEYS = (*_TEXT_KEYS, "topics")
@@ -72,8 +77,13 @@ def _join(items: tuple[str, ...]) -> str:
 
 
 def load_subject(path: Path | str | None = None) -> Subject:
-    """Read and validate a subject profile (default: the committed Calhoun profile)."""
-    path = Path(path) if path is not None else DEFAULT_SUBJECT_FILE
+    """Read and validate a subject profile.
+
+    *path*, else ``$DIGITAL_DAD_SUBJECT``, else the committed Calhoun profile.
+    """
+    if path is None:
+        path = os.environ.get(SUBJECT_ENV_VAR) or DEFAULT_SUBJECT_FILE
+    path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"subject profile not found: {path}")
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -133,7 +143,7 @@ def _alias_map(path: Path, groups) -> dict[str, str]:
             raise ValueError(f"{where}[{i}]: 'note' must be a string")
         for variant in variants:
             key = variant.lower()
-            if key in aliases:
+            if aliases.get(key, canonical) != canonical:
                 raise ValueError(
                     f"{where}: {key!r} is claimed by both {aliases[key]!r} and {canonical!r}"
                 )

@@ -258,3 +258,82 @@ def test_a_variant_claimed_by_two_canonicals_fails_loud(tmp_path):
     ]
     with pytest.raises(ValueError, match="'ma'"):
         load_subject(_write(tmp_path, {**ADA, "entity_aliases": groups}))
+
+
+def test_a_variant_repeated_under_the_same_canonical_is_fine(tmp_path):
+    groups = [{"canonical": "Fed", "variants": ["fed", "Fed"]}]
+    subject = load_subject(_write(tmp_path, {**ADA, "entity_aliases": groups}))
+    assert dict(subject.aliases) == {"fed": "Fed"}
+
+
+# ---------------------------------------------------------------------------
+# Choosing the subject without a code edit
+# ---------------------------------------------------------------------------
+
+def test_env_var_selects_another_subject_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("DIGITAL_DAD_SUBJECT", str(_write(tmp_path, ADA)))
+    assert load_subject().name == "Prof. Ada Example"
+
+
+def test_explicit_path_beats_the_env_var(tmp_path, monkeypatch):
+    monkeypatch.setenv("DIGITAL_DAD_SUBJECT", str(tmp_path / "nobody.json"))
+    assert load_subject(_write(tmp_path, ADA)).name == "Prof. Ada Example"
+
+
+def test_env_var_naming_a_missing_file_fails_loud(tmp_path, monkeypatch):
+    monkeypatch.setenv("DIGITAL_DAD_SUBJECT", str(tmp_path / "nobody.json"))
+    with pytest.raises(FileNotFoundError, match="nobody.json"):
+        load_subject()
+
+
+# ---------------------------------------------------------------------------
+# Alias maps a second subject writes are checked against canonicalize itself
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "variant",
+    [" fed", "the fed", "fed's", "fed’s", "federal  reserve"],
+)
+def test_a_variant_canonicalize_can_never_look_up_fails_loud(variant):
+    from analysis import entity_aliases as ea
+
+    with pytest.raises(ValueError, match="can never match"):
+        ea.check_aliases({variant: "Federal Reserve"})
+
+
+def test_a_canonical_that_is_not_a_fixed_point_fails_loud():
+    from analysis import entity_aliases as ea
+
+    # canonicalize strips the leading "the", and nothing maps "federal reserve" back.
+    with pytest.raises(ValueError, match="The Federal Reserve"):
+        ea.check_aliases({"fed": "The Federal Reserve"})
+
+
+def test_a_canonical_that_is_itself_an_alias_elsewhere_fails_loud():
+    from analysis import entity_aliases as ea
+
+    # "Fed" canonicalizes on to "Federal Reserve", so "Fed" is not a fixed point.
+    with pytest.raises(ValueError, match="'Fed'"):
+        ea.check_aliases({"fed": "Federal Reserve", "f.e.d.": "Fed"})
+
+
+def test_the_committed_alias_map_passes_the_check():
+    from analysis import entity_aliases as ea
+
+    ea.check_aliases(MAIN_ALIASES)  # no raise
+
+
+def test_a_bad_alias_map_in_the_chosen_subject_fails_at_import(tmp_path, monkeypatch):
+    import importlib
+
+    from analysis import entity_aliases as ea
+
+    bad = {**ADA, "entity_aliases": [{"canonical": "The Federal Reserve", "variants": ["fed"]}]}
+    monkeypatch.setenv("DIGITAL_DAD_SUBJECT", str(_write(tmp_path, bad)))
+    try:
+        with pytest.raises(ValueError, match="fixed point"):
+            importlib.reload(ea)
+    finally:
+        monkeypatch.delenv("DIGITAL_DAD_SUBJECT")
+        importlib.reload(ea)  # back to the committed profile for every later test
+    assert dict(ea.ALIASES) == MAIN_ALIASES
