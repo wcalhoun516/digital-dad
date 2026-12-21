@@ -26,6 +26,7 @@ from datetime import date, datetime, timezone
 
 from .conductor import PrivateContentError, assert_remote_allowed
 from .llm_batching import extract_json
+from .subject import Subject, load_subject
 from .utils import (
     DATA_DIR,
     clean_text,
@@ -37,10 +38,12 @@ from .utils import (
 
 CONDUCTOR_URL = "http://127.0.0.1:8080/v1"
 
-# subject: see roadmap #67 — the name is hard-coded in EXTRACT_PROMPT and VERDICT_PROMPT.
+# Who made the predictions comes from the subject file (roadmap #67), not from literals here.
+SUBJECT = load_subject()
+
 # Material first, task last (plan 2026-12-01): if a window truncates, it drops the oldest
 # tokens, and those should be article text, not the instructions.
-EXTRACT_PROMPT = """You are analyzing a Forbes article by Dr. George Calhoun. The article comes first; your instructions follow it.
+EXTRACT_PROMPT = """You are analyzing {a_outlet} article by {author}. The article comes first; your instructions follow it.
 
 ---
 ARTICLE TITLE: {title}
@@ -72,7 +75,7 @@ If an article contains NO falsifiable predictions, return an empty array [].
 
 Return ONLY a JSON array. No commentary, no markdown fences."""
 
-VERDICT_PROMPT = """You are auditing predictions made by Dr. George Calhoun in Forbes articles. The predictions come first; your instructions follow them.
+VERDICT_PROMPT = """You are auditing predictions made by {author} in {outlet} articles. The predictions come first; your instructions follow them.
 
 Current date: {current_date}
 
@@ -99,6 +102,23 @@ For each prediction, output a JSON object with:
 - "verdict_confidence": "low", "medium", or "high" — how confident you are in this assessment
 
 Return ONLY a JSON array with one object per prediction, in order. No prose before or after it."""
+
+
+def extract_prompt(subject: Subject, *, title: str, date: str, body: str) -> str:
+    """The per-article prediction-extraction prompt for *subject*."""
+    return EXTRACT_PROMPT.format(
+        a_outlet=subject.a_outlet, author=subject.name, title=title, date=date, body=body
+    )
+
+
+def verdict_prompt(subject: Subject, *, current_date: str, predictions: str) -> str:
+    """The verdict (audit) prompt for a batch of *subject*'s predictions."""
+    return VERDICT_PROMPT.format(
+        author=subject.name,
+        outlet=subject.outlet,
+        current_date=current_date,
+        predictions=predictions,
+    )
 
 
 def _get_client():
@@ -169,7 +189,8 @@ def _extract_predictions(client, article: dict, tier: int = 2) -> list[dict]:
     if len(words) > 3000:
         body = " ".join(words[:3000]) + "..."
 
-    prompt = EXTRACT_PROMPT.format(
+    prompt = extract_prompt(
+        SUBJECT,
         title=article.get("title", "Untitled"),
         date=article.get("date", "unknown"),
         body=body,
@@ -265,7 +286,7 @@ def _judge_batch(client, batch: list[dict], today: date, tier: int) -> int:
         indent=2,
         ensure_ascii=False,
     )
-    prompt = VERDICT_PROMPT.format(current_date=today.isoformat(), predictions=claims_text)
+    prompt = verdict_prompt(SUBJECT, current_date=today.isoformat(), predictions=claims_text)
     try:
         text = _call(
             client,

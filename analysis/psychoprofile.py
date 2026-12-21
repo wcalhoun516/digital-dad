@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 
 from .conductor import assert_remote_allowed
 from .llm_batching import estimate_tokens, extract_json, pack
+from .subject import Subject, load_subject
 from .utils import (
     ANALYSIS_DIR,
     DATA_DIR,
@@ -30,10 +31,12 @@ from .utils import (
 CONDUCTOR_URL = "http://127.0.0.1:8080/v1"
 RUNS_LOG = DATA_DIR / "analysis" / "runs.jsonl"
 
-# subject: see roadmap #67 — the subject's name is hard-coded in MAP_HEADER and REDUCE_PROMPT.
+# Who the profile is about comes from the subject file (roadmap #67), not from literals here.
+SUBJECT = load_subject()
+
 # The map prompt is header → articles → task. The task comes *last* so that if a window
 # truncates (Ollama drops the oldest tokens), it cuts material, never the instructions.
-MAP_HEADER = """You are analyzing the writing of Dr. George Calhoun, a prolific Forbes contributor who writes about telecommunications, technology policy, ESG/sustainability, nuclear energy, and economic forces. The articles come first; your instructions follow them.
+MAP_HEADER_TEMPLATE = """You are analyzing the writing of {author}, {author_description}. The articles come first; your instructions follow them.
 
 ---
 ARTICLES:
@@ -52,8 +55,7 @@ TASK: Analyze each of the {count} article(s) above. For each article, extract:
 
 Respond with ONLY a JSON array containing exactly {count} object(s), one per article, in order. Each object has the keys "title", "concerns", "argumentative_style", "rhetorical_devices", "values", "emotional_register". Do not summarize the articles, and write no prose before or after the array."""
 
-# subject: see roadmap #67
-REDUCE_PROMPT = """You are synthesizing a comprehensive intellectual and psychological profile of Dr. George Calhoun, based on detailed analyses of {count} Forbes articles he wrote between {date_range}.
+REDUCE_PROMPT = """You are synthesizing a comprehensive intellectual and psychological profile of {author}, based on detailed analyses of {count} {outlet} articles he wrote between {date_range}.
 
 Below are per-article analyses. Synthesize them into a rich, nuanced profile covering:
 
@@ -88,6 +90,35 @@ Also provide a structured assessment with numerical scores (1-10) for these dime
 ---
 PER-ARTICLE ANALYSES:
 {analyses}"""
+
+
+def map_header(subject: Subject) -> str:
+    """The map prompt's opening, naming *subject*."""
+    return MAP_HEADER_TEMPLATE.format(
+        author=subject.name, author_description=subject.description
+    )
+
+
+def reduce_prompt(subject: Subject, *, count: int, date_range: str, analyses: str) -> str:
+    """The reduce (synthesis) prompt for *subject*."""
+    return REDUCE_PROMPT.format(
+        author=subject.name,
+        outlet=subject.outlet,
+        count=count,
+        date_range=date_range,
+        analyses=analyses,
+    )
+
+
+def profile_md_head(subject: Subject, *, count: int, date_range: str) -> str:
+    """The title and provenance line of ``psychoprofile.md``."""
+    return (
+        f"# Psychoanalytic Author Profile: {subject.name}\n\n"
+        f"*Based on analysis of {count} {subject.outlet} articles ({date_range})*\n\n"
+    )
+
+
+MAP_HEADER = map_header(SUBJECT)
 
 
 # ---------------------------------------------------------------------------
@@ -227,7 +258,7 @@ def estimate_cost(articles: list[dict]) -> dict:
     total_input_chars = sum(len(_map_prompt(b)) for b in batches)
     input_tokens = total_input_chars / 4
     output_tokens = len(batches) * 2000
-    reduce_input = output_tokens + len(REDUCE_PROMPT)
+    reduce_input = output_tokens + len(reduce_prompt(SUBJECT, count=0, date_range="", analyses=""))
     reduce_output = 4000
     total_input = input_tokens + reduce_input
     total_output = output_tokens + reduce_output
@@ -359,13 +390,11 @@ def run(
     if len(analyses_text) > 150_000:
         analyses_text = analyses_text[:150_000] + "\n... (truncated)"
 
-    reduce_prompt = REDUCE_PROMPT.format(
-        count=len(articles),
-        date_range=date_range,
-        analyses=analyses_text,
+    reduce_text = reduce_prompt(
+        SUBJECT, count=len(articles), date_range=date_range, analyses=analyses_text
     )
 
-    profile_text, in_tok, out_tok = call(reduce_prompt, 8192)
+    profile_text, in_tok, out_tok = call(reduce_text, 8192)
     total_input_tokens += in_tok
     total_output_tokens += out_tok
     total_cost = (total_input_tokens * 3 + total_output_tokens * 15) / 1_000_000
@@ -422,8 +451,7 @@ def run(
 
     # Save readable markdown
     md_path = ANALYSIS_DIR / "psychoprofile.md"
-    md_content = "# Psychoanalytic Author Profile: Dr. George Calhoun\n\n"
-    md_content += f"*Based on analysis of {len(articles)} Forbes articles ({date_range})*\n\n"
+    md_content = profile_md_head(SUBJECT, count=len(articles), date_range=date_range)
     md_content += f"*Model: {model_used_str} via {router}*\n\n---\n\n"
     md_content += profile_text
     if dimensions:

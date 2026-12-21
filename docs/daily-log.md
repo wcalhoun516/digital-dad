@@ -2058,3 +2058,21 @@ Format:
   three off-topic oil/inflation sources (#56 follow-up). Mutation pass: 18/18 killed. Category
   choice: no plans or pins; the last 7 entries had no training/family/dashboard/scraper work;
   training's P1 #62 is gated (`retrain-check`: not due, +11k of 25k tokens), so family #45.
+
+### 2026-12-21 — docs — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/141
+- Source: roadmap:#67
+- Summary: Subject profile, not literals. New `subjects/george-calhoun.json` (name, outlet,
+  role, topics, entity alias groups) and `analysis/subject.py` (`load_subject`, fails loud on
+  missing, unknown or blank keys; `$DIGITAL_DAD_SUBJECT` picks another file). The psychoprofile
+  map/reduce prompts and `.md` heading, the predictions extract/verdict prompts,
+  `weekly_column.DEFAULT_AUTHOR` and `entity_aliases.ALIASES` read it. For Dad, every prompt
+  is byte-identical to `main`: sha256 values were captured before any code changed and are
+  pinned in `tests/test_subject.py`. The alias dict equals main's literal. A second subject
+  renders with no Calhoun or Forbes. A fresh-context review confirmed identity by diffing old
+  against new renders. It found three gaps (no way to choose another subject, unreachable
+  variants or non-fixed-point canonicals loading silently, and same-canonical duplicates
+  rejected), all fixed with tests that failed first. Mutation pass: every mutant killed, the
+  last after its import-time test was added. Still literal: pronouns ("he", "his"). Category
+  choice: no plans or pins; scraper and dashboard have no items; docs was last really worked
+  on 09-23 (training on 10-02), and training's P1 #62 stays gated.

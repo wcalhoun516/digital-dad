@@ -4,6 +4,21 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-21
+
+- **Subject profile, not literals** (roadmap #67). Who the archive is about now lives in a
+  per-subject data file, `subjects/george-calhoun.json` (name, outlet, role, topics, and the
+  curated entity alias groups). The new `analysis/subject.py` loads it and fails loud on a
+  missing, unknown or blank key. The psychoprofile map/reduce prompts and profile heading,
+  the predictions extract/verdict prompts, `weekly_column.DEFAULT_AUTHOR` and
+  `entity_aliases.ALIASES` all read it. **Nothing changes for Dad**: every prompt is
+  byte-identical to `main`, which `tests/test_subject.py` checks with sha256 values captured
+  before the change, and the alias map equals the old dict. A second subject is a new file,
+  selected with `DIGITAL_DAD_SUBJECT`, and its prompts contain no Calhoun or Forbes. Its
+  alias groups are checked at import against `canonicalize` itself, so a variant that could
+  never match or a canonical that isn't a fixed point fails loud. Still literal: the prompts'
+  pronouns ("he", "his").
+
 ## 2026-12-20
 
 - **Weekly column runner** (roadmap #45). New `analysis/weekly_column_run.py` chains subject

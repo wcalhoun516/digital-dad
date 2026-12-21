@@ -1,0 +1,48 @@
+{
+  "name": "Dr. George Calhoun",
+  "outlet": "Forbes",
+  "role": "a prolific Forbes contributor",
+  "topics": [
+    "telecommunications",
+    "technology policy",
+    "ESG/sustainability",
+    "nuclear energy",
+    "economic forces"
+  ],
+  "entity_aliases": [
+    {
+      "canonical": "Federal Reserve",
+      "variants": ["fed", "federal reserve"],
+      "note": "The Fed"
+    },
+    {
+      "canonical": "Treasury",
+      "variants": ["treasury", "treasurys"],
+      "note": "spaCy emits the plural \"Treasurys\" for Treasury securities/the department"
+    },
+    {
+      "canonical": "Covid",
+      "variants": ["covid", "covid-19", "covid19"],
+      "note": "Covid casing / hyphenation"
+    },
+    {
+      "canonical": "Jerome Powell",
+      "variants": ["powell", "jerome powell"],
+      "note": "Fed chair; the surname is unambiguous in this corpus"
+    },
+    {
+      "canonical": "Jack Ma",
+      "variants": ["ma", "jack ma"],
+      "note": "Alibaba/Ant founder; the surname is unambiguous in this corpus"
+    },
+    {
+      "canonical": "Bureau of Labor Statistics",
+      "variants": ["bls", "bureau of labor statistics"],
+      "note": "the CPI/jobs source he cites constantly"
+    },
+    {
+      "canonical": "European Central Bank",
+      "variants": ["ecb", "european central bank"]
+    }
+  ]
+}
