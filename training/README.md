@@ -254,3 +254,38 @@ lora_parameters:
 > Not done here: the training run (owner GPU hours) and the measurement. A DAPT adapter on an
 > instruction-tuned base can erode instruction-following, so the voice eval needs a
 > `gemma-dapt` arm in `make voice-candidates` before any verdict — the next slice of #54.
+
+## Synthetic preference pairs — his passage vs a bland rewrite (roadmap #55)
+
+A different objective on the same tokens. `training/preference.py` turns each passage into a
+DPO/ORPO pair: `prompt` is the continue-passage shape (his opening sentence, no persona),
+`chosen` is his remainder, and `rejected` is a tier-1 rewrite of **that same remainder** in plain,
+neutral prose. Content is held fixed, so the only thing the pair can teach is voice.
+
+```bash
+make training                          # the split the pairs inherit (via dapt.load_split_bodies)
+make preference-prep ARGS=--dry-run    # count passages and cached rewrites; calls nothing
+make preference-prep ARGS="--limit 50" # at most 50 new rewrites, then filter + preflight + stage
+```
+
+Output: `data/finetune_run/preference/{train,valid}.jsonl`, records exactly
+`{"prompt", "chosen", "rejected"}`. Rewrites are cached in
+`data/finetune_run/preference_rewrites.jsonl`, keyed by `REWRITE_VERSION` and passage. A rerun is
+free, `--limit` builds the set across nights, and the filter re-runs on cached replies, so retuning
+it needs no new calls.
+
+A reply is refused when it is **empty**, outside **0.75–1.33×** his word count (**length**; one
+retry tells the model both counts), reuses over half his 6-grams (**copy**), or loses more than
+half his figures (**figures**: "4th" → "fourth" is tolerated). The preflight then refuses the
+whole set, writing nothing, unless the pair shape holds, no passage sits on both sides, both sides
+have pairs, and the **mean** rejected/chosen word ratio is 0.9–1.1. A rejected side that is
+systematically shorter teaches DPO "longer is better", not voice.
+
+**First live measurement (2026-12-22, 20 of 1,915 passages, `mistral-nemo:12b` via tier 1):**
+19.7 s per passage (17 of 20 needed the length retry), so a full build is about 10.5 h. Nine of
+20 replies became pairs (length 10, figures 1). The nine kept pairs still averaged **0.826**, so the
+preflight refused the set: the model writes short even when told the count. Tune
+`REWRITE_PROMPT`'s length control first (bump `REWRITE_VERSION`), and only then spend the hours.
+
+> Not done here: the full rewrite run (≈10 h of local T2/T1 time; owner-scheduled or nightly
+> `--limit`), and the DPO/ORPO training run and its `voice_eval` arm (owner GPU hours).

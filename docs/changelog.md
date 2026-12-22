@@ -4,6 +4,22 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-22
+
+- **Synthetic preference pairs** (roadmap #55, first slice). New `training/preference.py` and
+  `make preference-prep` build DPO/ORPO pairs, `{"prompt", "chosen", "rejected"}`. The prompt
+  is his opening sentence in the continue-passage shape, with no persona. `chosen` is his
+  remainder, and `rejected` is a tier-1 bland rewrite of that same remainder, so a pair differs
+  in voice, not content. Replies are refused when they are empty, outside 0.75–1.33× his word
+  count (one retry gives the model both counts), near-copies (over half his 6-grams), or missing
+  most of his figures. The preflight refuses a set whose mean length ratio leaves 0.9–1.1,
+  because DPO would learn length instead of voice. Rewrites are cached by prompt version, so
+  reruns are free and `--limit` spreads the build across nights. The cleaned-body + article
+  split moved into `dapt.load_split_bodies`, so the instruction, DAPT and preference sets share
+  one split; the DAPT staging is byte-identical. First live run: 20 of 1,915 passages, 19.7 s
+  each, 9 kept, mean ratio 0.826. The gate refused it, so the rewrite prompt's length control
+  is the next step before the ~10 h full build.
+
 ## 2026-12-21
 
 - **Subject profile, not literals** (roadmap #67). Who the archive is about now lives in a
