@@ -116,6 +116,7 @@ def passages_for(
 # --- reply cleaning and the filter ---------------------------------------------------------
 
 _PREAMBLE = re.compile(r"^(sure|certainly|okay|ok|here(?: is|'s| are)|rewritten|rewrite)\b", re.I)
+_HEADING = re.compile(r"^\s*(#{1,6}\s+\S.*|\*\*[^*]+\*\*)\s*$")  # a title it was told not to add
 _QUOTES = {'"': '"', "“": "”", "'": "'"}
 
 
@@ -124,7 +125,14 @@ def clean_reply(reply: str) -> str:
     lines = [ln for ln in (reply or "").strip().splitlines() if not ln.strip().startswith("```")]
     while lines and (
         not lines[0].strip()
-        or (len(lines[0]) < 100 and (lines[0].rstrip().endswith(":") or _PREAMBLE.match(lines[0])))
+        or (
+            len(lines[0]) < 100
+            and (
+                lines[0].rstrip().endswith(":")
+                or _PREAMBLE.match(lines[0])
+                or _HEADING.match(lines[0])
+            )
+        )
     ):
         lines.pop(0)
     paras = [p.strip() for p in re.split(r"\n\s*\n", "\n".join(lines)) if p.strip()]
@@ -261,11 +269,12 @@ def build_pairs(split: dict, chat, cache: RewriteCache, limit: int | None = None
             n_uncached += 1
             continue
         models[entry.get("model") or "?"] += 1
-        reason = reject_reason(stub["chosen"], entry["rejected"])
+        rejected = clean_reply(entry["rejected"])  # a cleaner fix reaches old entries too
+        reason = reject_reason(stub["chosen"], rejected)
         if reason:
             rejections[reason] += 1
         else:
-            out[side].append({**stub, "rejected": entry["rejected"]})
+            out[side].append({**stub, "rejected": rejected})
     out.update(
         n_called=n_called,
         n_cached=n_cached,

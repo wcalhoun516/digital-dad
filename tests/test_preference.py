@@ -95,6 +95,9 @@ class TestCleanReply:
             '"The text."',
             "```\nThe text.\n```",
             "The text.\n\nNote: I kept every figure and removed the irony.",
+            # a title the prompt forbids (seen live on 2026-12-22)
+            "**PCE Inflation Rate Trends**\n\nThe text.",
+            "## Inflation trends\nThe text.",
         ],
     )
     def test_strips_the_wrapper_and_keeps_the_prose(self, reply):
@@ -232,6 +235,15 @@ class TestBuildPairs:
     def test_dry_run_calls_nothing(self, tmp_path):
         out = pref.build_pairs(_split(), None, pref.RewriteCache(tmp_path / "c.jsonl"))
         assert out["train"] == [] and out["n_uncached"] == out["n_passages"] > 0
+
+    def test_cached_replies_are_recleaned_so_a_cleaner_fix_needs_no_new_calls(self, tmp_path):
+        split = _split(n_train=1, n_valid=0)
+        cache = pref.RewriteCache(tmp_path / "c.jsonl")
+        for stub in pref.passages_for(split["titles"]["t0"], split["bodies"]["t0"]):
+            titled = "**A title**\n\n" + bland(stub["chosen"])
+            cache.put(stub["chosen"], {"rejected": titled, "reason": None, "model": "m"})
+        out = pref.build_pairs(split, None, cache)
+        assert out["train"] and not any("A title" in p["rejected"] for p in out["train"])
 
     def test_rejected_replies_are_counted_by_reason_and_left_out(self, tmp_path):
         out = pref.build_pairs(
