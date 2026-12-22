@@ -150,9 +150,7 @@ def load_dapt_split(
     """
     split = load_split_bodies(training_dir, data_dir, questions_path)
     train_slugs, valid_slugs = split["train_slugs"], split["valid_slugs"]
-    records = {
-        slug: build_dapt_records(body, max_chars) for slug, body in split["bodies"].items()
-    }
+    records = {slug: build_dapt_records(body, max_chars) for slug, body in split["bodies"].items()}
     return {
         "train": [r for slug in train_slugs for r in records[slug]],
         "valid": [r for slug in valid_slugs for r in records[slug]],

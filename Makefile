@@ -5,7 +5,7 @@ PYTHON := .venv/bin/python
 # package drops out of the gate. E501 is off for the source packages only (see pyproject).
 LINT_PATHS := analysis scraper viz training tools bin ingest console tests
 
-.PHONY: retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject weekly-column send-weekly-column rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
+.PHONY: preference-prep retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject weekly-column send-weekly-column rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
 
 scrape:
 	$(PYTHON) -m scraper $(ARGS)
@@ -70,6 +70,13 @@ finetune-preflight:
 # anyway, ARGS="--max-seq-len 2048" to budget for a wider window.
 dapt-prep:
 	$(PYTHON) -m training.dapt $(ARGS)
+
+# Stage synthetic preference pairs (DPO/ORPO) in data/finetune_run/preference/: his passage vs a
+# tier-1 bland rewrite of it, length-matched, on the instruction set's split (roadmap #55).
+# Needs the conductor; rewrites are cached, so reruns are free. Run `make training` first.
+# ARGS="--limit 50" caps new rewrites per run, ARGS=--dry-run counts passages without calling.
+preference-prep:
+	$(PYTHON) -m training.preference $(ARGS)
 
 # Is a LoRA retrain warranted? Compares the live corpus fingerprint + token count
 # against the last recorded training run. Report-only: exit 1 means "due", so a cron
