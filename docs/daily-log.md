@@ -2076,3 +2076,19 @@ Format:
   last after its import-time test was added. Still literal: pronouns ("he", "his"). Category
   choice: no plans or pins; scraper and dashboard have no items; docs was last really worked
   on 09-23 (training on 10-02), and training's P1 #62 stays gated.
+
+### 2026-12-22 — training — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/142
+- Source: roadmap:#55
+- Summary: Synthetic preference pairs, first slice. New `training/preference.py` (`make
+  preference-prep`) builds `{"prompt", "chosen", "rejected"}` pairs. `chosen` is his
+  remainder after the opening sentence, and `rejected` is a tier-1 bland rewrite of the same
+  remainder. Replies are refused for length (0.75–1.33×, one retry), near-copies and lost
+  figures. The preflight refuses a set whose mean length ratio leaves 0.9–1.1 (DPO length
+  bias). Rewrites are cached, so `--limit` builds across nights. `dapt.load_split_bodies` now
+  gives all three objectives one split, and DAPT staging is byte-identical on the live corpus.
+  Live: 1,915 passages at 19.7 s each (≈10.5 h full build). 20 tried, 9 kept, mean ratio
+  0.826, so the gate refused: the rewrite prompt's length control is the next slice. A live
+  reply's bolded title is now stripped. Category choice: no plans or pins; training was the
+  only category absent from the last 7 entries; #62 is gated (+11k of 25k tokens), #41 needs
+  a second modality, #54 and #52 need the owner, and #61 is parked, so #55.

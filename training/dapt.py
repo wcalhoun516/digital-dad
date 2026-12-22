@@ -84,18 +84,20 @@ def _load_questions(path: Path) -> list[dict]:
         return []
 
 
-def load_dapt_split(
+def load_split_bodies(
     training_dir=TRAINING_DIR,
     data_dir=DATA_DIR,
     questions_path=EVAL_QUESTIONS_PATH,
-    max_chars: int | None = None,
 ) -> dict:
-    """Build the DAPT ``train`` / ``valid`` text records on the instruction set's own split.
+    """His cleaned article bodies on the instruction set's own article split.
 
     ``metadata.csv`` lists every article ``prepare`` loaded, with its quality verdict; that is
     the membership. Bodies are re-read from ``data/raw`` and cleaned the way ``prepare`` cleans
-    passage records. Returns ``{"train", "valid", "n_train_articles", "n_valid_articles",
-    "n_reserved"}``; raises ``FileNotFoundError`` if ``make training`` has not run.
+    passage records. Every objective built on the instruction set's tokens (DAPT here,
+    preference pairs in ``training.preference``) reads this, so none of them can drift onto a
+    different split. Returns ``{"bodies": {slug: body}, "titles": {slug: title},
+    "train_slugs", "valid_slugs", "n_reserved"}``; raises ``FileNotFoundError`` if
+    ``make training`` has not run.
     """
     training_dir, data_dir = Path(training_dir), Path(data_dir)
     metadata = training_dir / "metadata.csv"
@@ -118,22 +120,43 @@ def load_dapt_split(
     boilerplate = boilerplate_paragraphs(
         raw_bodies[r["slug"]] for r in rows if r["slug"] in raw_bodies
     )
-    records: dict[str, list[dict]] = {}
+    bodies: dict[str, str] = {}
     for row in rows:
         body = strip_wire_boilerplate(raw_bodies.get(row["slug"], ""))
         if row.get("quality") == "ok" and body:
-            records[row["slug"]] = build_dapt_records(
-                strip_boilerplate(body, boilerplate), max_chars
-            )
+            bodies[row["slug"]] = strip_boilerplate(body, boilerplate)
 
     reserved = eval_grounded_slugs(_load_questions(Path(questions_path)), rows)
-    train_slugs, valid_slugs = split_articles(list(records), excluded=reserved)
+    train_slugs, valid_slugs = split_articles(list(bodies), excluded=reserved)
+    return {
+        "bodies": bodies,
+        "titles": {r["slug"]: r.get("title") or "" for r in rows},
+        "train_slugs": train_slugs,
+        "valid_slugs": valid_slugs,
+        "n_reserved": len(reserved & set(bodies)),
+    }
+
+
+def load_dapt_split(
+    training_dir=TRAINING_DIR,
+    data_dir=DATA_DIR,
+    questions_path=EVAL_QUESTIONS_PATH,
+    max_chars: int | None = None,
+) -> dict:
+    """Build the DAPT ``train`` / ``valid`` text records on the instruction set's own split.
+
+    Returns ``{"train", "valid", "n_train_articles", "n_valid_articles", "n_reserved"}``;
+    raises ``FileNotFoundError`` if ``make training`` has not run (see ``load_split_bodies``).
+    """
+    split = load_split_bodies(training_dir, data_dir, questions_path)
+    train_slugs, valid_slugs = split["train_slugs"], split["valid_slugs"]
+    records = {slug: build_dapt_records(body, max_chars) for slug, body in split["bodies"].items()}
     return {
         "train": [r for slug in train_slugs for r in records[slug]],
         "valid": [r for slug in valid_slugs for r in records[slug]],
         "n_train_articles": len(train_slugs),
         "n_valid_articles": len(valid_slugs),
-        "n_reserved": len(reserved & set(records)),
+        "n_reserved": split["n_reserved"],
     }
 
 
