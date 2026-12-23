@@ -90,6 +90,7 @@ def _run(monkeypatch, tmp_path, reply_for, articles):
     monkeypatch.setattr(psychoprofile, "save_analysis", lambda name, data: tmp_path / name)
     monkeypatch.setattr(psychoprofile, "ANALYSIS_DIR", tmp_path)
     monkeypatch.setattr(psychoprofile, "RUNS_LOG", tmp_path / "runs.jsonl")
+    monkeypatch.setattr(psychoprofile, "MAP_CACHE_PATH", tmp_path / "map_cache.jsonl")
     result = psychoprofile.run(articles=articles)
     return result, calls
 

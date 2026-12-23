@@ -210,7 +210,7 @@ Their `make <name>` targets remain for non-default `ARGS` (e.g. `make entity-gra
 | `linguistic.py` | `linguistics.json` | Readability (Flesch-Kincaid, Gunning Fog), VADER sentiment, type-token + hapax ratios, distinctive words, sentence-length histogram. |
 | `themes.py` | `themes.json` | TF-IDF + KMeans (k=4..10, silhouette-selected) clusters; quarter-binned topic timeline. |
 | `entities.py` | `entities.json` | spaCy `en_core_web_sm` NER → top organizations & people by frequency + article spread. |
-| `psychoprofile.py` | `psychoprofile.json` + `.md` | Map-reduce LLM analysis → narrative profile + 8 personality dimension scores. Map batches are packed under `PROMPT_TOKEN_BUDGET` (long articles trimmed) with the task after the articles. A reply that can't be parsed is retried once at half size, then goes to `failed_batches`, never to `per_article_analyses` or the reduce phase (see *Context-safe batches*, §3). Logs cost to `runs.jsonl`. |
+| `psychoprofile.py` | `psychoprofile.json` + `.md` | Map-reduce LLM analysis → narrative profile + 8 personality dimension scores. Map batches are packed under `PROMPT_TOKEN_BUDGET` (long articles trimmed) with the task after the articles. A reply that can't be parsed is retried once at half size, then goes to `failed_batches`, never to `per_article_analyses` or the reduce phase (see *Context-safe batches*, §3). Each article's parsed analysis is cached in `psychoprofile_map_cache.jsonl` (gitignored), so only new or edited articles are mapped (see *Psychoprofile map cache*, §3). Logs cost and cache hits/misses to `runs.jsonl`. |
 | `semantic_search.py` | `embeddings.npy`, `embeddings_meta.json`, `embeddings.json` | sbert-mpnet-v2 (384-dim) embedding index; cached + corpus-hash busted; flattened export with snippets for the dashboard. |
 | `predictions.py` | `predictions.json` | Two-pass: extract falsifiable claims per article, then optional batched LLM verdict (pending/vindicated/wrong/mixed/unfalsifiable). Both prompts put the task after the material. Replies are read with `extract_json`; one that still fails is logged at WARNING with its `finish_reason` and head/tail. Saves incrementally every 10 articles; resumable. Verdicts are incremental (plan 2026-12-02): only claims with no `llm_verdict`, and `pending` ones whose `llm_verdict_at` is ≥ `REJUDGE_PENDING_DAYS` (28) old, are sent; settled verdicts are carried and unstamped legacy ones count as judged on first sight. An unparseable batch is halved down to single claims; a cut-off one re-asks the unanswered tail. Logs `verdicts: judged N, carried M, failed K`. Full re-audit: `python -m analysis.predictions --rejudge-all`. |
 | `corpus_composition.py` | `corpus_composition.json` | What the corpus is made of: items **and words** per `provenance.modality` and per `authorship`, plus how much of it the pipeline can actually read. Reads the *manifest*, not article bodies. Committed and text-free. |
@@ -662,6 +662,19 @@ corpus (the safe side). `pack(items, budget, size_of)` packs batches greedily, i
 budget. `extract_json(text, kind)` reads fenced, preambled and (for arrays) cut-off replies,
 and returns `None` instead of raising. Callers restate the task **after** the material, so
 truncation would cut material rather than instructions.
+
+**Psychoprofile map cache** (`psychoprofile.MapCache`, roadmap #68) — after #64 every article
+is its own map batch (186 on 2026-12-23), so a weekly with one new article used to re-map all
+of them. Now `data/analysis/psychoprofile_map_cache.jsonl` holds one parsed analysis per
+article, append-only. It is gitignored, so a reset of the live checkout (as on 2026-12-11)
+can't discard it. The key is sha256 of `MAP_CACHE_VERSION`, the tier, `MAP_HEADER` (which names
+the subject), `MAP_TASK`, and the article's trimmed prompt block. Editing an article or the
+prompt is therefore a miss; renaming a slug is not. Only uncached articles are batched. A
+reply is cached only if it is *attributable*: one object per article, each with every key
+the task asks for, and each naming its own article. The title may be the echoed
+`Title (date)` or a cut-short form of it. Any other reply is still used for the run, but it
+is mapped again next time. So are replies from `UNCACHED_MODELS` (the `gemma4:e4b` fallback,
+which keeps only the tail of the prompt). Bump `MAP_CACHE_VERSION` to discard every entry.
 
 > Full reference (exact signatures, return shapes, error/retry behavior, health check):
 > [`conductor-contract.md`](conductor-contract.md).
