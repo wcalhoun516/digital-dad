@@ -14,6 +14,7 @@ for ``function="text"`` and the requested tier.
 import hashlib
 import json
 import time
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -263,15 +264,50 @@ def _failure_record(batch: list[dict], reply: str) -> dict:
 # Bump to discard every cached analysis without touching the prompt text.
 MAP_CACHE_VERSION = 1
 
+# Models whose map replies are used for the run but never cached, and whose stored entries
+# are misses. ``gemma4:e4b`` is the conductor's T2 fallback: its ~2,048-token window keeps
+# only a prompt's tail (architecture.md, *Context-safe batches*), so its analysis of an
+# article may rest on part of it. Caching it would keep that for good.
+UNCACHED_MODELS = frozenset({"gemma4:e4b"})
+
+# The keys MAP_TASK asks for in each per-article object.
+MAP_KEYS = ("title", "concerns", "argumentative_style", "rhetorical_devices", "values",
+            "emotional_register")
+
+
+def _title_key(text: str) -> str:
+    folded = unicodedata.normalize("NFKC", str(text)).casefold()
+    return "".join(ch for ch in folded if ch.isalnum())
+
+
+def _attributable(batch: list[dict], analyses: list[dict]) -> bool:
+    """Whether ``analyses[i]`` is safely ``batch[i]``'s analysis, so it may be cached.
+
+    One object per article, each with every key the task asks for, and each naming its
+    own article. The model echoes the block heading, so a title may carry the date or be
+    cut short: either containing the other counts as a match.
+    """
+    if len(analyses) != len(batch):
+        return False
+    for article, analysis in zip(batch, analyses):
+        if not all(k in analysis for k in MAP_KEYS):
+            return False
+        want = _title_key(article.get("title", "Untitled"))
+        got = _title_key(analysis.get("title", ""))
+        if not (want and got and (want in got or got in want)):
+            return False
+    return True
+
 
 class MapCache:
     """Append-only JSONL of map analyses, one per article.
 
     The key is what the model was shown for that article (its trimmed prompt block) plus
-    the prompt templates, the tier and ``MAP_CACHE_VERSION``. Editing an article, the
-    prompt or the token budget therefore misses; renaming a slug or regrouping batches
-    does not. A new article costs one batch wherever it falls in the date order, which a
-    per-batch key would not give: greedy packing shifts every batch after an insertion.
+    the prompt templates (the header names the subject), the tier and
+    ``MAP_CACHE_VERSION``. Editing an article or the prompt misses; renaming a slug or
+    regrouping batches does not. A budget change misses only for articles whose trimmed
+    text changes. Only uncached articles are batched, so a new article never re-maps the
+    already-analysed articles it would have shared a batch with.
     """
 
     def __init__(self, path, tier: int):
@@ -282,9 +318,15 @@ class MapCache:
             for line in self.path.read_text().splitlines():
                 try:
                     entry = json.loads(line)
-                    self._entries[entry.pop("key")] = entry
-                except (json.JSONDecodeError, KeyError, AttributeError):
+                except json.JSONDecodeError:
                     continue  # a line torn by a killed run
+                if (
+                    isinstance(entry, dict)
+                    and isinstance(entry.get("key"), str)
+                    and isinstance(entry.get("analysis"), dict)
+                    and isinstance(entry.get("model"), str)
+                ):
+                    self._entries[entry.pop("key")] = entry
 
     def key(self, article: dict) -> str:
         material = "\n".join([
@@ -298,15 +340,25 @@ class MapCache:
 
     def get(self, article: dict) -> dict | None:
         """``{"analysis", "model"}`` for *article*, or ``None``."""
-        return self._entries.get(self.key(article))
+        entry = self._entries.get(self.key(article))
+        if entry is None or entry["model"] in UNCACHED_MODELS:
+            return None
+        return entry
 
     def put(self, article: dict, analysis: dict, model: str) -> None:
         key = self.key(article)
         entry = {"analysis": analysis, "model": model}
         self._entries[key] = entry
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a") as f:
-            f.write(json.dumps({"key": key, **entry}) + "\n")
+        with open(self.path, "a+b") as f:
+            # A killed run can leave a torn last line; start a fresh one so this entry
+            # isn't glued onto it and lost.
+            f.seek(0, 2)
+            if f.tell():
+                f.seek(-1, 2)
+                if f.read(1) != b"\n":
+                    f.write(b"\n")
+            f.write((json.dumps({"key": key, **entry}) + "\n").encode())
 
 
 def estimate_cost(articles: list[dict]) -> dict:
@@ -418,14 +470,16 @@ def run(
     def keep(batch: list[dict], analyses: list[dict], model_used: str) -> None:
         """Place a parsed reply in corpus order, caching it if it maps 1:1 onto *batch*.
 
-        The prompt asks for one object per article, in order. A reply with any other
-        count is still real analysis, so it is used, but no object in it can be pinned to
-        an article, so none is cached and the batch is mapped again next run.
+        The prompt asks for one object per article, in order. A reply that can't be
+        pinned to its articles that way (see ``_attributable``) is still used this run,
+        but none of it is cached, so the batch is mapped again next run. So is a reply
+        from a model in ``UNCACHED_MODELS``.
         """
-        if len(analyses) == len(batch):
+        if _attributable(batch, analyses):
             for article, analysis in zip(batch, analyses):
                 slots[position[id(article)]].append(analysis)
-                cache.put(article, analysis, model_used)
+                if model_used not in UNCACHED_MODELS:
+                    cache.put(article, analysis, model_used)
         else:
             slots[position[id(batch[0])]].extend(analyses)
 

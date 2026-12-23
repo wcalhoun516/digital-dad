@@ -156,6 +156,67 @@ def test_reply_with_wrong_object_count_is_used_but_not_cached(h):
     assert sorted(t for p in h.map_calls for t in _titles_in(p)) == ["Article 0", "Article 1"]
 
 
+def _mapped_again(h, articles) -> list[str]:
+    h.reply_for = faithful
+    h.model = "fake-model"
+    h.run(articles)
+    return sorted(t for p in h.map_calls for t in _titles_in(p))
+
+
+def test_reply_without_the_schema_keys_is_not_cached(h):
+    # A bare object's nested list parses as "one dict": right count, wrong thing.
+    h.reply_for = lambda p: json.dumps([{"name": "irony", "example": "..."}])
+    h.run([_article(0)])
+    assert _mapped_again(h, [_article(0)]) == ["Article 0"]
+
+
+def test_reply_with_the_right_title_but_missing_keys_is_not_cached(h):
+    h.reply_for = lambda p: json.dumps([{"title": "Article 0", "concerns": "c"}])
+    h.run([_article(0)])
+    assert _mapped_again(h, [_article(0)]) == ["Article 0"]
+
+
+def test_reply_with_an_extra_object_loses_nothing_and_caches_nothing(h):
+    h.reply_for = lambda p: json.dumps([_analysis("Article 0"), _analysis("Article 0, again")])
+    result = h.run([_article(0)])
+    assert [a["title"] for a in result["per_article_analyses"]] == [
+        "Article 0", "Article 0, again"
+    ]
+    assert _mapped_again(h, [_article(0)]) == ["Article 0"]
+
+
+def test_reordered_reply_is_not_cached(h):
+    articles = [_article(0), _article(1)]
+    h.reply_for = lambda p: json.dumps([_analysis(t) for t in reversed(_titles_in(p))])
+    h.run(articles)
+    assert _mapped_again(h, articles) == ["Article 0", "Article 1"]
+
+
+def test_title_echoed_with_its_date_still_caches(h):
+    # gemma4 echoes the block heading, "Title (date)", as the title (live smoke 2026-12-23).
+    h.reply_for = lambda p: json.dumps(
+        [_analysis(m) for m in re.findall(r"^### (.+)$", p, flags=re.MULTILINE)]
+    )
+    h.run([_article(0)])
+    assert _mapped_again(h, [_article(0)]) == []
+
+
+def test_fallback_model_reply_is_used_but_not_cached(h):
+    # The T2 fallback keeps only a prompt's tail (architecture.md, context-safe batches).
+    h.model = "gemma4:e4b"
+    result = h.run([_article(0)])
+    assert len(result["per_article_analyses"]) == 1
+    assert not h.cache_path.exists() or h.cache_path.read_text() == ""
+    assert _mapped_again(h, [_article(0)]) == ["Article 0"]
+
+
+def test_entry_from_an_uncached_model_is_a_miss(h, monkeypatch):
+    h.model = "model-a"
+    h.run([_article(0)])
+    monkeypatch.setattr(psychoprofile, "UNCACHED_MODELS", frozenset({"model-a"}))
+    assert _mapped_again(h, [_article(0)]) == ["Article 0"]
+
+
 def test_result_and_run_log_report_cache_hits(h):
     articles = [_article(i) for i in range(3)]
     h.run(articles[:2])
@@ -203,6 +264,27 @@ def test_torn_line_from_a_killed_run_is_skipped(tmp_path):
         f.write('{"key": "abc", "analy')
     cache = psychoprofile.MapCache(path, tier=2)
     assert cache.get(_article(0))["analysis"]["title"] == "Article 0"
+
+
+def test_lines_of_the_wrong_shape_are_skipped(tmp_path):
+    path = tmp_path / "cache.jsonl"
+    good = psychoprofile.MapCache(path, tier=2)
+    good.put(_article(0), _analysis("Article 0"), "m")
+    k = good.key(_article(1))
+    with open(path, "a") as f:
+        for bad in ([1, 2], "text", {"key": k}, {"key": k, "analysis": "prose", "model": "m"},
+                    {"key": 7, "analysis": {}, "model": "m"}):
+            f.write(json.dumps(bad) + "\n")
+    cache = psychoprofile.MapCache(path, tier=2)
+    assert cache.get(_article(0)) is not None
+    assert cache.get(_article(1)) is None
+
+
+def test_entry_written_after_a_torn_line_survives(tmp_path):
+    path = tmp_path / "cache.jsonl"
+    path.write_text('{"key": "abc", "analy')
+    psychoprofile.MapCache(path, tier=2).put(_article(0), _analysis("Article 0"), "m")
+    assert psychoprofile.MapCache(path, tier=2).get(_article(0)) is not None
 
 
 def test_slug_rename_still_hits(tmp_path):
