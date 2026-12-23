@@ -117,6 +117,26 @@ def test_changed_map_prompt_misses_the_cache(h, monkeypatch):
     assert sorted(t for p in h.map_calls for t in _titles_in(p)) == ["Article 0", "Article 1"]
 
 
+def test_another_subject_misses_the_cache(h, monkeypatch):
+    # The header names the subject; one subject's analyses must never serve another's.
+    articles = [_article(0)]
+    h.run(articles)
+    monkeypatch.setattr(psychoprofile, "MAP_HEADER", "You are analyzing someone else.\n")
+    h.run(articles)
+    assert [_titles_in(p) for p in h.map_calls] == [["Article 0"]]
+
+
+def test_unattributable_reply_keeps_its_place_in_corpus_order(h):
+    cached = [_article(1, date="2024-01-03"), _article(2, date="2024-01-05")]
+    h.run(cached)
+    new = [_article(0, date="2024-01-01"), _article(5, date="2024-01-02")]
+    h.reply_for = lambda p: json.dumps([_analysis("merged")])
+    result = h.run(sorted(cached + new, key=lambda a: a["date"]))
+    assert [a["title"] for a in result["per_article_analyses"]] == [
+        "merged", "Article 1", "Article 2"
+    ]
+
+
 def test_failed_batch_is_not_cached(h):
     h.reply_for = lambda p: "Based on the text provided, here is a summary."
     h.run([_article(0)])
@@ -155,9 +175,11 @@ def test_model_of_cached_analyses_is_reported(h):
 
 
 def test_dry_run_estimates_only_uncached_articles(h):
-    articles = [_article(i) for i in range(3)]
+    # ~1,000 words each: every article fills a batch on its own.
+    articles = [_article(i, words=1000) for i in range(3)]
     h.run(articles)
-    estimate = h.run(articles + [_article(7)], dry_run=True)
+    estimate = h.run(articles + [_article(7, words=1000)], dry_run=True)
+    assert psychoprofile.estimate_cost(articles)["num_batches"] == 3
     assert estimate["num_batches"] == 1
     assert estimate["map_cache_hits"] == 3
     assert h.map_calls == []
