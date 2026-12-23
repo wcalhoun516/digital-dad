@@ -116,3 +116,8 @@ data/ingest/
 # Operator console job runner (plan 0011 step 4) — the live job record and its run logs.
 # Machine-local runtime state, regenerated on every run; never committed.
 data/console/
+
+# Psychoprofile map cache (roadmap #68): one parsed map analysis per article, keyed by a
+# hash of the prompt and the article's block. Machine-local runtime state; untracked so a
+# reset or sync of the production checkout can't throw away hours of T2 map calls.
+data/analysis/psychoprofile_map_cache.jsonl
