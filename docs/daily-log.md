@@ -2092,3 +2092,20 @@ Format:
   reply's bolded title is now stripped. Category choice: no plans or pins; training was the
   only category absent from the last 7 entries; #62 is gated (+11k of 25k tokens), #41 needs
   a second modality, #54 and #52 need the owner, and #61 is parked, so #55.
+
+### 2026-12-23 — infra — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/143
+- Source: roadmap:#68
+- Summary: Psychoprofile map cache. New `psychoprofile.MapCache` (gitignored JSONL) stores one
+  parsed analysis per article. The key is sha256 of the version, tier, `MAP_HEADER` (subject),
+  `MAP_TASK` and the article's trimmed block, and only uncached articles are batched. Live
+  corpus: 186 articles = 186 map batches since #64; one new article, newest or mid-corpus, is
+  now 1 call. A live T2 smoke on two real articles made 1 call (49 s), then 0 calls with
+  identical analyses. A fresh-context review found 4 real gaps, all fixed with tests that
+  failed first. (1) A bare object's nested list, or a reordered reply, passed the count check
+  and was cached; caching now needs every task key and a matching title. (2) `gemma4:e4b`
+  fallback replies were cached; now they never are. (3) Non-dict lines crashed the load.
+  (4) A torn last line swallowed the next entry. Mutation pass: 19/19 killed. Noticed: the
+  corpus's shortest "article" is titled `George Calhoun` with no date (an author page?).
+  Category choice: no plans or pins. Scraper and dashboard have no items, and infra was the
+  least recently worked category (12-15). #64 and #65 shipped (#135, #136), leaving #68.

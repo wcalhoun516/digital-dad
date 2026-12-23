@@ -4,6 +4,22 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-23
+
+- **Psychoprofile map cache** (roadmap #68). `psychoprofile.MapCache` keeps one parsed map
+  analysis per article in `data/analysis/psychoprofile_map_cache.jsonl`, an append-only,
+  gitignored file. The key is the cache version, tier, map prompt templates (including the
+  subject's name) and the article's trimmed prompt block. Only uncached articles are batched.
+  On the live corpus (186 articles, each its own batch since #64), a week with one new article
+  now makes 1 map call instead of 186, wherever its date falls. A reply is cached only when it
+  maps 1:1 onto its articles: right count, every task key, each title naming its own article.
+  Replies from the `gemma4:e4b` fallback are never cached, because its window keeps only the
+  prompt's tail. Other replies are still used for that run. Malformed or torn cache lines are
+  skipped, and the next write starts a fresh line. Hits and misses are recorded in the result,
+  the log and `runs.jsonl`, and `--dry-run` estimates only the uncached articles. Live smoke
+  (T2, two real articles): the first run made one map call (49 s) and cached both; the second
+  made none and returned identical analyses.
+
 ## 2026-12-22
 
 - **Synthetic preference pairs** (roadmap #55, first slice). New `training/preference.py` and
