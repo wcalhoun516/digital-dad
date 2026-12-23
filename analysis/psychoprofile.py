@@ -11,9 +11,11 @@ The conductor classifies and picks the actual model; this module just asks
 for ``function="text"`` and the requested tier.
 """
 
+import hashlib
 import json
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 from .conductor import assert_remote_allowed
 from .llm_batching import estimate_tokens, extract_json, pack
@@ -30,6 +32,8 @@ from .utils import (
 
 CONDUCTOR_URL = "http://127.0.0.1:8080/v1"
 RUNS_LOG = DATA_DIR / "analysis" / "runs.jsonl"
+# One parsed map analysis per article (roadmap #68). Gitignored: machine-local runtime state.
+MAP_CACHE_PATH = DATA_DIR / "analysis" / "psychoprofile_map_cache.jsonl"
 
 # Who the profile is about comes from the subject file (roadmap #67), not from literals here.
 SUBJECT = load_subject()
@@ -252,6 +256,59 @@ def _failure_record(batch: list[dict], reply: str) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# Map cache (roadmap #68)
+# ---------------------------------------------------------------------------
+
+# Bump to discard every cached analysis without touching the prompt text.
+MAP_CACHE_VERSION = 1
+
+
+class MapCache:
+    """Append-only JSONL of map analyses, one per article.
+
+    The key is what the model was shown for that article (its trimmed prompt block) plus
+    the prompt templates, the tier and ``MAP_CACHE_VERSION``. Editing an article, the
+    prompt or the token budget therefore misses; renaming a slug or regrouping batches
+    does not. A new article costs one batch wherever it falls in the date order, which a
+    per-batch key would not give: greedy packing shifts every batch after an insertion.
+    """
+
+    def __init__(self, path, tier: int):
+        self.path = Path(path)
+        self.tier = tier
+        self._entries: dict[str, dict] = {}
+        if self.path.exists():
+            for line in self.path.read_text().splitlines():
+                try:
+                    entry = json.loads(line)
+                    self._entries[entry.pop("key")] = entry
+                except (json.JSONDecodeError, KeyError, AttributeError):
+                    continue  # a line torn by a killed run
+
+    def key(self, article: dict) -> str:
+        material = "\n".join([
+            str(MAP_CACHE_VERSION),
+            str(self.tier),
+            MAP_HEADER,
+            MAP_TASK,
+            _article_block(article, _article_cap()),
+        ])
+        return hashlib.sha256(material.encode()).hexdigest()
+
+    def get(self, article: dict) -> dict | None:
+        """``{"analysis", "model"}`` for *article*, or ``None``."""
+        return self._entries.get(self.key(article))
+
+    def put(self, article: dict, analysis: dict, model: str) -> None:
+        key = self.key(article)
+        entry = {"analysis": analysis, "model": model}
+        self._entries[key] = entry
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a") as f:
+            f.write(json.dumps({"key": key, **entry}) + "\n")
+
+
 def estimate_cost(articles: list[dict]) -> dict:
     """Estimate API cost without making calls."""
     batches = _map_batches(articles)
@@ -299,10 +356,16 @@ def run(
     if not articles:
         raise ValueError("No articles to analyze. Run `make scrape` first.")
 
-    cost = estimate_cost(articles)
+    tier = 2 if router == "conductor_local" else 3
+    cache = MapCache(MAP_CACHE_PATH, tier)
+    cached = [cache.get(a) for a in articles]
+    uncached = [a for a, hit in zip(articles, cached) if hit is None]
+    hits = len(articles) - len(uncached)
+
+    cost = estimate_cost(uncached)
     log.info(
-        "Psychoprofile analysis: %d articles in %d batches",
-        len(articles), cost["num_batches"],
+        "Psychoprofile analysis: %d articles (%d cached) — %d to map in %d batches",
+        len(articles), hits, len(uncached), cost["num_batches"],
     )
 
     if router == "conductor_local":
@@ -315,9 +378,8 @@ def run(
 
     if dry_run:
         log.info("Dry run — no API calls made.")
-        return {"dry_run": True, **cost}
+        return {"dry_run": True, **cost, "map_cache_hits": hits}
 
-    tier = 2 if router == "conductor_local" else 3
     if tier >= 3:
         # Every article goes into some map prompt. Accepted ingest documents are private by
         # default, so a remote run must clear the whole set before anything leaves the box.
@@ -325,27 +387,47 @@ def run(
     client = _get_conductor_client()
     models_used: set[str] = set()
 
-    def call(prompt: str, max_tokens: int) -> tuple[str, int, int]:
+    def call(prompt: str, max_tokens: int) -> tuple[str, int, int, str]:
         text, in_tok, out_tok, model_used = _call_conductor(
             client, prompt, max_tokens, tier
         )
         models_used.add(model_used)
-        return text, in_tok, out_tok
+        return text, in_tok, out_tok, model_used
 
     run_start = time.time()
-    batches = _map_batches(articles)
+    batches = _map_batches(uncached)
     total_input_tokens = 0
     total_output_tokens = 0
-    all_analyses = []
     failed_batches = []
+    # slots[i] holds the analyses that go at article i's place in corpus order.
+    slots: list[list[dict]] = [[hit["analysis"]] if hit else [] for hit in cached]
+    models_used.update(hit["model"] for hit in cached if hit)
+    position = {id(a): i for i, a in enumerate(articles)}
 
     def map_call(batch: list[dict]) -> tuple[list[dict] | None, str]:
         nonlocal total_input_tokens, total_output_tokens
-        response_text, in_tok, out_tok = call(_map_prompt(batch), 4096)
+        response_text, in_tok, out_tok, model_used = call(_map_prompt(batch), 4096)
         total_input_tokens += in_tok
         total_output_tokens += out_tok
         log.debug("    tokens: %s in / %s out", f"{in_tok:,}", f"{out_tok:,}")
-        return _parse_map_reply(response_text), response_text
+        analyses = _parse_map_reply(response_text)
+        if analyses is not None:
+            keep(batch, analyses, model_used)
+        return analyses, response_text
+
+    def keep(batch: list[dict], analyses: list[dict], model_used: str) -> None:
+        """Place a parsed reply in corpus order, caching it if it maps 1:1 onto *batch*.
+
+        The prompt asks for one object per article, in order. A reply with any other
+        count is still real analysis, so it is used, but no object in it can be pinned to
+        an article, so none is cached and the batch is mapped again next run.
+        """
+        if len(analyses) == len(batch):
+            for article, analysis in zip(batch, analyses):
+                slots[position[id(article)]].append(analysis)
+                cache.put(article, analysis, model_used)
+        else:
+            slots[position[id(batch[0])]].extend(analyses)
 
     # Map phase. A batch whose reply can't be parsed is retried once at half size (a
     # single-article batch is retried as-is). What still fails is recorded in
@@ -355,7 +437,6 @@ def run(
         log.debug("  Map phase: batch %d/%d (%d articles)...", i, len(batches), len(batch))
         analyses, reply = map_call(batch)
         if analyses is not None:
-            all_analyses.extend(analyses)
             parsed_batches += 1
             continue
         log.warning("    batch %d reply not parseable; retrying at half size", i)
@@ -364,9 +445,7 @@ def run(
         rescued = True
         for half in halves:
             analyses, reply = map_call(half)
-            if analyses is not None:
-                all_analyses.extend(analyses)
-            else:
+            if analyses is None:
                 rescued = False
                 failed_batches.append({"batch": i, **_failure_record(half, reply)})
                 log.warning(
@@ -375,7 +454,10 @@ def run(
                 )
         parsed_batches += rescued
 
+    all_analyses = [a for slot in slots for a in slot]
+    misses = len(uncached)
     log.info("  Map phase: parsed %d/%d batches", parsed_batches, len(batches))
+    log.info("  Map cache: %d hit(s), %d miss(es)", hits, misses)
     log.info(
         "  Map phase complete: %s in / %s out tokens",
         f"{total_input_tokens:,}", f"{total_output_tokens:,}",
@@ -394,7 +476,7 @@ def run(
         SUBJECT, count=len(articles), date_range=date_range, analyses=analyses_text
     )
 
-    profile_text, in_tok, out_tok = call(reduce_text, 8192)
+    profile_text, in_tok, out_tok, _ = call(reduce_text, 8192)
     total_input_tokens += in_tok
     total_output_tokens += out_tok
     total_cost = (total_input_tokens * 3 + total_output_tokens * 15) / 1_000_000
@@ -427,6 +509,7 @@ def run(
         "dimensions": dimensions,
         "per_article_analyses": all_analyses,
         "failed_batches": failed_batches,
+        "map_cache": {"hits": hits, "misses": misses},
         "cost_estimate": cost,
         "actual_cost_usd": round(total_cost, 4),
     }
@@ -442,6 +525,8 @@ def run(
         "output_tokens": total_output_tokens,
         "cost_usd": round(total_cost, 4),
         "duration_s": run_duration,
+        "map_cache_hits": hits,
+        "map_cache_misses": misses,
         "corpus_fingerprint": corpus_fingerprint,
     })
 
