@@ -2109,3 +2109,23 @@ Format:
   corpus's shortest "article" is titled `George Calhoun` with no date (an author page?).
   Category choice: no plans or pins. Scraper and dashboard have no items, and infra was the
   least recently worked category (12-15). #64 and #65 shipped (#135, #136), leaving #68.
+
+### 2026-12-24 — ingest — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/144
+- Source: roadmap:#49
+- Summary: Source discovery, slice 49a (books). New `ingest/discovery.py` (`make
+  discover-sources`) proposes and never acquires. Candidate records `{title, kind, url,
+  evidence, confidence, how_to_obtain}` go into `data/ingest/candidates/`, deduped against
+  the manifest, the pending ingest queue and earlier candidates (id, title or URL). A
+  reviewer's `status` edit is never overwritten, and files are hard-linked into place, so a
+  failed write leaves nothing. Books come from Open Library's catalogue search (metadata only)
+  for the subject profile's name. Confidence is 0.8 when a whole profile topic appears, else
+  0.5 with a namesake warning. A fresh-context review found 2 Important and 8 minor gaps, all
+  fixed with tests that failed first. A dismissed book came back when the catalogue reordered
+  duplicate works, and "force" substring-matched "Air Force". Mutation pass: 43/43 killed.
+  **Re-scoped from 49e:** tonight's live coverage audit found 184/184 Forbes articles present,
+  and its Wayback CDX source is one the scraper already uses, so it cannot show what the
+  scraper missed. The live book search for Dad was not run from this session (it sends his
+  name to openlibrary.org); the owner runs `make discover-sources ARGS=--dry-run`. Category
+  choice: no plans or pins; ingest was the least recent category with items (12-17). #36
+  (OCR) is blocked because no OCR engine is installed (no tesseract, PIL or pyobjc).

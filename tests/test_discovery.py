@@ -285,3 +285,245 @@ def test_cli_reports_a_failed_search_and_exits_nonzero(tmp_path, subject_file, m
     assert rc == 2
     assert "connection refused" in capsys.readouterr().err
     assert not queue.exists()
+
+
+# --- review findings (fresh-context review, 2026-12-24) ---------------------------------
+
+
+def test_a_dismissed_book_stays_dismissed_when_the_catalogue_reorders_duplicates(tmp_path):
+    queue = tmp_path / "candidates"
+    first = [_doc(), _doc(key="/works/OL2W", title="Digital cellular radio.")]
+    propose(book_candidates({"docs": first}, NAME, TOPICS), manifest_articles=[], queue_dir=queue)
+    [path] = queue.glob("*.json")
+    path.write_text(json.dumps({**json.loads(path.read_text()), "status": "dismissed"}))
+
+    reordered = book_candidates({"docs": first[::-1]}, NAME, TOPICS)
+    out = propose(reordered, manifest_articles=[], queue_dir=queue)
+    assert out["proposed"] == []
+    assert len(out["already_proposed"]) == 1
+    assert len(list(queue.glob("*.json"))) == 1
+
+
+def test_the_catalogue_s_first_listing_of_a_title_is_the_one_kept():
+    docs = [_doc(key="/works/OL2W"), _doc(key="/works/OL1W")]
+    [c] = book_candidates({"docs": docs}, NAME, TOPICS)
+    assert c["url"].endswith("/works/OL2W")
+
+
+@pytest.mark.parametrize(
+    "title,subjects",
+    [
+        ("Air Force history", []),                      # "force" is a substring, not a topic
+        ("The business life of ancient Athens", ["Economic conditions"]),  # half a topic
+        ("Workforce planning", []),
+    ],
+)
+def test_a_topic_counts_only_when_all_its_words_appear_as_words(title, subjects):
+    [c] = book_candidates(
+        {"docs": [_doc(title=title, subject=subjects)]}, NAME, ("economic forces",)
+    )
+    assert c["confidence"] == 0.5
+    assert "namesake" in c["evidence"]
+
+
+def test_a_whole_topic_phrase_still_counts():
+    doc = _doc(title="Economic Forces at Work", subject=[])
+    [c] = book_candidates({"docs": [doc]}, NAME, ("economic forces",))
+    assert c["confidence"] == 0.8
+
+
+def test_oddly_typed_catalogue_fields_neither_crash_nor_garble():
+    docs = [
+        _doc(author_name=[3, None, "George Calhoun"], subject=[None, "Telecommunication"],
+             isbn=[None, 9780890062661, "9780890062661"], publisher="Artech House"),
+        _doc(key=7, title="Bad key"),
+        _doc(key="/works/OL5W", title=None),
+        _doc(key="/works/OL6W", title="Plain string author", author_name="George Calhoun",
+             isbn="0890062668"),
+    ]
+    out = book_candidates({"docs": docs}, NAME, TOPICS)
+    assert [c["title"] for c in out] == ["Digital Cellular Radio", "Plain string author"]
+    assert "publisher Artech House" in out[0]["how_to_obtain"]
+    assert "ISBN 9780890062661" in out[0]["how_to_obtain"]
+    assert "ISBN 0890062668" in out[1]["how_to_obtain"]
+
+
+def test_a_catalogue_response_whose_docs_is_not_a_list_proposes_nothing():
+    assert book_candidates({"docs": 3}, NAME, TOPICS) == []
+    assert book_candidates({"docs": {"a": {}}}, NAME, TOPICS) == []
+
+
+@pytest.mark.parametrize(
+    "author",
+    ["George Calhoun Jr.", "George C. Calhoun, Jr.", "George Calhoun, PhD", "George Calhoun Ph.D.",
+     "George Calhoun III"],
+)
+def test_author_matches_through_name_suffixes(author):
+    assert author_matches(author, NAME)
+
+
+@pytest.mark.parametrize("author", ["G. Calhoun", "Calhoun, G."])
+def test_an_initial_alone_is_not_enough(author):
+    assert not author_matches(author, NAME)
+
+
+def test_a_one_word_subject_name_matches_nothing():
+    # A mononym cannot be told from its namesakes by first and last name.
+    assert not author_matches("Plato", "Plato")
+
+
+def test_messy_manifest_and_ingest_items_do_not_crash_dedupe(tmp_path):
+    ingest_queue = tmp_path / "queue"
+    ingest_queue.mkdir()
+    for i, item in enumerate([
+        {"id": "a", "meta": "x"},
+        {"id": "b", "meta": None, "documents": [None, {"title": 5}]},
+        {"id": "c", "documents": "abc"},
+        {"id": "d", "documents": [{"title": "Digital Cellular Radio"}]},
+    ]):
+        (ingest_queue / f"{i}.json").write_text(json.dumps(item))
+    manifest = [None, "x", {"title": 5, "url": None}, {}]
+    out = propose(
+        [_candidate()], manifest_articles=manifest, queue_dir=tmp_path / "c",
+        ingest_queue_dir=ingest_queue,
+    )
+    assert len(out["in_corpus"]) == 1
+
+
+def test_a_book_rejected_at_ingest_review_can_be_proposed_again(tmp_path):
+    rejected = tmp_path / "rejected"
+    rejected.mkdir()
+    bad_scan = {"id": "dcr-1", "meta": {"title": "Digital Cellular Radio"}, "documents": []}
+    (rejected / "dcr-1.json").write_text(json.dumps(bad_scan))
+    out = propose(
+        [_candidate()], manifest_articles=[], queue_dir=tmp_path / "c",
+        ingest_queue_dir=tmp_path / "queue",
+    )
+    assert len(out["proposed"]) == 1
+
+
+def test_manifest_urls_match_with_or_without_www(tmp_path):
+    manifest = [{"title": "Other", "url": "https://www.openlibrary.org/works/OL1W"}]
+    out = propose([_candidate(title="X")], manifest_articles=manifest, queue_dir=tmp_path / "c")
+    assert len(out["in_corpus"]) == 1
+
+
+def test_dry_run_counts_a_repeated_id_once_like_a_real_run(tmp_path):
+    dry = propose([_candidate(), _candidate()], manifest_articles=[],
+                  queue_dir=tmp_path / "a", dry_run=True)
+    real = propose([_candidate(), _candidate()], manifest_articles=[], queue_dir=tmp_path / "b")
+    assert len(dry["proposed"]) == len(real["proposed"]) == 1
+
+
+def test_a_failed_write_leaves_no_file_that_blocks_the_book(tmp_path, monkeypatch):
+    queue = tmp_path / "candidates"
+
+    def disk_full(*args, **kwargs):
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(discovery.json, "dump", disk_full)
+    with pytest.raises(OSError):
+        propose([_candidate()], manifest_articles=[], queue_dir=queue)
+    monkeypatch.undo()
+    assert list(queue.glob("*.json")) == []
+    assert len(propose([_candidate()], manifest_articles=[], queue_dir=queue)["proposed"]) == 1
+
+
+def test_an_existing_candidate_is_never_rewritten_even_without_the_exists_check(tmp_path):
+    queue = tmp_path / "candidates"
+    queue.mkdir()
+    cand = _candidate()
+    (queue / f"{cand['id']}.json").write_text('{"status": "dismissed", "title": "Z"}')
+    monkeypatch_exists = type(queue).exists
+    try:
+        type(queue).exists = lambda self: False
+        out = propose([cand], manifest_articles=[], queue_dir=queue)
+    finally:
+        type(queue).exists = monkeypatch_exists
+    assert out["proposed"] == []
+    assert json.loads((queue / f"{cand['id']}.json").read_text())["status"] == "dismissed"
+
+
+def _cli(tmp_path, *extra):
+    manifest, queue, ingest_queue = _paths(tmp_path)
+    return discovery.main([
+        "books", "--manifest", str(manifest), "--queue-dir", str(queue),
+        "--ingest-queue-dir", str(ingest_queue), *extra,
+    ])
+
+
+def test_cli_refuses_a_missing_manifest_rather_than_skip_dedupe(tmp_path, subject_file, capsys):
+    search = tmp_path / "search.json"
+    search.write_text(json.dumps({"docs": [_doc()]}))
+    rc = discovery.main([
+        "books", "--search-file", str(search), "--manifest", str(tmp_path / "nope.json"),
+        "--queue-dir", str(tmp_path / "c"),
+    ])
+    assert rc == 2
+    assert "nope.json" in capsys.readouterr().err
+    assert not (tmp_path / "c").exists()
+
+
+@pytest.mark.parametrize("content", [None, "{not json", '{"error": "rate limited"}', "[1, 2]"])
+def test_cli_refuses_an_unreadable_or_unexpected_search(tmp_path, subject_file, capsys, content):
+    search = tmp_path / "search.json"
+    if content is not None:
+        search.write_text(content)
+    assert _cli(tmp_path, "--search-file", str(search)) == 2
+    assert capsys.readouterr().err.strip()
+
+
+def test_cli_catches_a_truncated_live_response(tmp_path, subject_file, monkeypatch, capsys):
+    import http.client
+
+    def torn(url):
+        raise http.client.IncompleteRead(b"{")
+
+    monkeypatch.setattr(discovery, "_fetch_json", torn)
+    assert _cli(tmp_path) == 2
+    assert "Catalogue search failed" in capsys.readouterr().err
+
+
+def test_cli_says_how_many_records_it_read_and_whether_results_were_cut_off(
+    tmp_path, subject_file, monkeypatch, capsys
+):
+    found = {"numFound": 120, "docs": [_doc(), _doc(key="/w/2", title="T", author_name=["X Y"])]}
+    monkeypatch.setattr(discovery, "_fetch_json", lambda url: found)
+    assert _cli(tmp_path, "--dry-run", "--limit", "2") == 0
+    out = capsys.readouterr().out
+    assert "Read 2 of 120 catalogue records; 1 name" in out
+    assert "--limit" in out
+
+
+def test_short_topic_words_are_not_required():
+    # "ESG" is three letters: the topic still hits on "sustainability" alone.
+    doc = _doc(title="Sustainability and the Firm", subject=[])
+    [c] = book_candidates({"docs": [doc]}, NAME, ("ESG/sustainability",))
+    assert c["confidence"] == 0.8
+
+
+def test_non_object_json_in_either_queue_is_ignored(tmp_path):
+    queue, ingest_queue = tmp_path / "c", tmp_path / "queue"
+    queue.mkdir()
+    ingest_queue.mkdir()
+    for d in (queue, ingest_queue):
+        (d / "list.json").write_text("[1, 2]")
+        (d / "torn.json").write_text('{"id": ')
+    out = propose([_candidate()], manifest_articles=[], queue_dir=queue,
+                  ingest_queue_dir=ingest_queue)
+    assert len(out["proposed"]) == 1
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        {"key": "other-key", "url": "https://openlibrary.org/works/OL8W"},
+        {"title": "Another title", "url": "https://openlibrary.org/works/OL9W"},
+    ],
+    ids=["same-title", "same-id"],
+)
+def test_dry_run_dedupes_within_one_batch_by_title_and_by_id(tmp_path, second):
+    out = propose([_candidate(), _candidate(**second)], manifest_articles=[],
+                  queue_dir=tmp_path / "c", dry_run=True)
+    assert len(out["proposed"]) == 1
+    assert len(out["already_proposed"]) == 1
