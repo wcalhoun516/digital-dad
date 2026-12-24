@@ -154,6 +154,37 @@ privacy, license, acquisition:{method, ref, at}, date_confidence}`. Named `prove
 field Ask Dad must filter on, since only `george` is quotable as his thinking.
 `data/inbox/` and `data/ingest/` are gitignored — private material is never committed.
 
+**Source discovery proposes, it never acquires** (roadmap #49). `discovery.py` turns a
+public listing into candidate records `{title, kind, url, evidence, confidence,
+how_to_obtain}` and files them in their own review queue, `data/ingest/candidates/`, apart
+from extracted material. `propose` sorts each candidate one of three ways:
+- **In the corpus:** its title or URL is in the manifest, or in a *pending* ingest-queue item.
+  Titles are compared letters and digits only. An item rejected at ingest review doesn't
+  count, since a bad scan is not the book.
+- **Already proposed:** a candidate file already has its id, title or URL. A reviewer's
+  `status` edit (`wanted`, `dismissed`, `obtained`) therefore survives later runs, even when
+  the catalogue lists the same book under another work.
+- **Proposed:** neither of those. It is written to a temporary file and hard-linked into place.
+  The link fails if the name is taken, so a file is never rewritten, and a failed write leaves
+  nothing behind to block the source.
+
+Slice 49a (`make discover-sources`) reads books from Open Library's search API, metadata
+only, searching the subject profile's name with honorifics dropped:
+- **Author match:** a record is kept only when an author matches on first and last name.
+  Middle names and suffixes (`Jr.`, `PhD`) are ignored; initials alone are not enough.
+- **Confidence:** 0.8 when every 4+-letter word of a profile topic appears as a whole word in
+  the title or catalogue subjects. Otherwise 0.5, with a namesake warning. One generic word
+  ("economic") is how a namesake looks on-topic.
+- **Odd fields:** catalogue fields of the wrong type are read as empty, never crashed on.
+- **Network:** the search is the module's one network call (`_fetch_json`, CLI only), and
+  `--search-file` runs offline.
+- **Refusals:** the CLI exits 2 when it cannot read the manifest (without it nothing dedupes)
+  or the search. It reports how many records it read, how many name the subject, and whether
+  `--limit` cut results off.
+
+Obtaining a source stays a human putting a legitimately acquired file in `data/inbox/`. This
+module never downloads, scrapes or circumvents.
+
 ## 2. Analysis (`analysis/`)
 
 CLI: `python -m analysis [modules] [--dry-run] [--force] [--remote] [--verbose]`. Modules run in

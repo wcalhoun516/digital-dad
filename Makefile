@@ -5,7 +5,7 @@ PYTHON := .venv/bin/python
 # package drops out of the gate. E501 is off for the source packages only (see pyproject).
 LINT_PATHS := analysis scraper viz training tools bin ingest console tests
 
-.PHONY: preference-prep retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject weekly-column send-weekly-column rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
+.PHONY: discover-sources preference-prep retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject weekly-column send-weekly-column rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
 
 scrape:
 	$(PYTHON) -m scraper $(ARGS)
@@ -39,6 +39,13 @@ ingest:
 # writes to the manifest. ARGS=--report for a read-only summary.
 ingest-review:
 	$(PYTHON) -m ingest.review $(ARGS)
+
+# Source discovery (roadmap #49): propose sources the corpus lacks into
+# data/ingest/candidates/ for a human to review. Proposes, never downloads a work.
+# Reads Open Library's catalogue (metadata only). ARGS=--dry-run writes nothing,
+# ARGS="--search-file search.json" runs offline on a saved response.
+discover-sources:
+	$(PYTHON) -m ingest.discovery books $(ARGS)
 
 # The primary modules, then the derived builders (intellectual-arc, reading-room, calhoun-isms,
 # entity-graph, entity-stance, contradictions) with their defaults — each skipped unless the

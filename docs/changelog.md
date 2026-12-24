@@ -4,6 +4,29 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-24
+
+- **Source discovery, first slice: books** (roadmap #49a). New `ingest/discovery.py` and
+  `make discover-sources` **propose** sources the corpus lacks and never acquire them.
+  Candidate records `{title, kind, url, evidence, confidence, how_to_obtain}` go into their own
+  review queue, `data/ingest/candidates/` (gitignored). A candidate is skipped when its title or
+  URL is already in the manifest or waiting in the ingest queue. Ids hash the proposer's stable
+  key, and files are created exclusively, so a reviewer's `status` edit (`wanted`, `dismissed`,
+  `obtained`) survives every later run. The books proposer reads Open Library's catalogue
+  search (metadata only) for the subject profile's name. It keeps works whose author matches
+  the first and last name, scoring 0.8 when a profile topic appears and 0.5 with a namesake
+  warning otherwise. `how_to_obtain` names the publisher and ISBN and says to buy a DRM-free or
+  print copy for `data/inbox/`. `--search-file` runs offline and `--dry-run` writes nothing.
+  A fresh-context review found two Important gaps, both fixed with tests that failed first.
+  (1) A dismissed book came back when the catalogue reordered duplicate works; dedupe now also
+  matches existing candidates by title and URL. (2) Substring topic matching gave a namesake
+  0.8 ("force" in "Air Force"); a topic now needs all its words, as whole words. It also
+  found eight minor issues (odd field types, name suffixes, a missing manifest, torn writes),
+  all fixed. Mutation pass: 43/43 killed.
+  Slice 49e (Forbes gaps) was dropped for now. Tonight's live coverage audit found 184/184
+  articles present, and its Wayback CDX source is one the scraper already uses, so it cannot
+  show what the scraper missed.
+
 ## 2026-12-23
 
 - **Psychoprofile map cache** (roadmap #68). `psychoprofile.MapCache` keeps one parsed map
