@@ -154,6 +154,22 @@ privacy, license, acquisition:{method, ref, at}, date_confidence}`. Named `prove
 field Ask Dad must filter on, since only `george` is quotable as his thinking.
 `data/inbox/` and `data/ingest/` are gitignored — private material is never committed.
 
+**Source discovery proposes, it never acquires** (roadmap #49). `discovery.py` turns a
+public listing into candidate records `{title, kind, url, evidence, confidence,
+how_to_obtain}` and files them in their own review queue, `data/ingest/candidates/`, apart
+from extracted material. `propose` skips a candidate whose title or URL is already in the
+manifest or waiting in the ingest queue (titles compared letters and digits only). It also
+skips one whose id already has a file. The id is a hash of the proposer's stable key (a
+catalogue id), so a reviewer's `status` edit (`wanted`, `dismissed`, `obtained`) is never
+overwritten by a later run. Files are opened exclusively. Slice 49a (`make
+discover-sources`) reads books from Open Library's search API, metadata only. It searches the
+subject profile's name with honorifics dropped. It keeps only records whose author matches the
+first and last name, and marks confidence 0.8 when a profile topic appears in the title or
+catalogue subjects, otherwise 0.5 with a namesake warning. The search is the module's one
+network call (`_fetch_json`, CLI only), and `--search-file` runs offline. Obtaining a source
+stays a human putting a legitimately acquired file in `data/inbox/`. This module never
+downloads, scrapes or circumvents.
+
 ## 2. Analysis (`analysis/`)
 
 CLI: `python -m analysis [modules] [--dry-run] [--force] [--remote] [--verbose]`. Modules run in
