@@ -93,7 +93,10 @@ retrain-check:
 
 # Execute the retrain when due: prepare -> preflight(--strict) -> train. Hours of local
 # GPU, so it is a deliberate target, not automation. --force runs anyway; --evaluate
-# also generates candidates and judges (paid T3 calls).
+# also generates candidates and judges (paid T3 calls). Training early-stops
+# (training/early_stop.py): whole-valid-set eval every steps_per_eval, stop after 4
+# evals without a 0.01 improvement, keep the best weights as adapters.safetensors.
+# --no-early-stop trains the full iters and keeps the last weights (plain mlx_lm.lora).
 #   make retrain ARGS="--run"
 #   make retrain ARGS="--run --evaluate"
 retrain:

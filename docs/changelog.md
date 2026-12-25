@@ -6,6 +6,21 @@ and never edits or removes existing ones. Newest on top.
 
 ## 2026-12-24
 
+- **LoRA early stopping.** The 2026-12-24 retrain kept its step-2000 adapter, 1,650 steps
+  past the best validation loss: it scored 1.247 bits/byte on the fixed held-out set, where the
+  step-350 weights scored 0.946. New `training/early_stop.py`, now the `train` step of
+  `make retrain`, wraps mlx_lm's own `train_model` with a validation callback. It scores the
+  **whole** validation set at every evaluation (`val_batches: -1`, overriding the YAML's 12,
+  which sampled a different 12 passages each time and moved by ±0.2). It snapshots the exact
+  weights that were scored to `best_adapters.safetensors`: mlx evaluates *before* step N's
+  update, so the `000N_adapters` checkpoint is one step later. It stops after 4 evaluations
+  with no improvement of at least 0.01, keeping `iters` as a cap. At the end it copies the
+  best snapshot to `adapters.safetensors` and records the curve in `early_stop.json`.
+  `--patience`, `--min-delta`, `--val-batches` and `--steps-per-eval` override it, and
+  `make retrain ARGS="--run --no-early-stop"` restores plain `mlx_lm.lora`. A 4-step smoke on
+  6 passages reloaded the kept adapter and reproduced its recorded validation loss exactly
+  (3.732). Caveat: validation is the fixed evaluation set, so choosing on it makes a later
+  test on that set slightly optimistic.
 - **Source discovery, first slice: books** (roadmap #49a). New `ingest/discovery.py` and
   `make discover-sources` **propose** sources the corpus lacks and never acquire them.
   Candidate records `{title, kind, url, evidence, confidence, how_to_obtain}` go into their own

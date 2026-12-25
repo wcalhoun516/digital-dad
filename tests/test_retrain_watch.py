@@ -220,3 +220,24 @@ def test_the_real_pipeline_hands_its_steps_an_offline_hub_env(tmp_path, monkeypa
     assert len(calls) == 3
     assert all(env and env["HF_HUB_OFFLINE"] == "1" for _, env in calls)
     assert calls[-1][1]["HF_HUB_CACHE"] == str(tmp_path / "hub")   # inherits the rest
+
+
+# --- early stopping (2026-12-24: the step-2000 adapter was kept, step 350 was best) ---
+
+def train_cmd(**kw):
+    cmds = {}
+    rw.run_pipeline(step=lambda n, c: cmds.setdefault(n, c) and 0, train=True,
+                    evaluate=False, **kw)
+    return cmds["train"]
+
+
+def test_training_runs_with_early_stopping_by_default():
+    cmd = train_cmd()
+    assert cmd[1:3] == ["-m", "training.early_stop"]
+    assert cmd[-2:] == ["--config", str(rw.CONFIG_PATH)]
+
+
+def test_early_stopping_can_be_turned_off_to_reproduce_an_old_run():
+    cmd = train_cmd(early_stop=False)
+    assert cmd[0].endswith("mlx_lm.lora")
+    assert cmd[-2:] == ["--config", str(rw.CONFIG_PATH)]
