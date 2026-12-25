@@ -52,12 +52,35 @@ def _get_client():
     return OpenAI(base_url=CONDUCTOR_BASE_URL, api_key="local")
 
 
+class EmbedderMismatch(RuntimeError):
+    """The conductor served vectors from a different embedder than the one requested."""
+
+
+def check_served_model(resp, requested: str) -> None:
+    """Refuse an embeddings response that another model served.
+
+    The conductor's embed fallback chain answers a pinned ``sbert-mpnet-v2`` request with
+    ``nomic-embed-text`` when sbert fails, and says so only in the response's ``model``.
+    Both are 768-d, so the vectors "work". Compared against the sbert index, they are
+    noise (2026-12-25: gold-set MRR 0.024). A response that names no model fails too,
+    because nothing shows it matches the index.
+    """
+    served = getattr(resp, "model", None)
+    if served != requested:
+        raise EmbedderMismatch(
+            f"asked the conductor for {requested!r} but {served!r} served the vectors; "
+            "they are not comparable with the pinned index. Restore the requested "
+            "embedder in the conductor rather than mixing vector spaces."
+        )
+
+
 def _embed_batch(texts: list[str]) -> list[list[float]]:
     """Embed a batch of texts via the conductor with sbert-mpnet-v2 pinned."""
     if not texts:
         return []
     client = _get_client()
     resp = client.embeddings.create(model=EMBED_MODEL, input=texts)
+    check_served_model(resp, EMBED_MODEL)
     # OpenAI shape: data is sorted by index already, but be defensive.
     items = sorted(resp.data, key=lambda d: d.index)
     return [item.embedding for item in items]
