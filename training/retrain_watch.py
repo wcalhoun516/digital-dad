@@ -153,12 +153,17 @@ def run_pipeline(
     train: bool = True,
     evaluate: bool = False,
     config: Path = CONFIG_PATH,
+    early_stop: bool = True,
 ) -> PipelineResult:
     """prepare → preflight → train → evaluate, stopping at the first non-zero exit.
 
     ``preflight`` runs ``--strict`` on purpose: it is the gate that caught a real
     train/heldout leak, and a run that forces past it produces numbers that cannot be
     compared to anything. ``evaluate`` is opt-in because the judge costs real money.
+
+    ``train`` goes through ``training.early_stop`` unless ``early_stop`` is False: it keeps
+    the best held-out weights and stops once they stall, where bare ``mlx_lm.lora`` keeps
+    the last ones (2026-12-24: step 2000 kept, step 350 best — 1.247 vs 0.946 bits/byte).
 
     The real steps run with the hub offline when the config's model is cached (roadmap
     #63): ``mlx_lm.lora`` is a subprocess, so the decision has to travel in its env.
@@ -174,8 +179,9 @@ def run_pipeline(
         ("preflight", [py, "-m", "training.finetune_preflight", "--strict"]),
     ]
     if train:
-        steps.append(("train", [str(ROOT / ".venv" / "bin" / "mlx_lm.lora"),
-                                "--config", str(config)]))
+        trainer = ([py, "-m", "training.early_stop"] if early_stop
+                   else [str(ROOT / ".venv" / "bin" / "mlx_lm.lora")])
+        steps.append(("train", [*trainer, "--config", str(config)]))
     if evaluate:
         steps.append(("evaluate", [py, "-m", "analysis.voice_candidates",
                                    "--arms", "gemma-plain,gemma-ft"]))
@@ -201,6 +207,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="run even if the corpus has not grown enough")
     parser.add_argument("--evaluate", action="store_true",
                         help="also generate candidates and judge (costs paid T3 calls)")
+    parser.add_argument("--no-early-stop", action="store_true",
+                        help="train for the config's full iters and keep the last weights "
+                        "(plain mlx_lm.lora), e.g. to reproduce a pre-2026-12-24 run")
     parser.add_argument("--min-new-tokens", type=int, default=DEFAULT_MIN_NEW_TOKENS)
     parser.add_argument("--state", type=Path, default=STATE_PATH)
     args = parser.parse_args(argv)
@@ -230,7 +239,8 @@ def main(argv: list[str] | None = None) -> int:
         print("\nNothing to do. Use --force to run anyway.")
         return 0
 
-    result = run_pipeline(train=True, evaluate=args.evaluate)
+    result = run_pipeline(train=True, evaluate=args.evaluate,
+                          early_stop=not args.no_early_stop)
     if not result.ok:
         print(f"\nPipeline FAILED at '{result.failed_at}'. State not updated.")
         return 2
