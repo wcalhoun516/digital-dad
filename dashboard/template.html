@@ -1878,6 +1878,13 @@ async function _fetchQueryEmbedding(text) {
     throw new Error('conductor returned ' + resp.status);
   }
   const data = await resp.json();
+  // The conductor's embed fallback can answer with another model (nomic-embed-text, also
+  // 768-d), and says so only here. Its vectors are not comparable with the index, so
+  // ranking with them would show noise as results. Refuse instead.
+  if (data.model !== SEMANTIC_SEARCH_CONFIG.pinnedModel) {
+    throw new Error('the conductor served ' + String(data.model) + ' instead of '
+      + SEMANTIC_SEARCH_CONFIG.pinnedModel + ', so results would be meaningless');
+  }
   return data.data[0].embedding;
 }
 

@@ -599,6 +599,8 @@ def _live_embed(base_url: str = CONDUCTOR_BASE_URL, batch_size: int = 16):
         raise ImportError(
             "openai package not installed. Run: pip install -e '.[analyze]'"
         ) from exc
+    from .semantic_search import check_served_model
+
     client = OpenAI(base_url=base_url, api_key="local")
 
     def embed(model_id: str, texts: list[str]) -> list[list[float]]:
@@ -608,6 +610,7 @@ def _live_embed(base_url: str = CONDUCTOR_BASE_URL, batch_size: int = 16):
         for start in range(0, len(texts), batch_size):
             chunk = texts[start : start + batch_size]
             resp = client.embeddings.create(model=model_id, input=chunk)
+            check_served_model(resp, model_id)
             items = sorted(resp.data, key=lambda d: d.index)
             vectors.extend(item.embedding for item in items)
         return vectors

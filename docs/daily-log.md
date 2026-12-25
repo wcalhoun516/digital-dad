@@ -2129,3 +2129,22 @@ Format:
   name to openlibrary.org); the owner runs `make discover-sources ARGS=--dry-run`. Category
   choice: no plans or pins; ingest was the least recent category with items (12-17). #36
   (OCR) is blocked because no OCR engine is installed (no tesseract, PIL or pyobjc).
+
+### 2026-12-25 — analysis — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/146
+- Source: roadmap:#56
+- Summary: Better retrieval, first slice, and a broken-retrieval find. A probe of dense vs
+  BM25 on the 13 gold queries gave dense MRR 0.024. Root cause: the conductor serves
+  `nomic-embed-text` for `sbert-mpnet-v2` requests (embed fallback chain, same 768 dims), so
+  every live query since about 12-16 (the conductor process start, under Xcode's Python 3.9)
+  was ranked against the 12-06 sbert index from another vector space. A fresh vector of an
+  article has cosine ~0.0 with its own stored row. This affected Ask Dad, rag_eval,
+  weekly-column retrieval and On This Day. Python and dashboard embed paths now raise
+  `EmbedderMismatch` on a served-model mismatch, with tests that failed first, including a
+  node test of the template's real `_fetchQueryEmbedding`. The owner was alerted
+  (fleet-alert): fix the conductor. New `analysis/hybrid_retrieval.py` (BM25 + RRF, 25 tests)
+  and `make retrieval-compare`. Measured in one space (nomic for corpus and queries): dense
+  0.859, BM25 0.833, hybrid 0.923 MRR, 2/0/11 vs dense, p=0.5. That is inconclusive, so
+  production is unchanged. The gold set is too easy (dense hits rank 1 on 10/13) to separate
+  the arms. Next slices: harder gold queries, then wire hybrid if it wins. Category choice: no
+  plans or pins; scraper and dashboard have no items; analysis was the least recent (12-19).

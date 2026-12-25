@@ -330,6 +330,23 @@ negation flip — so it surfaces *trends*, not ground-truth sentiment. The artif
 (names/years/scores only), so it's committable like `entity_graph.json`. Same byline/photo-credit
 exclusion. No conductor/network. (Roadmap #17.)
 
+`hybrid_retrieval.py` — pure, stdlib+numpy **BM25** (`BM25Index`, title + whole body) and
+**reciprocal-rank fusion** (`rrf_fuse`, `hybrid_rank`) of the dense cosine order with the BM25
+matches (roadmap #56). Only documents that contain a query term enter the lexical list, so a query
+with no word matches keeps the dense order. Not wired into production retrieval yet: see
+`retrieval_compare.py`.
+
+`retrieval_compare.py` — `make retrieval-compare`: dense vs BM25 vs hybrid on
+`eval/embedding_queries.json`, reusing `embedding_compare`'s metrics, paired sign test and gated
+verdict. It embeds the corpus **and** the queries fresh with one `--model`, never the stored index,
+so the arms are always measured in one vector space. Writes `data/analysis/retrieval_compare.json`.
+
+**Served-model guard.** `semantic_search.check_served_model` (used by `_embed_batch` and
+`embedding_compare._live_embed`) and the dashboard's `_fetchQueryEmbedding` refuse an embeddings
+response whose `model` is not the one requested (`EmbedderMismatch`). The conductor's embed
+fallback answers `sbert-mpnet-v2` with `nomic-embed-text`, also 768-d, so without the guard live
+queries were silently compared against the sbert index from another vector space (2026-12-25).
+
 `embedding_compare.py` — the **embedding-model comparison harness** behind decision **D2** ("evaluate
 alternatives before swapping the pinned `sbert-mpnet-v2`"). Run via `make embedding-compare`;
 owner-gated on conductor reachability. Following `rag_eval`/`voice_eval`, the one networked seam —
