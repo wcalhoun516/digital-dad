@@ -4,6 +4,19 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-25
+
+- **Embedder guard + hybrid retrieval harness** (roadmap #56, first slice). Measuring retrieval
+  showed dense search was broken: the conductor answers `sbert-mpnet-v2` requests with
+  `nomic-embed-text` (its embed fallback, same 768 dims), so live queries were compared against
+  the sbert index from another vector space. Gold-set MRR was 0.024. `semantic_search`,
+  `embedding_compare` and Ask Dad's `_fetchQueryEmbedding` now refuse a response whose `model`
+  is not the one requested (`EmbedderMismatch`). New `analysis/hybrid_retrieval.py` (pure BM25
+  + reciprocal-rank fusion) and `make retrieval-compare` (dense vs BM25 vs hybrid, corpus and
+  queries embedded fresh with one model). Measured in nomic space on 13 gold queries: dense MRR
+  0.859, BM25 0.833, hybrid 0.923 (2 wins, 0 losses, 11 ties; p=0.5, inconclusive). Production
+  retrieval stays dense-only.
+
 ## 2026-12-24
 
 - **LoRA early stopping.** The 2026-12-24 retrain kept its step-2000 adapter, 1,650 steps

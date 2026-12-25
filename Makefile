@@ -5,7 +5,7 @@ PYTHON := .venv/bin/python
 # package drops out of the gate. E501 is off for the source packages only (see pyproject).
 LINT_PATHS := analysis scraper viz training tools bin ingest console tests
 
-.PHONY: discover-sources preference-prep retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject weekly-column send-weekly-column rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check clean test lint fmt lint-json hooks verify verify-responsive
+.PHONY: discover-sources preference-prep retrain-check retrain voice-candidates scrape manifest-check manifest-dedup coverage-audit analyze training dashboard all serve share console search on-this-day send-on-this-day send-year-in-review adjudicate backfill-verdicts entity-graph calhoun-isms reading-room contradictions positions select-subject weekly-column send-weekly-column rag-eval voice-eval voice-style voice-trials embedding-compare embedding-queries-check retrieval-compare clean test lint fmt lint-json hooks verify verify-responsive
 
 scrape:
 	$(PYTHON) -m scraper $(ARGS)
@@ -267,6 +267,11 @@ embedding-compare:
 # no embedding — safe to run anywhere (CI, fresh clone). Exit 1 on any problem.
 embedding-queries-check:
 	$(PYTHON) -m analysis.embedding_compare --check
+
+# Dense vs BM25 vs hybrid (RRF) retrieval on the gold query set (roadmap #56). Embeds the
+# corpus and the queries fresh with one model (--model, default the pinned sbert-mpnet-v2).
+retrieval-compare:
+	$(PYTHON) -m analysis.retrieval_compare $(ARGS)
 
 # Voice-fidelity blind-A/B eval for the Geo-LLM fine-tune (plan 0008 step 26d). Owner-gated:
 # the judge pass makes conductor calls (defaults to paid T3), so it refuses to run if the
