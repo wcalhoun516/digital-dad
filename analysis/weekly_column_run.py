@@ -5,7 +5,13 @@ Wires the pieces that already exist, in the order the approved spec draws
 
     headlines ─┐
                ├─► subject_selection.select ─► build_evidence_pack ─► compose_verified ─► render_html
-    positions ─┘        (may be None)            (retrieve)          (generate + gate)
+    positions ─┘        (may be None)         (retrieve + relevance)  (generate + gate)
+
+**Retrieval runs on the headline; the subject decides which passages stay.** Live, a
+passage from an article with none of his claims on the subject must score
+``pack_relevance.MIN_RELEVANCE`` against the subject's centroid in the article index. The
+12-20 China column drifted onto oil without this. The pack keeps the dropped hits, and the
+run record counts them.
 
 It writes into the same gitignored ``data/cron/emails/`` as the other keepsakes, so
 ``delivery.latest_email_payload(kind="weekly-column")`` hands it to the Gmail draft (D9).
@@ -94,6 +100,13 @@ def _log(email_dir: Path, status: str, today: date, **fields) -> None:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
+def _pack(candidate: selection.Candidate, retrieve, relevance_for) -> dict:
+    """The evidence pack, gated on the subject when a scorer factory is given."""
+    relevance = relevance_for(candidate.position) if relevance_for else None
+    return build_evidence_pack(candidate.position, retrieve=retrieve, query=candidate.query,
+                               relevance=relevance)
+
+
 def _selection_fields(candidate: selection.Candidate) -> dict:
     return {"headline": candidate.headline, "position_id": candidate.subject_id,
             "position_subject": candidate.subject, "score": round(candidate.score, 4)}
@@ -112,6 +125,7 @@ def run(
     min_score: float = MIN_SCORE,
     max_attempts: int = DEFAULT_MAX_ATTEMPTS,
     author: str = DEFAULT_AUTHOR,
+    relevance_for=None,
 ) -> Outcome:
     """One weekly run. Only ``verified`` writes an email; every outcome logs one record. See
     the module docstring for what each outcome leaves on disk."""
@@ -126,7 +140,8 @@ def run(
         _log(email_dir, "nothing", today, num_headlines=len(headlines))
         return Outcome("nothing")
 
-    pack = build_evidence_pack(candidate.position, retrieve=retrieve, query=candidate.query)
+    pack = _pack(candidate, retrieve, relevance_for)
+    gate = {"dropped_passages": len(pack["relevance"]["dropped"])} if "relevance" in pack else {}
     stamp = today.isoformat()
     try:
         column = compose_verified(pack, generate=generate, article_text=article_text,
@@ -140,7 +155,7 @@ def run(
             "pack": pack,
         })
         _log(email_dir, "unverified", today, **_selection_fields(candidate),
-             attempts=exc.attempts, errors=len(exc.errors), failed_file=str(failed))
+             attempts=exc.attempts, errors=len(exc.errors), failed_file=str(failed), **gate)
         return Outcome("unverified", candidate, pack, exc.column, exc.errors, [failed])
 
     # Render before writing anything: a render error leaves no half-written email behind.
@@ -160,7 +175,7 @@ def run(
     # that was never fully written.
     _log(email_dir, "verified", today, subject=subject_line, **_selection_fields(candidate),
          attempts=column["attempts"], warnings=len(column.get("warnings") or []),
-         email_file=str(html_path))
+         email_file=str(html_path), **gate)
     return Outcome("verified", candidate, pack, column, [], [html_path, json_path])
 
 
@@ -196,6 +211,14 @@ def _live_retrieve():
     return retrieve()
 
 
+def _live_relevance():
+    """``position -> scorer`` over the sbert article index on disk. No conductor call."""
+    from .pack_relevance import load_index, subject_relevance
+
+    vectors, slugs = load_index()
+    return lambda position: subject_relevance(position, vectors, slugs)
+
+
 def _live_generate():
     """The conductor at T2. ``sources`` declare provenance, as every corpus caller must."""
     from .predictions import _call, _get_client
@@ -223,14 +246,17 @@ def _live_article_text():
 # ---------------------------------------------------------------------------
 
 
-def _dry_run(headlines, positions, *, embed, retrieve, today, min_score, author) -> int:
+def _dry_run(headlines, positions, *, embed, retrieve, today, min_score, author,
+             relevance_for=None) -> int:
     """Selection and the prompt that would be sent. Never composes, never writes."""
     ranked = selection.rank(headlines, positions, embed=embed, today=today)
     chosen = selection._choose(ranked, min_score)
     print(selection.render(ranked, chosen))
     if chosen is None:
         return 0
-    pack = build_evidence_pack(chosen.position, retrieve=retrieve, query=chosen.query)
+    pack = _pack(chosen, retrieve, relevance_for)
+    for hit in (pack.get("relevance") or {}).get("dropped", []):
+        print(f"dropped off-subject: {hit['slug']} ({hit['score']})")
     print("\n--- prompt (dry run: not sent) ---\n")
     print(build_prompt(pack, author=author))
     return 0
@@ -280,12 +306,14 @@ def main(argv: list[str] | None = None) -> int:
                         min_score=args.min_score, author=args.author)
     if args.dry_run:
         return _dry_run(headlines, positions, embed=_live_embed, retrieve=_live_retrieve(),
-                        today=today, min_score=args.min_score, author=args.author)
+                        today=today, min_score=args.min_score, author=args.author,
+                        relevance_for=_lazy(_live_relevance))
 
     outcome = run(headlines, positions, embed=_live_embed, retrieve=_lazy(_live_retrieve),
                   generate=_lazy(_live_generate), article_text=_lazy(_live_article_text),
                   today=today, email_dir=args.email_dir, min_score=args.min_score,
-                  max_attempts=args.max_attempts, author=args.author)
+                  max_attempts=args.max_attempts, author=args.author,
+                  relevance_for=_lazy(_live_relevance))
     if outcome.status == "no-headlines":
         print(no_headlines, file=sys.stderr)
     elif outcome.status == "nothing":

@@ -174,6 +174,82 @@ class TestBuildEvidencePack:
         build_evidence_pack(position, retrieve=_retrieve([_hit("a")]))
         assert repr(position) == before
 
+    def test_ungated_pack_has_no_relevance_record(self):
+        pack = build_evidence_pack(_position([_claim("a", "2020-01-01")]),
+                                   retrieve=_retrieve([_hit("b")]))
+        assert "relevance" not in pack
+
+
+def _scores(**by_slug):
+    return lambda slug: by_slug.get(slug)
+
+
+class TestRelevanceGate:
+    """A retrieved passage must be on the subject before it can shape the column (12-20)."""
+
+    def _pack(self, hits, scores, **kw):
+        position = _position([_claim("a", "2020-01-01")])
+        return build_evidence_pack(position, retrieve=_retrieve(hits), relevance=scores,
+                                   min_relevance=0.2, **kw)
+
+    def test_an_off_subject_passage_is_dropped(self):
+        pack = self._pack([_hit("on"), _hit("off")], _scores(on=0.5, off=-0.1))
+        assert [s["slug"] for s in pack["sources"]] == ["a", "on"]
+
+    def test_an_unscored_passage_is_dropped(self):
+        # Not in the index, or the subject has no indexed article: unproven, so out.
+        pack = self._pack([_hit("unknown")], _scores())
+        assert [s["slug"] for s in pack["sources"]] == ["a"]
+
+    def test_the_threshold_itself_passes(self):
+        pack = self._pack([_hit("edge")], _scores(edge=0.2))
+        assert "edge" in [s["slug"] for s in pack["sources"]]
+
+    def test_a_claim_article_is_never_dropped(self):
+        # His claims put it on the subject, whatever its vector says.
+        pack = self._pack([_hit("a")], _scores(a=-0.9))
+        assert pack["sources"][0]["passage"] == "passage from a"
+        assert pack["relevance"]["dropped"] == []
+
+    def test_dropped_passages_are_recorded_with_their_scores(self):
+        pack = self._pack([_hit("off"), _hit("unknown")], _scores(off=-0.1234567))
+        assert pack["relevance"]["min"] == 0.2
+        assert pack["relevance"]["dropped"] == [
+            {"slug": "off", "title": "Title off", "score": -0.1235},
+            {"slug": "unknown", "title": "Title unknown", "score": None},
+        ]
+
+    def test_kept_passage_sources_carry_their_score(self):
+        pack = self._pack([_hit("on")], _scores(on=0.456789))
+        assert next(s for s in pack["sources"] if s["slug"] == "on")["relevance"] == 0.4568
+
+    def test_dropped_passages_do_not_spend_the_budget(self):
+        hits = [_hit("off1"), _hit("off2"), _hit("on1"), _hit("on2"), _hit("on3")]
+        scores = _scores(off1=0.0, off2=0.0, on1=0.5, on2=0.5, on3=0.5)
+        pack = self._pack(hits, scores, max_passages=2)
+        assert [s["slug"] for s in pack["sources"] if not s["claims"]] == ["on1", "on2"]
+
+    def test_the_gate_over_fetches_so_the_filter_leaves_room(self):
+        retrieve = _retrieve([])
+        build_evidence_pack(_position([_claim("a", "2020-01-01")]), retrieve=retrieve,
+                            relevance=_scores(), max_passages=4)
+        assert retrieve.calls[0][1] == 4 * 3 + 1
+
+    def test_numpy_scores_still_serialise(self):
+        import json
+
+        import numpy as np
+
+        pack = self._pack([_hit("on"), _hit("off")],
+                          _scores(on=np.float64(0.5), off=np.float32(-0.5)))
+        json.dumps(pack)
+
+    def test_dropped_passages_never_reach_the_prompt(self):
+        pack = self._pack([_hit("off", snippet="Hormuz tanker rates")], _scores(off=-0.3))
+        prompt = build_prompt(pack)
+        assert "Hormuz" not in prompt
+        assert "Title off" not in prompt
+
     def test_position_with_no_claims_is_refused(self):
         # No claims means no position: there is nothing he held, so nothing to write about.
         with pytest.raises(ValueError):

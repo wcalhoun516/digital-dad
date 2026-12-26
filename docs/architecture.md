@@ -553,6 +553,20 @@ are the feeds, `sbert-mpnet-v2`, `semantic_search` and the conductor at T2 (loca
 paid). `make weekly-column ARGS=--dry-run` prints the prompt without composing, and `--offline`
 needs no network or conductor. Not wired into the weekly job (`bin/`, owner).
 
+`pack_relevance.py`: the weekly column's **on-subject test for retrieved passages** (roadmap
+#45). Retrieval runs on the headline, and on 2026-12-20 it pulled oil and inflation pieces into
+a China column. The citation gate can't see that, because every quote was genuine.
+`subject_relevance(position, vectors, slugs)` returns `slug -> score`: the **centred** cosine of
+an article to the mean vector of the position's own claim articles, all read from the sbert
+article index on disk (`load_index`, which fails loud on a missing or misaligned index). It
+never calls the conductor, so a substituted embedder cannot mix vector spaces here.
+`build_evidence_pack(..., relevance=, min_relevance=)` keeps a passage-only source only at
+`MIN_RELEVANCE` (0.10, calibrated 2026-12-26; see the constant's comment) or above. An
+unscored one is dropped, and claim articles are always kept. The drops are listed in
+`pack["relevance"]` and counted in the run record (`dropped_passages`), and they never reach
+the prompt. The runner builds the scorer lazily (`_live_relevance`), so a quiet week never
+loads the index.
+
 `citation_gate.py` — the weekly column's **publish gate** (roadmap #46). Pure, stdlib only, and
 it **fails closed**. `verify(column, pack, *, article_text) -> GateResult` (`ok`, `errors`,
 `warnings`) checks four rules. The column is not empty. Every `[n]` is a source in the pack.
