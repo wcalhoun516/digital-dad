@@ -28,6 +28,12 @@ built from the position's own tally in ``render_html``. The composer is told the
 and is *not* asked to state it, so a model cannot round 2-of-5 up to "usually right". The tally
 is the whole subject's, not just the claims chosen for the pack.
 
+**A retrieved passage must be on the subject.** Retrieval runs on this week's headline, which
+is about the news, not his position. With a ``relevance`` scorer (the runner passes
+``pack_relevance.subject_relevance``), a passage from an article that holds none of his claims
+on the subject enters only if it scores at least ``min_relevance``. An unscored one stays out.
+Dropped hits are listed in ``pack["relevance"]`` for the audit, and never reach the prompt.
+
 **``render_html`` fails closed on its own.** A marker with no source raises instead of
 rendering a dead footnote. That duplicates one line of the gate on purpose: if a later runner
 is ever wired without ``verify``, a fabricated citation still cannot reach the family.
@@ -42,6 +48,7 @@ import re
 
 from .adjudicate import VALID_VERDICTS
 from .citation_gate import verify
+from .pack_relevance import MIN_RELEVANCE
 from .subject import load_subject
 from .year_in_review import _TALLY_PHRASE, _VERDICT_COLOR, ADJUDICATED_VERDICTS, _join_clauses
 
@@ -51,6 +58,9 @@ DEFAULT_AUTHOR = load_subject().name  # the subject file, roadmap #67
 
 DEFAULT_MAX_CLAIMS = 6
 DEFAULT_MAX_PASSAGES = 4
+# With the relevance gate on, retrieve this many times the passage budget, so the hits the
+# gate drops cannot leave the pack short.
+RELEVANCE_OVERFETCH = 3
 
 
 def _select_claims(claims: list[dict], max_claims: int) -> list[dict]:
@@ -78,12 +88,19 @@ def build_evidence_pack(
     query: str | None = None,
     max_claims: int = DEFAULT_MAX_CLAIMS,
     max_passages: int = DEFAULT_MAX_PASSAGES,
+    relevance=None,
+    min_relevance: float = MIN_RELEVANCE,
 ) -> dict:
     """His claims on a subject plus supporting passages, numbered ``[1..n]`` per article.
 
     ``retrieve(query, top_k)`` returns ranked articles carrying ``slug``/``title``/``url``/
     ``date``/``snippet`` (``rag_eval._live_retrieve`` is the live shape). ``query`` defaults
     to the subject; a runner passes this week's headline so the passages fit the news.
+
+    ``relevance(slug)`` (optional) scores a retrieved article against the subject, or returns
+    ``None`` when it cannot. With it, a passage-only source needs a score of at least
+    ``min_relevance``. Claim articles are always kept, because his claims put them on the
+    subject. Hits that are dropped are recorded in ``pack["relevance"]["dropped"]``.
     """
     claims = position.get("claims") or []
     if not claims:
@@ -99,8 +116,10 @@ def build_evidence_pack(
     query = query or position["subject"]
     # Retrieval will often return the claim articles too; leave room so they cannot crowd
     # out the new passages the budget is for.
-    hits = retrieve(query, max_passages + len(by_slug))
+    fetch = max_passages * (RELEVANCE_OVERFETCH if relevance else 1)
+    hits = retrieve(query, fetch + len(by_slug))
     added = 0
+    dropped: list[dict] = []
     for hit in hits:
         text = (hit.get("snippet") or "").strip()
         if not text:
@@ -109,15 +128,25 @@ def build_evidence_pack(
         if slug in by_slug:
             by_slug[slug]["passage"] = by_slug[slug]["passage"] or text
         elif added < max_passages:
+            score = None
+            if relevance:
+                raw = relevance(slug)
+                score = None if raw is None else round(float(raw), 4)
+                if score is None or score < min_relevance:
+                    dropped.append({"slug": slug, "title": hit.get("title") or "",
+                                    "score": score})
+                    continue
             by_slug[slug] = _new_source(hit, hit.get("date", ""))
             by_slug[slug]["passage"] = text
+            if relevance:
+                by_slug[slug]["relevance"] = score
             added += 1
 
     sources = sorted(by_slug.values(), key=lambda s: (s["date"], s["slug"]))
     for n, source in enumerate(sources, 1):
         source["n"] = n
 
-    return {
+    pack = {
         "position_id": position.get("id"),
         "subject": position["subject"],
         "query": query,
@@ -125,6 +154,9 @@ def build_evidence_pack(
         "record": {v: (position.get("record") or {}).get(v, 0) for v in VALID_VERDICTS},
         "sources": sources,
     }
+    if relevance:
+        pack["relevance"] = {"min": min_relevance, "dropped": dropped}
+    return pack
 
 
 
