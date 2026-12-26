@@ -296,6 +296,71 @@ class TestDraftPathAcrossRuns:
         assert _payload(tmp_path) is None
 
 
+class RetrieveHits:
+    """Two passage-only hits: one on the subject, one that only shares the news's words."""
+
+    def __call__(self, query, top_k):
+        return [{"slug": s, "title": f"Title {s}", "date": "2024-01-01",
+                 "url": f"https://example.com/{s}", "snippet": f"passage from {s}"}
+                for s in ("fed-extra", "oil-piece")][:top_k]
+
+
+class TestRelevanceGate:
+    """The headline retrieves; the subject decides which passages may stay (12-20 drift)."""
+
+    def _gated(self, tmp_path, **kw):
+        seen = []
+
+        def relevance_for(position):
+            seen.append(position["id"])
+            return {"fed-extra": 0.6, "oil-piece": -0.2}.get
+
+        outcome = runner.run(
+            FED_NEWS, _positions(), embed=fake_embed, retrieve=RetrieveHits(),
+            generate=Generate(GOOD), article_text=lambda slug: BODY, today=TODAY,
+            email_dir=tmp_path / "emails", relevance_for=relevance_for, **kw)
+        return outcome, seen
+
+    def test_scored_against_the_selected_position(self, tmp_path):
+        _, seen = self._gated(tmp_path)
+        assert seen == ["pos:fed"]
+
+    def test_an_off_subject_passage_never_reaches_the_composer(self, tmp_path):
+        outcome, _ = self._gated(tmp_path)
+        slugs = [s["slug"] for s in outcome.pack["sources"]]
+        assert "fed-extra" in slugs and "oil-piece" not in slugs
+        assert outcome.pack["relevance"]["dropped"][0]["slug"] == "oil-piece"
+
+    def test_the_run_record_counts_dropped_passages(self, tmp_path):
+        outcome, _ = self._gated(tmp_path)
+        assert outcome.status == "verified"
+        [record] = _records(tmp_path)
+        assert record["dropped_passages"] == 1
+
+    def test_the_saved_pack_keeps_the_drop_audit(self, tmp_path):
+        self._gated(tmp_path)
+        saved = json.loads((tmp_path / "emails" / "weekly_column_2026-12-19.json").read_text())
+        assert saved["pack"]["relevance"]["dropped"][0]["slug"] == "oil-piece"
+
+    def test_an_unverified_record_counts_them_too(self, tmp_path):
+        seen = []
+        outcome = runner.run(
+            FED_NEWS, _positions(), embed=fake_embed, retrieve=RetrieveHits(),
+            generate=Generate(BAD), article_text=lambda slug: BODY, today=TODAY,
+            email_dir=tmp_path / "emails", max_attempts=1,
+            relevance_for=lambda position: seen.append(1) or {"oil-piece": -0.2}.get)
+        assert outcome.status == "unverified"
+        assert _records(tmp_path)[0]["dropped_passages"] == 2  # fed-extra unscored here
+
+    def test_without_a_scorer_the_pack_is_ungated(self, tmp_path):
+        outcome = runner.run(
+            FED_NEWS, _positions(), embed=fake_embed, retrieve=RetrieveHits(),
+            generate=Generate(GOOD), article_text=lambda slug: BODY, today=TODAY,
+            email_dir=tmp_path / "emails")
+        assert "relevance" not in outcome.pack
+        assert "dropped_passages" not in _records(tmp_path)[0]
+
+
 class TestDeliveryKind:
     def test_weekly_column_is_a_delivery_kind_with_its_own_log(self, tmp_path):
         assert email_kind("weekly-column").label == "Weekly Column"
@@ -324,6 +389,7 @@ def live(monkeypatch):
     monkeypatch.setattr(runner, "_live_retrieve", lambda: Retrieve())
     monkeypatch.setattr(runner, "_live_generate", lambda: generate)
     monkeypatch.setattr(runner, "_live_article_text", lambda: (lambda slug: BODY))
+    monkeypatch.setattr(runner, "_live_relevance", lambda: (lambda position: (lambda slug: 1.0)))
     return seams, generate
 
 
@@ -368,6 +434,43 @@ class TestCli:
         for name in ("_live_retrieve", "_live_generate", "_live_article_text"):
             monkeypatch.setattr(runner, name, boom)
         assert runner.main(self._argv(tmp_path)) == 0
+
+    def test_a_quiet_week_never_loads_the_relevance_index(self, tmp_path, live, monkeypatch):
+        def boom():
+            raise AssertionError("loaded the article index on a quiet week")
+
+        live[0]["headlines"] = QUIET_NEWS
+        monkeypatch.setattr(runner, "_live_relevance", boom)
+        assert runner.main(self._argv(tmp_path)) == 0
+
+    def test_a_live_run_gates_the_pack(self, tmp_path, live, monkeypatch):
+        monkeypatch.setattr(runner, "_live_retrieve", lambda: RetrieveHits())
+        monkeypatch.setattr(runner, "_live_relevance",
+                            lambda: (lambda position: {"fed-extra": 0.6}.get))
+        assert runner.main(self._argv(tmp_path)) == 0
+        saved = json.loads((tmp_path / "emails" / "weekly_column_2026-12-19.json").read_text())
+        assert [d["slug"] for d in saved["pack"]["relevance"]["dropped"]] == ["oil-piece"]
+
+    def test_dry_run_gates_the_pack_and_lists_what_it_dropped(self, tmp_path, live,
+                                                             monkeypatch, capsys):
+        monkeypatch.setattr(runner, "_live_retrieve", lambda: RetrieveHits())
+        monkeypatch.setattr(runner, "_live_relevance",
+                            lambda: (lambda position: {"fed-extra": 0.6, "oil-piece": -0.2}.get))
+        assert runner.main(self._argv(tmp_path, "--dry-run")) == 0
+        out = capsys.readouterr().out
+        assert "dropped off-subject: oil-piece (-0.2)" in out
+        assert "passage from oil-piece" not in out
+        assert "passage from fed-extra" in out
+
+    def test_offline_never_loads_the_relevance_index(self, tmp_path, monkeypatch, capsys):
+        def boom(*a, **k):
+            raise AssertionError("offline loaded the article index")
+
+        monkeypatch.setattr(runner, "_live_relevance", boom)
+        heads = tmp_path / "heads.txt"
+        heads.write_text("Fed holds rates as inflation lingers\n")
+        argv = self._argv(tmp_path, "--offline", "--headlines", str(heads), "--min-score", "0")
+        assert runner.main(argv) == 0
 
     def test_dry_run_prints_the_prompt_and_never_composes(self, tmp_path, live, capsys):
         assert runner.main(self._argv(tmp_path, "--dry-run")) == 0

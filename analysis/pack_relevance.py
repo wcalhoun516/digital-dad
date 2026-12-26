@@ -31,8 +31,8 @@ from .semantic_search import EMBEDDINGS_PATH, METADATA_PATH
 # articles): recall on a subject's own articles is 0.86 at 0.10 and 0.81 at 0.15. All four
 # off-topic pieces that drifted the 12-20 China column score below 0 against china-economy
 # (-0.09 to -0.32). A dropped passage costs little, because the pack keeps his claims. A kept
-# off-topic one bends the column. Re-measure when the embedder or the index changes
-# (`make relevance-calibrate`).
+# off-topic one bends the column. Re-measure the same way when the embedder or the index
+# changes: hold out each claim article, build the centroid from the rest, and score it.
 MIN_RELEVANCE = 0.10
 
 Score = Callable[[str], float | None]
