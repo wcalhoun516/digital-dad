@@ -2148,3 +2148,21 @@ Format:
   production is unchanged. The gold set is too easy (dense hits rank 1 on 10/13) to separate
   the arms. Next slices: harder gold queries, then wire hybrid if it wins. Category choice: no
   plans or pins; scraper and dashboard have no items; analysis was the least recent (12-19).
+
+### 2026-12-26 — family — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/147
+- Source: roadmap:#45
+- Summary: Evidence-pack relevance gate for the weekly column (the 12-20 follow-up: a
+  headline-only query pulled oil and inflation pieces into a China column). New
+  `analysis/pack_relevance.py` gives a centred-centroid score from the sbert article index on
+  disk (no conductor). `build_evidence_pack(relevance=)` drops a passage-only source under
+  `MIN_RELEVANCE` 0.10 or with no score. Claim articles are always kept. Drops are recorded in
+  the pack and the run record, never prompted. The runner builds the scorer lazily, in the
+  run and the dry run. Calibrated live: leave-one-out recall 0.86, and the 12-20 drift pieces
+  score below 0. Lexical rules were tried first and rejected (≤0.70 recall). Live BM25 smoke:
+  the China pack swaps three off-topic pieces for China articles, and the Fed and gas packs
+  are unchanged. Noticed: the conductor still serves `nomic-embed-text` for `sbert-mpnet-v2`,
+  so a live `make weekly-column` now stops at selection with `EmbedderMismatch` (correct, fail
+  closed; the conductor fix is the owner's). Category choice: no plans or pins; the last 7
+  entries are contiguous with the merged PRs. Scraper and dashboard have no items, and
+  family was the least recent (12-20).

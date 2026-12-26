@@ -4,6 +4,25 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-26
+
+- **Weekly column: off-subject passages stay out of the evidence pack** (roadmap #45). The
+  pack retrieves on this week's headline. On 12-20 that pulled oil and inflation pieces into a
+  China column, and the citation gate could not catch it because every quote was genuine. New
+  `analysis/pack_relevance.py` scores a retrieved article against the selected subject: the
+  centred cosine to the mean vector of the subject's own claim articles, read from the sbert
+  article index on disk, with no conductor call. `build_evidence_pack(..., relevance=)` keeps a
+  passage from an article with none of his claims only at `MIN_RELEVANCE` 0.10 or above. An
+  unscored passage is dropped. Claim articles are always kept, and retrieval over-fetches 3×
+  so the drops do not leave the pack short. Drops are listed in `pack["relevance"]`, counted in
+  the run record (`dropped_passages`) and printed by the dry run. They never reach the prompt.
+  Calibration (live index, 107 subjects, leave-one-out over 240 held-out claim articles):
+  recall 0.86 at 0.10. The four pieces that drifted the 12-20 column score −0.09 to −0.32.
+  Two lexical rules were measured first and rejected (at best 0.70 recall while admitting
+  20–50% of the corpus). Live smoke with BM25 retrieval: the China-exports pack loses its
+  transitory-inflation, tariffs and Venezuela pieces and gains four China articles. The Fed
+  and gas-price packs are unchanged.
+
 ## 2026-12-25
 
 - **Embedder guard + hybrid retrieval harness** (roadmap #56, first slice). Measuring retrieval
