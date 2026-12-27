@@ -337,3 +337,167 @@ def test_a_bad_alias_map_in_the_chosen_subject_fails_at_import(tmp_path, monkeyp
         monkeypatch.delenv("DIGITAL_DAD_SUBJECT")
         importlib.reload(ea)  # back to the committed profile for every later test
     assert dict(ea.ALIASES) == MAIN_ALIASES
+
+
+# ---------------------------------------------------------------------------
+# Byline names: the subject's own name and bio are not subjects he writes about
+# ---------------------------------------------------------------------------
+
+# The exclude sets as they were on main at 92a9316, copied by hand. Moving the subject's own
+# byline into the profile must leave Dad's entity graph, stance and contradictions unchanged.
+MAIN_GRAPH_EXCLUDE = frozenset({
+    "getty images", "afp", "getty",
+    "george calhoun", "calhoun", "rafael", "stevens",
+})
+MAIN_CONTRADICTIONS_EXCLUDE = frozenset({
+    "George Calhoun", "Calhoun", "Rafael", "Stevens", "Getty Images", "AFP", "Photo",
+})
+MAIN_STANCE_EXCLUDE = MAIN_GRAPH_EXCLUDE | {
+    "photo", "photographer", "photos", "illustration", "image",
+}
+
+
+def test_default_subject_byline_names():
+    assert load_subject().byline_names == ("George Calhoun", "Calhoun", "Rafael", "Stevens")
+
+
+def test_default_entity_graph_exclude_is_identical_to_main():
+    from analysis import entity_graph as eg
+
+    assert eg._DEFAULT_EXCLUDE == MAIN_GRAPH_EXCLUDE
+
+
+def test_default_contradictions_exclude_is_identical_to_main():
+    from analysis import contradictions as c
+
+    assert c._DEFAULT_EXCLUDE == MAIN_CONTRADICTIONS_EXCLUDE
+
+
+def test_default_entity_stance_exclude_is_identical_to_main():
+    from analysis import entity_stance as es
+
+    assert es._resolve_exclude(None) == MAIN_STANCE_EXCLUDE
+
+
+@pytest.fixture
+def ada_with_byline(tmp_path):
+    data = {**ADA, "byline_names": ["Ada Example", "Example", "Rotterdam School"]}
+    return load_subject(_write(tmp_path, data))
+
+
+def test_a_second_subjects_byline_is_excluded_from_the_graph_and_calhoun_is_not(
+    ada_with_byline,
+):
+    from analysis import entity_graph as eg
+
+    exclude = eg.default_exclude(ada_with_byline)
+    assert {"ada example", "example", "rotterdam school"} <= exclude
+    assert {"getty images", "afp", "getty"} <= exclude  # page furniture stays
+    assert not {"george calhoun", "calhoun", "rafael", "stevens"} & exclude
+
+
+def test_a_second_subjects_byline_is_excluded_from_contradictions_and_calhoun_is_not(
+    ada_with_byline,
+):
+    from analysis import contradictions as c
+
+    exclude = c.default_exclude(ada_with_byline)
+    assert {"Ada Example", "Example", "Rotterdam School"} <= exclude
+    assert {"Getty Images", "AFP", "Photo"} <= exclude
+    assert not {"George Calhoun", "Calhoun", "Rafael", "Stevens"} & exclude
+
+
+def test_a_second_subjects_byline_drops_their_name_from_the_built_graph(ada_with_byline):
+    from analysis import entity_graph as eg
+
+    record = {"people": [["Ada Example", 3], ["Jerome Powell", 3]], "orgs": []}
+    names = {n for n, _ in eg.article_entities(
+        record, exclude=eg.default_exclude(ada_with_byline), aliases=False
+    )}
+    assert "Jerome Powell" in names
+    assert "Ada Example" not in names
+
+
+def test_byline_names_are_optional(tmp_path):
+    assert load_subject(_write(tmp_path, ADA)).byline_names == ()
+
+
+@pytest.mark.parametrize("key", ["byline_names", "author_names"])
+@pytest.mark.parametrize("value", ["Ada Example", [""], ["  "], [3], {"Ada": 1}])
+def test_name_lists_must_be_lists_of_nonblank_strings(tmp_path, key, value):
+    with pytest.raises(ValueError, match=key):
+        load_subject(_write(tmp_path, {**ADA, key: value}))
+
+
+# ---------------------------------------------------------------------------
+# Author names: which document authors are the subject (ingest authorship)
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    ("author", "want"),
+    [
+        ("George Calhoun", True),
+        ("GEORGE CALHOUN", True),
+        ("Calhoun, George", True),
+        ("Jane Smith", False),
+        ("", False),
+    ],
+)
+def test_default_subject_recognises_his_authorship_as_main_did(author, want):
+    # main matched `"calhoun" in author.lower()` in the docx, epub and pdf handlers.
+    assert load_subject().is_author(author) is want
+
+
+def test_a_subject_with_no_author_names_owns_nothing_so_ingest_fails_closed(tmp_path):
+    subject = load_subject(_write(tmp_path, ADA))
+    assert subject.author_names == ()
+    assert subject.is_author("Prof. Ada Example") is False
+
+
+@pytest.fixture
+def ada_author(tmp_path, monkeypatch):
+    subject = load_subject(_write(tmp_path, {**ADA, "author_names": ["Example"]}))
+    monkeypatch.setattr("ingest.extract.SUBJECT", subject)
+    return subject
+
+
+def test_ingest_files_the_second_subjects_docx_as_theirs(tmp_path, ada_author):
+    from ingest.handlers.docx import extract_docx
+    from tests.test_ingest_docx import para, write_docx
+
+    core = {"title": "Ports", "creator": "Ada Example"}
+    result = extract_docx(write_docx(tmp_path / "a.docx", para("Text."), core=core))
+    assert result.meta["authorship"] != "other"
+    assert not any("author" in w for w in result.warnings)
+
+
+def test_ingest_files_a_calhoun_docx_as_other_for_a_second_subject(tmp_path, ada_author):
+    from ingest.handlers.docx import extract_docx
+    from tests.test_ingest_docx import para, write_docx
+
+    core = {"title": "Money", "creator": "George Calhoun"}
+    result = extract_docx(write_docx(tmp_path / "a.docx", para("Text."), core=core))
+    assert result.meta["authorship"] == "other"
+    assert any("not Prof. Ada Example" in w for w in result.warnings)
+
+
+def test_ingest_files_a_calhoun_epub_as_other_for_a_second_subject(tmp_path, ada_author):
+    from ingest.extract import extract
+    from tests.test_ingest_epub import _one_chapter, write_epub
+
+    args = _one_chapter(metadata={"title": "Money", "creator": "George Calhoun"})
+    path = write_epub(tmp_path / "b.epub", args["chapters"], metadata=args["metadata"])
+    result = extract(path)
+    assert result.meta["authorship"] == "other"
+    assert any("not Prof. Ada Example" in w for w in result.warnings)
+
+
+def test_ingest_files_a_calhoun_pdf_as_other_for_a_second_subject(tmp_path, ada_author):
+    pytest.importorskip("pypdf")
+    from ingest.extract import extract
+    from tests.test_ingest_pdf import write_pdf
+
+    info = {"Title": "Money", "Author": "George Calhoun"}
+    result = extract(write_pdf(tmp_path / "c.pdf", [["Text."]], info))
+    assert result.meta["authorship"] == "other"
+    assert any("not Prof. Ada Example" in w for w in result.warnings)

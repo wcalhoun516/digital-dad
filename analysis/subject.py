@@ -5,7 +5,7 @@ Forbes contributor who writes about …") read these fields instead of hard-codi
 second subject is a new file under ``subjects/``, not a code edit (``goals.md`` § *Assume a
 second subject*).
 
-The file is small JSON with four required keys and one optional key:
+The file is small JSON with four required keys and three optional keys:
 
 ``name``    how prompts name the author ("Dr. George Calhoun")
 ``outlet``  where the writing appeared ("Forbes"), used as "a Forbes article"
@@ -14,6 +14,14 @@ The file is small JSON with four required keys and one optional key:
 ``entity_aliases``  optional; the curated synonym groups ``entity_aliases.canonicalize``
             applies, as ``[{"canonical", "variants", "note"?}]``. Which surnames are
             unambiguous ("Powell" means Jerome Powell) depends on whose corpus this is.
+``byline_names``  optional; names from the subject's own byline and bio ("George Calhoun",
+            "Stevens") that the entity extractor picks up. The entity graph, stance and
+            contradictions modules drop them: they are page furniture, not what the
+            subject writes *about*.
+``author_names``  optional; how the subject appears in a document's author metadata. Ingest
+            files a ``.docx``/``.epub``/``.pdf`` as theirs only when its author contains one
+            of these (case-insensitive). None given means nothing is theirs: every
+            document is filed ``other`` for a reviewer, which fails closed.
 
 ``load_subject()`` reads ``$DIGITAL_DAD_SUBJECT`` when it is set (a path to another
 subject's file), else the committed Calhoun profile. An explicit ``path`` beats both.
@@ -39,7 +47,8 @@ SUBJECT_ENV_VAR = "DIGITAL_DAD_SUBJECT"
 
 _TEXT_KEYS = ("name", "outlet", "role")
 _KEYS = (*_TEXT_KEYS, "topics")
-_OPTIONAL_KEYS = ("entity_aliases",)
+_NAME_LIST_KEYS = ("byline_names", "author_names")
+_OPTIONAL_KEYS = ("entity_aliases", *_NAME_LIST_KEYS)
 _ALIAS_GROUP_KEYS = {"canonical", "variants", "note"}
 
 
@@ -51,6 +60,17 @@ class Subject:
     topics: tuple[str, ...]
     # Lowercased surface form -> canonical display name (read-only).
     aliases: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
+    byline_names: tuple[str, ...] = ()
+    author_names: tuple[str, ...] = ()
+
+    def is_author(self, author: str) -> bool:
+        """True when a document's *author* metadata names the subject.
+
+        A case-insensitive substring match on ``author_names``, so "Calhoun, George" and
+        "GEORGE CALHOUN" both count. A namesake counts too; the review CLI is the gate.
+        """
+        author = author.lower()
+        return any(name.lower() in author for name in self.author_names)
 
     @property
     def description(self) -> str:
@@ -116,7 +136,16 @@ def load_subject(path: Path | str | None = None) -> Subject:
         role=data["role"],
         topics=tuple(topics),
         aliases=MappingProxyType(_alias_map(path, data.get("entity_aliases", []))),
+        byline_names=_name_list(path, data, "byline_names"),
+        author_names=_name_list(path, data, "author_names"),
     )
+
+
+def _name_list(path: Path, data: dict, key: str) -> tuple[str, ...]:
+    names = data.get(key, [])
+    if not isinstance(names, list) or not all(isinstance(n, str) and n.strip() for n in names):
+        raise ValueError(f"{path}: {key!r} must be a list of non-blank strings")
+    return tuple(names)
 
 
 def _alias_map(path: Path, groups) -> dict[str, str]:
