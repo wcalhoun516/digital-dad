@@ -198,8 +198,9 @@ corpus_composition`, then the six **derived builders** (below).
 **Subject profile** (`subject.py`, roadmap #67): who the archive is about is data, not prompt
 literals. `load_subject(path=None) -> Subject` reads `$DIGITAL_DAD_SUBJECT` when it is set,
 else `subjects/george-calhoun.json`.
-It has four required keys, `name`, `outlet`, `role` and `topics`, and an optional
-`entity_aliases` list of `{canonical, variants, note}` groups. A missing, unknown or blank key
+It has four required keys, `name`, `outlet`, `role` and `topics`, and three optional ones:
+an `entity_aliases` list of `{canonical, variants, note}` groups, `byline_names` and
+`author_names`. A missing, unknown or blank key
 raises `ValueError`, so a typo can't render a prompt with a hole in it. The same goes for a
 variant claimed by two canonicals. The prompts that named him now render from it:
 `psychoprofile.map_header` / `reduce_prompt` / `profile_md_head`,
@@ -212,7 +213,19 @@ everything is **byte-identical** to the literals it replaced, including the alia
 `tests/test_subject.py` pins sha256 values captured on `main` before the change. The corpus
 fingerprint never sees prompt text, so an edit that changed a prompt would not trigger a re-run
 of the outputs built from the old one. A second subject is a new file under `subjects/`,
-selected with `DIGITAL_DAD_SUBJECT=subjects/<name>.json`. Still literal: the prompts' pronouns ("he", "his").
+selected with `DIGITAL_DAD_SUBJECT=subjects/<name>.json`.
+`byline_names` are the subject's own byline and bio names. The entity extractor surfaces them,
+and `entity_graph`, `entity_stance` and `contradictions` drop them, together with the
+photo-credit furniture kept in code (`default_exclude(subject)`). `author_names` decide
+ingest authorship. A `.docx`, `.epub` or `.pdf` whose author metadata contains one of them,
+case-insensitively, is the subject's (`Subject.is_author`, called through
+`ingest.extract.not_the_subject`). Any other author is filed `other`, and so is every document
+when the list is empty, so a new subject's file fails closed. For Dad, the exclude sets equal
+`main`'s literals, and the entity graph and contradictions built on the live corpus hash
+identically before and after. Still literal: the prompts' pronouns ("he", "his"), the training
+and Ask Dad persona prompts (`training/prepare.SYSTEM_PROMPT`, `rag_eval._GEN_SYSTEM`, the
+dashboard's), the HTML titles of the anthology, year-in-review and On This Day pages, and
+ingest's default authorship value `"george"`, which is a manifest schema value.
 
 **Corpus fingerprinting** (`__main__.py`): an MD5 over all article slugs + content_hashes.
 Each completed module appends a line to `data/analysis/runs.jsonl` with the fingerprint it

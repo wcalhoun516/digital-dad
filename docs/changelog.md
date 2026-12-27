@@ -4,6 +4,22 @@ Record of notable shipped changes. **The agent may only add a new entry; humans 
 existing entries.** The daily product-dev agent adds one dated entry for its own shipped work
 and never edits or removes existing ones. Newest on top.
 
+## 2026-12-27
+
+- **Subject profile: byline names and author names** (roadmap #67, second slice). Two
+  optional keys in `subjects/<name>.json` replace the last subject literals in the entity and
+  ingest code. `byline_names` ("George Calhoun", "Calhoun", "Rafael", "Stevens" for Dad) are
+  the byline and bio names the entity extractor picks up. `entity_graph`, `entity_stance` and
+  `contradictions` had hard-coded them in two copies; they now build their default exclude as
+  page furniture plus the profile's names. `author_names` (`["Calhoun"]`) replace the
+  `_HIS_NAME = "calhoun"` constant in the `.docx`, `.epub` and `.pdf` handlers, so a second
+  subject's own books are filed as theirs, not `other`, and Dad's are filed `other` for them.
+  A profile without `author_names` files everything `other` (fails closed). For Dad, nothing
+  changes: the three exclude sets are pinned to `main`'s literals in `tests/test_subject.py`,
+  and the entity graph and contradictions built from the live corpus (190 articles) have the
+  same sha256 on `main` and this branch. The non-subject warning now names the profile
+  ("not Dr. George Calhoun"). Mutation pass: 9/9 killed.
+
 ## 2026-12-26
 
 - **Weekly column: off-subject passages stay out of the evidence pack** (roadmap #45). The

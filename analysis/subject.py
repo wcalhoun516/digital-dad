@@ -29,7 +29,8 @@ subject's file), else the committed Calhoun profile. An explicit ``path`` beats 
 Unknown or missing keys and blank values raise ``ValueError``. A typo must fail loud rather
 than quietly render a prompt with a hole in it. Pure and offline (stdlib only).
 
-Still not covered: the prompts' pronouns ("he", "his").
+Still not covered: the prompts' pronouns ("he", "his"), the training and Ask Dad persona
+prompts, and ingest's default authorship value ``"george"`` (a manifest schema value).
 """
 
 from __future__ import annotations
