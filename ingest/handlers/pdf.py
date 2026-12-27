@@ -16,9 +16,15 @@ warning that defers them to OCR (#36), and the confidence is the fraction of pag
 import re
 from pathlib import Path
 
-from ingest.extract import INSTALL_HINT, ExtractResult, MissingDependency, empty_meta, register
+from ingest.extract import (
+    INSTALL_HINT,
+    ExtractResult,
+    MissingDependency,
+    empty_meta,
+    not_the_subject,
+    register,
+)
 
-_HIS_NAME = "calhoun"
 _PARAGRAPH_BREAK = re.compile(r"\n[ \t]*\n")
 # A folio: "12", "Page 12", "xiv". Only ever tested against the first or last line of a
 # page — a bare number *inside* the prose (a year on its own line) is his text.
@@ -82,8 +88,8 @@ def _info_meta(path: Path, reader, warnings: list[str]) -> dict:
     if not author:
         warnings.append("no author in the PDF metadata — a reviewer must set authorship")
         meta["authorship"] = "other"
-    elif _HIS_NAME not in author.lower():
-        warnings.append(f"author is {author!r}, not Calhoun — filed as authorship 'other'")
+    elif warning := not_the_subject(author):
+        warnings.append(warning)
         meta["authorship"] = "other"
 
     warnings.append(

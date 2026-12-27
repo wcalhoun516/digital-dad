@@ -29,6 +29,7 @@ from statistics import mean
 
 from .calhoun_isms import split_sentences
 from .entity_aliases import canonicalize
+from .subject import Subject, load_subject
 from .utils import ANALYSIS_DIR, clean_text, load_articles, save_analysis
 
 # Transparent polarity lexicon. Tuned for Dad's markets/policy commentary voice: words that
@@ -49,10 +50,18 @@ _NEGATIVE = frozenset({
 })
 
 # Author byline + photo-credit boilerplate that `entities.py` surfaces as "entities" but that
-# aren't subjects Dad writes *about*. Mirrors `entity_graph.py`'s exclude posture. Overridable.
-_DEFAULT_EXCLUDE = frozenset({
-    "George Calhoun", "Calhoun", "Rafael", "Stevens", "Getty Images", "AFP", "Photo",
-})
+# aren't subjects Dad writes *about*. Mirrors `entity_graph.py`'s exclude posture. The byline
+# half is the subject profile's ``byline_names`` (roadmap #67). Matched case-sensitively here,
+# as before. Overridable.
+_PAGE_FURNITURE = frozenset({"Getty Images", "AFP", "Photo"})
+
+
+def default_exclude(subject: Subject) -> frozenset[str]:
+    """The page furniture plus *subject*'s byline names, as written."""
+    return _PAGE_FURNITURE | set(subject.byline_names)
+
+
+_DEFAULT_EXCLUDE = default_exclude(load_subject())
 
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z'-]*")
 
