@@ -2166,3 +2166,21 @@ Format:
   closed; the conductor fix is the owner's). Category choice: no plans or pins; the last 7
   entries are contiguous with the merged PRs. Scraper and dashboard have no items, and
   family was the least recent (12-20).
+
+### 2026-12-27 — docs — ready-for-review
+- PR: https://github.com/wcalhoun516/digital-dad/pull/148
+- Source: roadmap:#67
+- Summary: Subject profile, second slice: byline and author names. Two optional keys in
+  `subjects/george-calhoun.json`. `byline_names` replaces the two hard-coded copies of his
+  byline/bio names in the entity exclude sets (`entity_graph`, `contradictions`, and through
+  them `entity_stance`). `author_names` replaces `_HIS_NAME = "calhoun"` in the `.docx`,
+  `.epub` and `.pdf` ingest handlers (`Subject.is_author`, `ingest.extract.not_the_subject`).
+  With a second subject's profile, every one of their books was filed `other` and kept out of
+  training. A profile without `author_names` files everything `other` (fails closed). For
+  Dad, nothing changes: the exclude sets are pinned to `main`'s literals, and the entity graph
+  and contradictions built from the live corpus (190 articles) hash identically on `main` and
+  the branch. Mutation pass: 9/9 killed. Still literal: pronouns, the training and Ask Dad
+  persona prompts, page titles, and ingest's `"george"` authorship value (manifest schema, so
+  the owner decides). Category choice: no plans or pins; the last 7 entries are contiguous
+  with merged PRs #140–#147. Scraper and dashboard have no items, and docs was the least
+  recent category (12-21).

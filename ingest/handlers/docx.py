@@ -27,9 +27,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
-from ingest.extract import ExtractResult, empty_meta, register
+from ingest.extract import ExtractResult, empty_meta, not_the_subject, register
 
-_HIS_NAME = "calhoun"
 DEFAULT_MAIN_PART = "word/document.xml"
 ROOT_RELS = "_rels/.rels"
 CORE_PART = "docProps/core.xml"
@@ -163,9 +162,9 @@ def _meta(path: Path, core_xml, paragraphs, warnings: list[str]) -> dict:
     if not author:
         warnings.append("no author in the document properties — a reviewer must set authorship")
         meta["authorship"] = "other"
-    elif _HIS_NAME not in author.lower():
+    elif warning := not_the_subject(author):
         # Word stamps whoever owned the template or machine; a reviewer decides.
-        warnings.append(f"author is {author!r}, not Calhoun — filed as authorship 'other'")
+        warnings.append(warning)
         meta["authorship"] = "other"
 
     warnings.append(

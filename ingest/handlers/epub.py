@@ -17,7 +17,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from analysis.utils import clean_text
-from ingest.extract import ExtractResult, empty_meta, register
+from ingest.extract import ExtractResult, empty_meta, not_the_subject, register
 
 CONTAINER_PATH = "META-INF/container.xml"
 ENCRYPTION_PATH = "META-INF/encryption.xml"
@@ -54,7 +54,6 @@ _NON_PROSE_TITLES = frozenset(
 )
 _FULL_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}")
 _YEAR_ONLY = re.compile(r"^\d{4}$")
-_HIS_NAME = "calhoun"
 
 _NON_PROSE_PREFIXES = (
     "about the author",
@@ -271,10 +270,10 @@ def extract_epub(path: Path) -> ExtractResult:
         warnings.append("no author in the package metadata — a reviewer must set authorship")
         meta["authorship"] = "other"
         unrecovered += 1
-    elif _HIS_NAME not in creator.lower():
+    elif warning := not_the_subject(creator):
         # An ebook of someone else's book must never enter the corpus as his voice. The
         # review CLI is the gate; this warning is what makes a reviewer look at it.
-        warnings.append(f"author is {creator!r}, not Calhoun — filed as authorship 'other'")
+        warnings.append(warning)
         meta["authorship"] = "other"
 
     if not documents:

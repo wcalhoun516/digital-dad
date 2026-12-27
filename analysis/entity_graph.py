@@ -19,20 +19,27 @@ from itertools import combinations
 from pathlib import Path
 
 from .entity_aliases import canonicalize
+from .subject import Subject, load_subject
 from .utils import ANALYSIS_DIR
 
 ENTITIES_PATH = ANALYSIS_DIR / "entities.json"
 OUTPUT_PATH = ANALYSIS_DIR / "entity_graph.json"
 
-# Boilerplate the extractor picks up that isn't a *subject* Dr. Calhoun writes about: his own
-# byline / Stevens-Institute bio ("George Calhoun", "Calhoun", "Rafael", "Stevens") and the
-# Forbes photo-credit line ("Getty Images", "AFP"). Excluded by default so the graph reflects
-# the people/orgs in his arguments, not the page furniture. Overridable via `exclude=` / the
-# `--exclude` / `--no-exclude` CLI flags. Matched case-insensitively on the entity name.
-_DEFAULT_EXCLUDE = frozenset({
-    "getty images", "afp", "getty",
-    "george calhoun", "calhoun", "rafael", "stevens",
-})
+# Boilerplate the extractor picks up that isn't a *subject* the author writes about: the
+# photo-credit line ("Getty Images", "AFP"), and the author's own byline and bio, which are
+# the subject profile's ``byline_names`` (roadmap #67; for Dad "George Calhoun", "Stevens").
+# Excluded by default so the graph reflects the people/orgs in his arguments, not the page
+# furniture. Overridable via `exclude=` / the `--exclude` / `--no-exclude` CLI flags. Matched
+# case-insensitively on the entity name.
+_PAGE_FURNITURE = frozenset({"getty images", "afp", "getty"})
+
+
+def default_exclude(subject: Subject) -> frozenset[str]:
+    """The page furniture plus *subject*'s byline names, lowercased."""
+    return _PAGE_FURNITURE | {name.lower() for name in subject.byline_names}
+
+
+_DEFAULT_EXCLUDE = default_exclude(load_subject())
 
 
 def _norm_exclude(exclude) -> frozenset[str]:

@@ -12,6 +12,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from analysis.subject import load_subject
+
 
 class UnsupportedFormat(Exception):
     """No handler is registered for this file extension."""
@@ -27,6 +29,18 @@ class MissingDependency(Exception):
 
 
 INSTALL_HINT = "pip install -e '.[ingest]'"
+
+# Whose writing this archive holds (roadmap #67). `not_the_subject` reads it at call time, so a
+# test can swap in a second subject.
+SUBJECT = load_subject()
+
+
+def not_the_subject(author: str) -> str | None:
+    """The warning that files *author*'s document as ``other``, or None when it is the
+    subject's (``Subject.is_author``). A blank author is the caller's own case."""
+    if SUBJECT.is_author(author):
+        return None
+    return f"author is {author!r}, not {SUBJECT.name} — filed as authorship 'other'"
 
 
 @dataclass(frozen=True)
